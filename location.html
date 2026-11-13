@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>کشف موسیقی بر اساس موقعیت مکانی - فایو تا | Location-Based Music Discovery</title>
+    <meta name="description" content="برنامه فایو تا برای کشف موسیقی از دریچه مکان‌ها: موسیقی محلی و منطقه‌ای، شهرها و کشورها. اختیاری، فقط با اجازه شما و با احترام به حریم خصوصی. این قابلیت در حال توسعه است.">
+    <link rel="canonical" href="https://fiveta.ir/location.html">
+    <!-- site:head -->
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Fiveta">
+    <meta name="format-detection" content="telephone=no">
+
+    <!-- Social sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Fiveta Music | فایو تا">
+    <meta property="og:title" content="کشف موسیقی بر اساس موقعیت مکانی - فایو تا | Location-Based Music Discovery">
+    <meta property="og:description" content="برنامه فایو تا برای کشف موسیقی از دریچه مکان‌ها: موسیقی محلی و منطقه‌ای، شهرها و کشورها. اختیاری، فقط با اجازه شما و با احترام به حریم خصوصی. این قابلیت در حال توسعه است.">
+    <meta property="og:url" content="https://fiveta.ir/location.html">
+    <meta property="og:image" content="https://fiveta.ir/android-chrome-512x512.png">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:image:alt" content="Fiveta Music">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="کشف موسیقی بر اساس موقعیت مکانی - فایو تا | Location-Based Music Discovery">
+    <meta name="twitter:description" content="برنامه فایو تا برای کشف موسیقی از دریچه مکان‌ها: موسیقی محلی و منطقه‌ای، شهرها و کشورها. اختیاری، فقط با اجازه شما و با احترام به حریم خصوصی. این قابلیت در حال توسعه است.">
+    <meta name="twitter:image" content="https://fiveta.ir/android-chrome-512x512.png">
+
+    <!-- Icons & assets -->
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap">
+    <!-- icons are decorative: load without blocking first paint -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    <link rel="stylesheet" href="assets/site.css">
+    <script>
+        /* apply language (?lang= link or saved choice) + theme before first paint */
+        (function () {
+            var d = document.documentElement, l = 'fa', th = null;
+            var q = /[?&]lang=(fa|en)\b/.exec(location.search);
+            try {
+                l = q ? q[1] : (localStorage.getItem('language') || 'fa');
+                if (q) localStorage.setItem('language', l);
+                th = localStorage.getItem('theme');
+            } catch (e) { if (q) l = q[1]; }
+            d.lang = l;
+            d.dir = l === 'en' ? 'ltr' : 'rtl';
+            if (th === 'light' || th === 'dark') d.setAttribute('data-theme', th);
+            /* markup is Persian: hide briefly until site.js swaps in English (failsafe 1.5s) */
+            if (l === 'en') { d.classList.add('i18n-pending'); setTimeout(function () { d.classList.remove('i18n-pending'); }, 1500); }
+        })();
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "فایو تا",
+          "item": "https://fiveta.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "هوش مکانی",
+          "item": "https://fiveta.ir/location.html"
+        }
+      ]
+    }
+    </script>
+    <!-- /site:head -->
+    <style>
+        .place-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        @media (max-width: 900px) { .place-cards { grid-template-columns: 1fr; } }
+        .privacy-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        @media (max-width: 700px) { .privacy-cards { grid-template-columns: 1fr; } }
+        .map-svg { direction: ltr; }
+    </style>
+</head>
+<body>
+    <div class="animated-bg"></div>
+
+    <!-- site:header -->
+    <a class="skip-link" href="#main" data-en="Skip to content" data-fa="رفتن به محتوا">رفتن به محتوا</a>
+    <header class="site-header" id="siteHeader">
+        <div class="site-header__inner">
+            <a class="site-brand" href="index.html" aria-label="Fiveta Music">
+                <img src="android-chrome-192x192.png" alt="" width="36" height="36">
+                <span data-en="Fiveta" data-fa="فایو تا">فایو تا</span>
+            </a>
+            <nav class="site-nav" id="siteNav" data-en-label="Main" data-fa-label="منوی اصلی" aria-label="منوی اصلی">
+                <ul>
+                    <li><a href="index.html" data-en="Home" data-fa="خانه">خانه</a></li>
+                    <li><a href="index.html#genres" data-en="Browse" data-fa="سبک‌ها">سبک‌ها</a></li>
+                    <li><a href="features.html" data-en="Features" data-fa="ویژگی‌ها">ویژگی‌ها</a></li>
+                    <li><a href="ai.html" data-en="AI" data-fa="هوش مصنوعی">هوش مصنوعی</a></li>
+                    <li><a href="location.html" data-en="Location" data-fa="موقعیت مکانی">موقعیت مکانی</a></li>
+                    <li><a href="premium.html" data-en="Premium" data-fa="پرمیوم">پرمیوم</a></li>
+                    <li><a href="faq.html" data-en="FAQ" data-fa="سؤالات">سؤالات</a></li>
+                </ul>
+                <div class="site-nav__extra">
+                    <a class="btn btn--primary" href="-1-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B4%D8%A7%D8%AF.html"><i class="fas fa-play" aria-hidden="true"></i><span data-en="Start listening" data-fa="شروع پخش">شروع پخش</span></a>
+                </div>
+            </nav>
+            <div class="site-actions">
+                <div class="lang-toggle" role="group" aria-label="Language / زبان">
+                    <button type="button" data-lang="fa" aria-pressed="true" lang="fa">فا</button>
+                    <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+                </div>
+                <button type="button" class="icon-button theme-toggle" data-mode="auto" aria-label="پوسته: خودکار (تنظیمات سیستم) — تغییر پوسته" title="پوسته: خودکار (تنظیمات سیستم)">
+                    <i class="fas fa-circle-half-stroke ti-auto" aria-hidden="true"></i>
+                    <i class="fas fa-sun ti-light" aria-hidden="true"></i>
+                    <i class="fas fa-moon ti-dark" aria-hidden="true"></i>
+                </button>
+                <a class="btn btn--primary btn--sm site-cta" href="-1-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B4%D8%A7%D8%AF.html"><i class="fas fa-play" aria-hidden="true"></i><span data-en="Listen now" data-fa="شروع پخش">شروع پخش</span></a>
+                <button type="button" class="site-menu-btn" id="siteMenuBtn" aria-controls="siteNav" aria-expanded="false" data-en-label="Open menu" data-fa-label="باز کردن منو" aria-label="باز کردن منو"><span></span></button>
+            </div>
+        </div>
+    </header>
+    <div class="site-nav-backdrop" id="siteNavBackdrop" hidden></div>
+    <!-- /site:header -->
+
+    <main id="main">
+        <section class="page-hero">
+            <div class="container">
+                <span class="eyebrow"><i class="fas fa-location-dot" aria-hidden="true"></i><span data-en="Location intelligence" data-fa="هوش مکانی">هوش مکانی</span></span>
+                <h1 class="page-hero__title" data-en="Hear the world, <span class='text-gradient'>place by place</span>" data-fa="جهان را <span class='text-gradient'>مکان به مکان</span> بشنوید">جهان را <span class="text-gradient">مکان به مکان</span> بشنوید</h1>
+                <p class="page-hero__lead" data-en="Every city and region has its own sound. We're designing a way to explore music through places — always optional, and always with your permission." data-fa="هر شهر و منطقه صدای خودش را دارد. در حال طراحی راهی برای کاوش موسیقی از دریچه مکان‌ها هستیم؛ همیشه اختیاری و همیشه با اجازه شما.">هر شهر و منطقه صدای خودش را دارد. در حال طراحی راهی برای کاوش موسیقی از دریچه مکان‌ها هستیم؛ همیشه اختیاری و همیشه با اجازه شما.</p>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="notice reveal" role="note">
+                <i class="fas fa-flask" aria-hidden="true"></i>
+                <p data-en="<strong>In development.</strong> Location features are planned and not available yet. <strong>Fiveta does not access or collect your location today.</strong>" data-fa="<strong>در حال توسعه.</strong> قابلیت‌های مکانی برنامه‌ریزی‌شده‌اند و هنوز در دسترس نیستند. <strong>فایو تا در حال حاضر به موقعیت مکانی شما دسترسی ندارد و آن را جمع‌آوری نمی‌کند.</strong>"><strong>در حال توسعه.</strong> قابلیت‌های مکانی برنامه‌ریزی‌شده‌اند و هنوز در دسترس نیستند. <strong>فایو تا در حال حاضر به موقعیت مکانی شما دسترسی ندارد و آن را جمع‌آوری نمی‌کند.</strong></p>
+            </div>
+        </div>
+
+        <!-- ===== Map + regional music ===== -->
+        <section class="section container" aria-labelledby="regional-title">
+            <div class="split">
+                <div class="reveal">
+                    <span class="eyebrow"><i class="fas fa-map" aria-hidden="true"></i><span data-en="Regional & local music" data-fa="موسیقی محلی و منطقه‌ای">موسیقی محلی و منطقه‌ای</span></span>
+                    <h2 id="regional-title" data-en="Discover the sound of a place" data-fa="صدای یک مکان را کشف کنید">صدای یک مکان را کشف کنید</h2>
+                    <p data-en="From the Ashiq songs of Azerbaijan to Bandari rhythms on the Persian Gulf, geography shapes music. Location-aware discovery brings that map into your listening." data-fa="از آوازهای عاشیقی آذربایجان تا ریتم‌های بندری خلیج فارس، جغرافیا به موسیقی شکل می‌دهد. کشف مبتنی بر مکان این نقشه را به تجربه شنیدن شما می‌آورد.">از آوازهای عاشیقی آذربایجان تا ریتم‌های بندری خلیج فارس، جغرافیا به موسیقی شکل می‌دهد. کشف مبتنی بر مکان این نقشه را به تجربه شنیدن شما می‌آورد.</p>
+                    <ul class="check-list">
+                        <li><i class="fas fa-circle-check" aria-hidden="true"></i><span data-en="Explore regional styles and the artists behind them" data-fa="سبک‌های منطقه‌ای و هنرمندانشان را کاوش کنید">سبک‌های منطقه‌ای و هنرمندانشان را کاوش کنید</span></li>
+                        <li><i class="fas fa-circle-check" aria-hidden="true"></i><span data-en="Browse by city, region or country — no permission needed" data-fa="بر اساس شهر، منطقه یا کشور مرور کنید؛ بدون نیاز به اجازه">بر اساس شهر، منطقه یا کشور مرور کنید؛ بدون نیاز به اجازه</span></li>
+                        <li><i class="fas fa-circle-check" aria-hidden="true"></i><span data-en="Optionally, get picks for where you are right now" data-fa="در صورت تمایل، پیشنهادهایی برای همان جایی که هستید بگیرید">در صورت تمایل، پیشنهادهایی برای همان جایی که هستید بگیرید</span></li>
+                    </ul>
+                </div>
+
+                <figure class="map-card reveal">
+                    <svg class="map-svg" viewBox="0 0 440 340" role="img" aria-labelledby="map-title map-desc">
+                        <title id="map-title">Illustrative map of regional music in Iran</title>
+                        <desc id="map-desc">Stylised outline of Iran with markers for Tabriz, Kermanshah, Rasht, Tehran, Mashhad and Bandar Abbas, each labelled with a regional music tradition.</desc>
+                        <defs>
+                            <linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#667eea"/>
+                                <stop offset="1" stop-color="#f5576c"/>
+                            </linearGradient>
+                        </defs>
+                        <g class="map-grid" aria-hidden="true">
+                            <line x1="0" y1="85" x2="440" y2="85"/><line x1="0" y1="170" x2="440" y2="170"/><line x1="0" y1="255" x2="440" y2="255"/>
+                            <line x1="110" y1="0" x2="110" y2="340"/><line x1="220" y1="0" x2="220" y2="340"/><line x1="330" y1="0" x2="330" y2="340"/>
+                        </g>
+                        <path class="map-land" d="M20 32 L36 26 L70 42 L100 52 L118 52 L132 72 L150 80 L170 84 L200 83 L218 82 L220 72 L248 60 L286 56 L324 70 L348 88 L364 88 L362 114 L352 148 L358 180 L352 192 L374 192 L376 204 L358 224 L380 248 L396 274 L406 286 L372 316 L332 312 L286 304 L276 280 L260 280 L236 290 L210 284 L180 270 L166 260 L156 242 L142 220 L120 212 L110 221 L100 210 L94 200 L96 184 L88 172 L62 160 L48 142 L56 124 L48 102 L36 76 L24 62 L28 54 Z"/>
+                        <path class="map-route" d="M66 58 Q100 70 132 78 Q150 92 168 106 Q250 92 332 94 M168 106 Q172 140 174 167 Q184 200 190 228 Q230 255 266 276 M82 134 Q122 116 168 106"/>
+                        <g class="map-pin"><circle class="pulse" cx="66" cy="58" r="10"/><circle class="dot" cx="66" cy="58" r="6"/>
+                            <text x="78" y="54" data-en="Tabriz" data-fa="تبریز">تبریز</text><text class="sub" x="78" y="68" data-en="Ashiq" data-fa="عاشیقی">عاشیقی</text></g>
+                        <g class="map-pin"><circle class="pulse" cx="82" cy="134" r="10"/><circle class="dot" cx="82" cy="134" r="6"/>
+                            <text x="94" y="138" data-en="Kermanshah" data-fa="کرمانشاه">کرمانشاه</text><text class="sub" x="94" y="152" data-en="Kurdish" data-fa="کردی">کردی</text></g>
+                        <g class="map-pin"><circle class="pulse" cx="266" cy="276" r="10"/><circle class="dot" cx="266" cy="276" r="6"/>
+                            <text x="278" y="272" data-en="Bandar Abbas" data-fa="بندرعباس">بندرعباس</text><text class="sub" x="278" y="286" data-en="Bandari" data-fa="بندری">بندری</text></g>
+                        <g class="map-pin"><circle class="pulse" cx="332" cy="94" r="10"/><circle class="dot" cx="332" cy="94" r="6"/>
+                            <text x="320" y="122" text-anchor="end" data-en="Mashhad" data-fa="مشهد">مشهد</text><text class="sub" x="320" y="136" text-anchor="end" data-en="Khorasani dotar" data-fa="دوتار خراسانی">دوتار خراسانی</text></g>
+                        <g class="map-pin"><circle class="dot" cx="132" cy="78" r="5"/>
+                            <text x="128" y="100" text-anchor="end" data-en="Rasht" data-fa="رشت">رشت</text><text class="sub" x="128" y="113" text-anchor="end" data-en="Gilaki" data-fa="گیلکی">گیلکی</text></g>
+                        <g class="map-pin"><circle class="dot" cx="168" cy="106" r="5"/>
+                            <text x="180" y="110" data-en="Tehran" data-fa="تهران">تهران</text><text class="sub" x="180" y="124" data-en="Pop" data-fa="پاپ">پاپ</text></g>
+                        <g class="map-pin"><circle class="dot" cx="190" cy="228" r="5"/>
+                            <text x="202" y="232" data-en="Shiraz" data-fa="شیراز">شیراز</text></g>
+                    </svg>
+                    <figcaption class="map-caption" data-en="Illustration of a planned feature — simplified map, not to scale." data-fa="تصویرسازی یک قابلیت برنامه‌ریزی‌شده؛ نقشه ساده‌شده و بدون مقیاس.">تصویرسازی یک قابلیت برنامه‌ریزی‌شده؛ نقشه ساده‌شده و بدون مقیاس.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- ===== Ways to explore ===== -->
+        <section class="container" aria-labelledby="ways-title">
+            <div class="section-header reveal">
+                <h2 class="section-title" id="ways-title" data-en="Three ways to explore by place" data-fa="سه راه برای کاوش بر اساس مکان">سه راه برای کاوش بر اساس مکان</h2>
+            </div>
+            <div class="grid place-cards">
+                <article class="card reveal">
+                    <span class="status status--planned" data-en="Planned" data-fa="برنامه‌ریزی‌شده">برنامه‌ریزی‌شده</span>
+                    <span class="icon-badge icon-badge--3" aria-hidden="true"><i class="fas fa-city"></i></span>
+                    <h3 data-en="Cities" data-fa="شهرها">شهرها</h3>
+                    <p data-en="See which artists and songs are associated with a city, from Tehran to Tabriz." data-fa="ببینید کدام هنرمندان و آهنگ‌ها با یک شهر شناخته می‌شوند؛ از تهران تا تبریز.">ببینید کدام هنرمندان و آهنگ‌ها با یک شهر شناخته می‌شوند؛ از تهران تا تبریز.</p>
+                </article>
+                <article class="card reveal">
+                    <span class="status status--planned" data-en="Planned" data-fa="برنامه‌ریزی‌شده">برنامه‌ریزی‌شده</span>
+                    <span class="icon-badge icon-badge--4" aria-hidden="true"><i class="fas fa-mountain-sun"></i></span>
+                    <h3 data-en="Regions" data-fa="مناطق">مناطق</h3>
+                    <p data-en="Dive into regional traditions — Kurdish, Gilaki, Bandari, Khorasani — and how they live on in new music." data-fa="سنت‌های منطقه‌ای را کشف کنید؛ کردی، گیلکی، بندری، خراسانی؛ و ببینید در موسیقی امروز چطور زنده‌اند.">سنت‌های منطقه‌ای را کشف کنید؛ کردی، گیلکی، بندری، خراسانی؛ و ببینید در موسیقی امروز چطور زنده‌اند.</p>
+                </article>
+                <article class="card reveal">
+                    <span class="status status--planned" data-en="Planned" data-fa="برنامه‌ریزی‌شده">برنامه‌ریزی‌شده</span>
+                    <span class="icon-badge icon-badge--6" aria-hidden="true"><i class="fas fa-earth-americas"></i></span>
+                    <h3 data-en="Countries" data-fa="کشورها">کشورها</h3>
+                    <p data-en="Travel musically across borders and find international music alongside your Persian favourites." data-fa="از مرزها عبور کنید و موسیقی بین‌المللی را کنار آهنگ‌های فارسی محبوبتان پیدا کنید.">از مرزها عبور کنید و موسیقی بین‌المللی را کنار آهنگ‌های فارسی محبوبتان پیدا کنید.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ===== Permission flow ===== -->
+        <section class="section container" aria-labelledby="permission-title">
+            <div class="split">
+                <div class="reveal">
+                    <span class="eyebrow"><i class="fas fa-user-shield" aria-hidden="true"></i><span data-en="Permission first" data-fa="اول اجازه">اول اجازه</span></span>
+                    <h2 id="permission-title" data-en="How location access will work" data-fa="دسترسی به موقعیت مکانی چگونه خواهد بود">دسترسی به موقعیت مکانی چگونه خواهد بود</h2>
+                    <ol class="perm-steps">
+                        <li><div><h3 data-en="You choose" data-fa="شما انتخاب می‌کنید">شما انتخاب می‌کنید</h3><p data-en="Nothing happens until you tap a location feature such as “Music near me”." data-fa="تا زمانی که خودتان قابلیتی مثل «موسیقی اطراف من» را نزنید، هیچ اتفاقی نمی‌افتد.">تا زمانی که خودتان قابلیتی مثل «موسیقی اطراف من» را نزنید، هیچ اتفاقی نمی‌افتد.</p></div></li>
+                        <li><div><h3 data-en="Your browser asks" data-fa="مرورگر از شما می‌پرسد">مرورگر از شما می‌پرسد</h3><p data-en="Your device shows its standard permission prompt. You can allow or decline." data-fa="دستگاه شما پنجره استاندارد درخواست اجازه را نشان می‌دهد. می‌توانید اجازه بدهید یا رد کنید.">دستگاه شما پنجره استاندارد درخواست اجازه را نشان می‌دهد. می‌توانید اجازه بدهید یا رد کنید.</p></div></li>
+                        <li><div><h3 data-en="Used for that request" data-fa="فقط برای همان درخواست">فقط برای همان درخواست</h3><p data-en="Your approximate area is used to find music for that moment — not tracked in the background." data-fa="محدوده تقریبی شما فقط برای یافتن موسیقی همان لحظه استفاده می‌شود؛ بدون ردیابی در پس‌زمینه.">محدوده تقریبی شما فقط برای یافتن موسیقی همان لحظه استفاده می‌شود؛ بدون ردیابی در پس‌زمینه.</p></div></li>
+                        <li><div><h3 data-en="Change your mind anytime" data-fa="هر زمان نظرتان را تغییر دهید">هر زمان نظرتان را تغییر دهید</h3><p data-en="Turn access off in your browser settings. Everything else in Fiveta keeps working." data-fa="دسترسی را از تنظیمات مرورگر خاموش کنید. بقیه امکانات فایو تا بدون تغییر کار می‌کنند.">دسترسی را از تنظیمات مرورگر خاموش کنید. بقیه امکانات فایو تا بدون تغییر کار می‌کنند.</p></div></li>
+                    </ol>
+                </div>
+                <div class="reveal" aria-hidden="true">
+                    <div class="mock-dialog">
+                        <div class="mock-dialog__icon"><i class="fas fa-location-dot"></i></div>
+                        <h3 data-en="fiveta.ir wants to know your location" data-fa="fiveta.ir می‌خواهد موقعیت شما را بداند">fiveta.ir می‌خواهد موقعیت شما را بداند</h3>
+                        <p data-en="Used to find music popular around you." data-fa="برای یافتن موسیقی محبوب در اطراف شما.">برای یافتن موسیقی محبوب در اطراف شما.</p>
+                        <div class="mock-dialog__actions"><span data-en="Block" data-fa="رد کردن">رد کردن</span><span data-en="Allow" data-fa="اجازه دادن">اجازه دادن</span></div>
+                    </div>
+                    <span class="illustration-label" data-en="Illustration — the real prompt comes from your browser" data-fa="تصویرسازی؛ پنجره واقعی را مرورگر شما نشان می‌دهد">تصویرسازی؛ پنجره واقعی را مرورگر شما نشان می‌دهد</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Privacy commitments ===== -->
+        <section class="container" aria-labelledby="privacy-title">
+            <div class="section-header reveal">
+                <h2 class="section-title" id="privacy-title" data-en="Privacy and control" data-fa="حریم خصوصی و کنترل">حریم خصوصی و کنترل</h2>
+                <p class="section-subtitle" data-en="The principles location features are being designed around." data-fa="اصولی که قابلیت‌های مکانی بر پایه آن‌ها طراحی می‌شوند.">اصولی که قابلیت‌های مکانی بر پایه آن‌ها طراحی می‌شوند.</p>
+            </div>
+            <div class="grid privacy-cards">
+                <div class="card reveal">
+                    <span class="icon-badge icon-badge--4" aria-hidden="true"><i class="fas fa-toggle-off"></i></span>
+                    <h3 data-en="Always optional" data-fa="همیشه اختیاری">همیشه اختیاری</h3>
+                    <p data-en="Location is never required to listen, search or browse. Exploring a place on the map needs no permission at all." data-fa="برای گوش دادن، جستجو یا مرور هرگز به موقعیت مکانی نیاز نیست. کاوش یک مکان روی نقشه هم به هیچ اجازه‌ای نیاز ندارد.">برای گوش دادن، جستجو یا مرور هرگز به موقعیت مکانی نیاز نیست. کاوش یک مکان روی نقشه هم به هیچ اجازه‌ای نیاز ندارد.</p>
+                </div>
+                <div class="card reveal">
+                    <span class="icon-badge icon-badge--3" aria-hidden="true"><i class="fas fa-ban"></i></span>
+                    <h3 data-en="No background tracking" data-fa="بدون ردیابی پس‌زمینه">بدون ردیابی پس‌زمینه</h3>
+                    <p data-en="Location is requested only when you use a location feature — never continuously." data-fa="موقعیت فقط هنگام استفاده از یک قابلیت مکانی درخواست می‌شود؛ هرگز به‌صورت مداوم.">موقعیت فقط هنگام استفاده از یک قابلیت مکانی درخواست می‌شود؛ هرگز به‌صورت مداوم.</p>
+                </div>
+                <div class="card reveal">
+                    <span class="icon-badge" aria-hidden="true"><i class="fas fa-crosshairs"></i></span>
+                    <h3 data-en="Only as precise as needed" data-fa="فقط به اندازه نیاز دقیق">فقط به اندازه نیاز دقیق</h3>
+                    <p data-en="City or region level is enough to suggest local music — your exact address isn't needed." data-fa="برای پیشنهاد موسیقی محلی، سطح شهر یا منطقه کافی است؛ نشانی دقیق شما لازم نیست.">برای پیشنهاد موسیقی محلی، سطح شهر یا منطقه کافی است؛ نشانی دقیق شما لازم نیست.</p>
+                </div>
+                <div class="card reveal">
+                    <span class="icon-badge icon-badge--2" aria-hidden="true"><i class="fas fa-rotate-left"></i></span>
+                    <h3 data-en="You can revoke it" data-fa="قابل لغو در هر زمان">قابل لغو در هر زمان</h3>
+                    <p data-en="Withdraw permission whenever you like from your browser or device settings." data-fa="هر وقت خواستید، اجازه را از تنظیمات مرورگر یا دستگاه پس بگیرید.">هر وقت خواستید، اجازه را از تنظیمات مرورگر یا دستگاه پس بگیرید.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="container section" style="padding-bottom: 0;">
+            <div class="callout reveal">
+                <div>
+                    <h2 data-en="Explore regional sounds today" data-fa="همین امروز صداهای محلی را کشف کنید">همین امروز صداهای محلی را کشف کنید</h2>
+                    <p data-en="Traditional and instrumental categories are a great place to start." data-fa="دسته‌های سنتی و بی‌کلام نقطه شروع خوبی هستند.">دسته‌های سنتی و بی‌کلام نقطه شروع خوبی هستند.</p>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:.75rem">
+                    <a class="btn btn--primary" href="-6-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B3%D9%86%D8%AA%DB%8C.html"><i class="fas fa-guitar" aria-hidden="true"></i><span data-en="Traditional music" data-fa="موسیقی سنتی">موسیقی سنتی</span></a>
+                    <a class="btn btn--ghost" href="faq.html#location-faq"><span data-en="Location FAQ" data-fa="سؤالات موقعیت مکانی">سؤالات موقعیت مکانی</span></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- site:footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer__grid">
+                <div class="site-footer__about">
+                    <a class="site-brand" href="index.html" aria-label="Fiveta Music">
+                        <img src="android-chrome-192x192.png" alt="" width="36" height="36" loading="lazy">
+                        <span data-en="Fiveta Music" data-fa="فایو تا">فایو تا</span>
+                    </a>
+                    <p data-en="Persian music, organised by mood, style and charts. Discover, play and share the songs you love." data-fa="موسیقی فارسی، دسته‌بندی‌شده بر اساس حال‌وهوا، سبک و فهرست‌های برتر. کشف کنید، گوش دهید و به اشتراک بگذارید.">موسیقی فارسی، دسته‌بندی‌شده بر اساس حال‌وهوا، سبک و فهرست‌های برتر. کشف کنید، گوش دهید و به اشتراک بگذارید.</p>
+                    <div class="site-footer__social">
+                        <a href="mailto:info@fiveta.ir" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+                        <a href="https://www.instagram.com/fiveta_music" target="_blank" rel="noopener me" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a href="https://www.aparat.com/FiveTa" target="_blank" rel="noopener me" aria-label="Aparat"><i class="fas fa-circle-play" aria-hidden="true"></i></a>
+                        <a href="https://www.youtube.com/fivetamusic" target="_blank" rel="noopener me" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+                <nav data-en-label="Listen" data-fa-label="گوش دهید" aria-label="گوش دهید">
+                    <h2 data-en="Listen" data-fa="گوش دهید">گوش دهید</h2>
+                    <ul>
+                        <li><a href="-1-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B4%D8%A7%D8%AF.html" data-en="Happy" data-fa="آهنگ شاد">آهنگ شاد</a></li>
+                        <li><a href="-3-%D8%A2%D9%87%D9%86%DA%AF%20%D8%BA%D9%85%DA%AF%DB%8C%D9%86.html" data-en="Sad" data-fa="آهنگ غمگین">آهنگ غمگین</a></li>
+                        <li><a href="-6-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B3%D9%86%D8%AA%DB%8C.html" data-en="Traditional" data-fa="آهنگ سنتی">آهنگ سنتی</a></li>
+                        <li><a href="-12-%D8%A8%DB%8C%20%DA%A9%D9%84%D8%A7%D9%85.html" data-en="Instrumental" data-fa="بی کلام">بی کلام</a></li>
+                        <li><a href="-9-%D8%B1%D9%85%DB%8C%DA%A9%D8%B3.html" data-en="Remix" data-fa="رمیکس">رمیکس</a></li>
+                        <li><a href="-310-%D8%A8%D8%B1%D8%AA%D8%B1%DB%8C%D9%86%20%D8%A2%D9%87%D9%86%DA%AF%E2%80%8C%D9%87%D8%A7%DB%8C%20%D8%B3%D8%A7%D9%84.html" data-en="Top of the Year" data-fa="برترین آهنگ‌های سال">برترین آهنگ‌های سال</a></li>
+                        <li><a href="index.html#genres" data-en="All genres →" data-fa="همه سبک‌ها ←">همه سبک‌ها ←</a></li>
+                    </ul>
+                </nav>
+                <nav data-en-label="Product" data-fa-label="محصول" aria-label="محصول">
+                    <h2 data-en="Product" data-fa="محصول">محصول</h2>
+                    <ul>
+                        <li><a href="features.html" data-en="Features" data-fa="ویژگی‌ها">ویژگی‌ها</a></li>
+                        <li><a href="ai.html" data-en="AI discovery" data-fa="کشف هوشمند">کشف هوشمند</a></li>
+                        <li><a href="location.html" data-en="Location discovery" data-fa="کشف مکانی">کشف مکانی</a></li>
+                        <li><a href="premium.html" data-en="Premium" data-fa="پرمیوم">پرمیوم</a></li>
+                        <li><a href="mobile-app.html" data-en="Mobile app" data-fa="اپلیکیشن موبایل">اپلیکیشن موبایل</a></li>
+                        <li><a href="download.html" data-en="Download" data-fa="دانلود">دانلود</a></li>
+                    </ul>
+                </nav>
+                <nav data-en-label="Company" data-fa-label="فایو تا" aria-label="فایو تا">
+                    <h2 data-en="Company" data-fa="فایو تا">فایو تا</h2>
+                    <ul>
+                        <li><a href="about.html" data-en="About us" data-fa="درباره ما">درباره ما</a></li>
+                        <li><a href="press.html" data-en="Press &amp; news" data-fa="اخبار و رسانه">اخبار و رسانه</a></li>
+                        <li><a href="careers.html" data-en="Careers" data-fa="فرصت‌های شغلی">فرصت‌های شغلی</a></li>
+                        <li><a href="mailto:info@fiveta.ir" data-en="Contact" data-fa="تماس با ما">تماس با ما</a></li>
+                    </ul>
+                </nav>
+                <nav data-en-label="Support" data-fa-label="پشتیبانی" aria-label="پشتیبانی">
+                    <h2 data-en="Support" data-fa="پشتیبانی">پشتیبانی</h2>
+                    <ul>
+                        <li><a href="help.html" data-en="Help center" data-fa="مرکز راهنما">مرکز راهنما</a></li>
+                        <li><a href="faq.html" data-en="FAQ" data-fa="سؤالات متداول">سؤالات متداول</a></li>
+                        <li><a href="terms.html" data-en="Terms of service" data-fa="شرایط استفاده">شرایط استفاده</a></li>
+                        <li><a href="privacy.html" data-en="Privacy policy" data-fa="حریم خصوصی">حریم خصوصی</a></li>
+                        <li><a href="cookie-policy.html" data-en="Cookie policy" data-fa="سیاست کوکی">سیاست کوکی</a></li>
+                        <li><a href="copyright.html" data-en="Copyright policy" data-fa="حق نشر">حق نشر</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <p class="site-footer__ip" data-en="Fiveta respects creators and their intellectual property. Music, artwork and trademarks belong to their respective owners. &lt;a href='copyright.html'&gt;Report a copyright concern&lt;/a&gt;." data-fa="فایو تا به پدیدآورندگان و مالکیت معنوی آن‌ها احترام می‌گذارد. موسیقی، آثار هنری و علائم تجاری متعلق به صاحبانشان است. &lt;a href='copyright.html'&gt;گزارش نگرانی درباره حق نشر&lt;/a&gt;.">فایو تا به پدیدآورندگان و مالکیت معنوی آن‌ها احترام می‌گذارد. موسیقی، آثار هنری و علائم تجاری متعلق به صاحبانشان است. <a href="copyright.html">گزارش نگرانی درباره حق نشر</a>.</p>
+            <div class="site-footer__bottom">
+                <p data-en="© 2026 Fiveta Music. All rights reserved." data-fa="© ۲۰۲۶ فایو تا. تمامی حقوق محفوظ است.">© ۲۰۲۶ فایو تا. تمامی حقوق محفوظ است.</p>
+                <p><a href="mailto:info@fiveta.ir" dir="ltr">info@fiveta.ir</a></p>
+            </div>
+        </div>
+    </footer>
+    <button type="button" class="back-to-top" id="backToTop" data-en-label="Back to top" data-fa-label="بازگشت به بالا" aria-label="بازگشت به بالا"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
+    <div class="toast" id="siteToast" role="status" aria-live="polite"></div>
+    <script src="assets/site.js"></script>
+    <!-- /site:footer -->
+</body>
+</html>

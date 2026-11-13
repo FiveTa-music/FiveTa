@@ -373,3 +373,95 @@ oldpls = null
 //   });
 
 });
+
+
+
+
+(function ($) {
+    // $.pjax.defaults.timeout = 5678;
+
+    // $(document).on("pjax:end", function (event) {
+    //     $(event.target)
+    //         .find("script[data-exec-on-popstate]")
+    //         .each(function () {
+    //             $.globalEval(
+    //                 this.text ||
+    //                 this.textContent ||
+    //                 this.innerHTML ||
+    //                 ''
+    //             );
+    //         });
+
+    //     if (typeof gtag === 'function') {
+    //         gtag('config', 'UA-84050407-5', {
+    //             page_path: window.location.pathname + window.location.search
+    //         });
+    //     }
+    // });
+
+    // $(document).pjax(
+    //     'a[data-pjax], a.page-link, a.list-group-item, a.navbar-heade',
+    //     '#pcontent'
+    // );
+
+    // Search form submission
+    $(document).on('submit', '#search-form', function (event) {
+        event.preventDefault();
+
+        const searchInput = $('#searchtext');
+        const query = searchInput.val().trim();
+
+        if (query.length < 5) {
+            searchInput.addClass('shake');
+
+            setTimeout(function () {
+                searchInput.removeClass('shake');
+            }, 300);
+
+            return;
+        }
+
+        const url = '/search/' + encodeURIComponent(query);
+
+        $.pjax({
+            url: url,
+            container: '#pcontent',
+            timeout: 5678
+        });
+
+        $('#search-form')
+            .removeClass('visible-xs')
+            .addClass('hidden-xs');
+
+        searchInput.val('');
+    });
+
+})(jQuery);
+
+
+// Search toggle
+function initializeSearchToggle() {
+    const searchToggle = document.getElementById('search-toggle');
+    const searchForm = document.getElementById('search-form');
+    const logoContainer = document.getElementById('logo-container');
+
+    if (!searchToggle || !searchForm || !logoContainer) {
+        return;
+    }
+
+    searchToggle.addEventListener('click', function () {
+        if (searchForm.classList.contains('visible-xs')) {
+            searchForm.classList.remove('visible-xs');
+            searchForm.classList.add('hidden-xs');
+        } else {
+            searchForm.classList.remove('hidden-xs');
+            searchForm.classList.add('visible-xs');
+        }
+    });
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeSearchToggle);
+} else {
+    initializeSearchToggle();
+}

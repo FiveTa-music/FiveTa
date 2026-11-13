@@ -1,100 +1,299 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" id="html-root">
+<html lang="fa" dir="rtl">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>مطبوعات - فایو تا | Press</title>
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>اخبار و رسانه - فایو تا | Fiveta Press & News</title>
+    <meta name="description" content="آخرین اخبار، به‌روزرسانی‌ها و اطلاعیه‌های فایو تا.">
+    <link rel="canonical" href="https://fiveta.ir/press.html">
+    <!-- site:head -->
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Fiveta">
+    <meta name="format-detection" content="telephone=no">
+
+    <!-- Social sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Fiveta Music | فایو تا">
+    <meta property="og:title" content="اخبار و رسانه - فایو تا | Fiveta Press &amp; News">
+    <meta property="og:description" content="آخرین اخبار، به‌روزرسانی‌ها و اطلاعیه‌های فایو تا.">
+    <meta property="og:url" content="https://fiveta.ir/press.html">
+    <meta property="og:image" content="https://fiveta.ir/android-chrome-512x512.png">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:image:alt" content="Fiveta Music">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="اخبار و رسانه - فایو تا | Fiveta Press &amp; News">
+    <meta name="twitter:description" content="آخرین اخبار، به‌روزرسانی‌ها و اطلاعیه‌های فایو تا.">
+    <meta name="twitter:image" content="https://fiveta.ir/android-chrome-512x512.png">
+
+    <!-- Icons & assets -->
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap">
+    <!-- icons are decorative: load without blocking first paint -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    <link rel="stylesheet" href="assets/site.css">
+    <script>
+        /* apply language (?lang= link or saved choice) + theme before first paint */
+        (function () {
+            var d = document.documentElement, l = 'fa', th = null;
+            var q = /[?&]lang=(fa|en)\b/.exec(location.search);
+            try {
+                l = q ? q[1] : (localStorage.getItem('language') || 'fa');
+                if (q) localStorage.setItem('language', l);
+                th = localStorage.getItem('theme');
+            } catch (e) { if (q) l = q[1]; }
+            d.lang = l;
+            d.dir = l === 'en' ? 'ltr' : 'rtl';
+            if (th === 'light' || th === 'dark') d.setAttribute('data-theme', th);
+            /* markup is Persian: hide briefly until site.js swaps in English (failsafe 1.5s) */
+            if (l === 'en') { d.classList.add('i18n-pending'); setTimeout(function () { d.classList.remove('i18n-pending'); }, 1500); }
+        })();
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "فایو تا",
+          "item": "https://fiveta.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "اخبار و رسانه",
+          "item": "https://fiveta.ir/press.html"
+        }
+      ]
+    }
+    </script>
+    <!-- /site:head -->
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        :root { --primary-color: #6366f1; --dark-bg: #0f172a; --text-primary: #f8fafc; --text-secondary: #cbd5e1; --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
-        body { font-family: 'Poppins', sans-serif; background: var(--dark-bg); color: var(--text-primary); overflow-x: hidden; }
-        [dir="rtl"] body { font-family: 'Vazirmatn', sans-serif; }
-        .animated-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); }
-        nav { position: fixed; top: 0; width: 100%; padding: 1.5rem 5%; display: flex; justify-content: space-between; align-items: center; z-index: 1000; background: rgba(15, 23, 42, 0.8); border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
-        .logo { font-size: 1.8rem; font-weight: 800; background: var(--gradient-1); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; cursor: pointer; }
-        .hero { min-height: 60vh; display: flex; align-items: center; justify-content: center; padding: 6rem 5% 3rem; }
-        .hero-title { font-size: clamp(2.5rem, 8vw, 5rem); font-weight: 800; background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-        .section { padding: 4rem 5%; max-width: 1200px; margin: 0 auto; }
-        .press-item { padding: 2rem; background: rgba(255, 255, 255, 0.03); border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.05); margin-bottom: 2rem; }
-        .press-item h3 { margin-bottom: 0.5rem; }
-        .press-item p { color: var(--text-secondary); }
-        footer { padding: 3rem 5%; background: rgba(15, 23, 42, 0.5); text-align: center; color: var(--text-secondary); }
+        .news { max-width: 860px; margin-inline: auto; display: grid; gap: 1rem; }
+        .news-item {
+            display: grid;
+            grid-template-columns: 96px minmax(0, 1fr);
+            gap: 1.5rem;
+            align-items: start;
+        }
+        .news-date {
+            text-align: center;
+            padding: .85rem .5rem;
+            border-radius: var(--radius);
+            background: var(--accent-soft);
+            border: 1px solid var(--accent-border);
+            color: var(--accent-text);
+            font-size: .85rem;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+        .news-date i { display: block; font-size: 1.1rem; margin-bottom: .35rem; opacity: .8; }
+        .news-tag {
+            display: inline-block;
+            margin-bottom: .5rem;
+            padding: .15rem .6rem;
+            border-radius: 999px;
+            font-size: .78rem;
+            font-weight: 600;
+            background: var(--surface-hover);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+        .news-item h2 { color: var(--text-strong); font-size: 1.25rem; font-weight: 700; line-height: 1.5; margin-bottom: .35rem; }
+        .news-item p { color: var(--text-secondary); }
+        @media (max-width: 560px) {
+            .news-item { grid-template-columns: 1fr; gap: 1rem; }
+            .news-date { justify-self: start; padding: .35rem .8rem; }
+            .news-date i { display: inline; margin: 0 0 0 .35rem; }
+            [dir="ltr"] .news-date i { margin: 0 .35rem 0 0; }
+        }
+        .brand-assets { display: flex; align-items: center; gap: 1.25rem; }
+        .brand-assets img { width: 64px; height: 64px; border-radius: 18px; flex-shrink: 0; }
     </style>
 </head>
 <body>
     <div class="animated-bg"></div>
-    <nav>
-        <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
-            <span>🎵</span>
-            <span data-en="FiveTa" data-fa="فایو تا">FiveTa</span>
-        </div>
-        <div class="lang-switcher" style="display: flex; gap: 0.5rem;">
-            <button class="lang-btn active" data-lang="en" style="padding: 0.5rem 1rem; background: rgba(99, 102, 241, 0.2); border: 1px solid rgba(99, 102, 241, 0.5); border-radius: 8px; color: var(--text-primary); cursor: pointer; font-weight: 600; transition: all 0.3s ease;">EN</button>
-            <button class="lang-btn" data-lang="fa" style="padding: 0.5rem 1rem; background: transparent; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; color: var(--text-primary); cursor: pointer; font-weight: 600; transition: all 0.3s ease;">فا</button>
-        </div>
-    </nav>
 
-    <section class="hero">
-        <div style="text-align: center;">
-            <h1 class="hero-title" data-en="Press & News" data-fa="مطبوعات">Press & News</h1>
-            <p style="font-size: 1.2rem; color: var(--text-secondary); margin-top: 1rem;" data-en="Latest news and updates from FiveTa" data-fa="آخرین خبرها و اطلاعات">Latest news and updates from FiveTa</p>
+    <!-- site:header -->
+    <a class="skip-link" href="#main" data-en="Skip to content" data-fa="رفتن به محتوا">رفتن به محتوا</a>
+    <header class="site-header" id="siteHeader">
+        <div class="site-header__inner">
+            <a class="site-brand" href="index.html" aria-label="Fiveta Music">
+                <img src="android-chrome-192x192.png" alt="" width="36" height="36">
+                <span data-en="Fiveta" data-fa="فایو تا">فایو تا</span>
+            </a>
+            <nav class="site-nav" id="siteNav" data-en-label="Main" data-fa-label="منوی اصلی" aria-label="منوی اصلی">
+                <ul>
+                    <li><a href="index.html" data-en="Home" data-fa="خانه">خانه</a></li>
+                    <li><a href="index.html#genres" data-en="Browse" data-fa="سبک‌ها">سبک‌ها</a></li>
+                    <li><a href="features.html" data-en="Features" data-fa="ویژگی‌ها">ویژگی‌ها</a></li>
+                    <li><a href="ai.html" data-en="AI" data-fa="هوش مصنوعی">هوش مصنوعی</a></li>
+                    <li><a href="location.html" data-en="Location" data-fa="موقعیت مکانی">موقعیت مکانی</a></li>
+                    <li><a href="premium.html" data-en="Premium" data-fa="پرمیوم">پرمیوم</a></li>
+                    <li><a href="faq.html" data-en="FAQ" data-fa="سؤالات">سؤالات</a></li>
+                </ul>
+                <div class="site-nav__extra">
+                    <a class="btn btn--primary" href="-1-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B4%D8%A7%D8%AF.html"><i class="fas fa-play" aria-hidden="true"></i><span data-en="Start listening" data-fa="شروع پخش">شروع پخش</span></a>
+                </div>
+            </nav>
+            <div class="site-actions">
+                <div class="lang-toggle" role="group" aria-label="Language / زبان">
+                    <button type="button" data-lang="fa" aria-pressed="true" lang="fa">فا</button>
+                    <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+                </div>
+                <button type="button" class="icon-button theme-toggle" data-mode="auto" aria-label="پوسته: خودکار (تنظیمات سیستم) — تغییر پوسته" title="پوسته: خودکار (تنظیمات سیستم)">
+                    <i class="fas fa-circle-half-stroke ti-auto" aria-hidden="true"></i>
+                    <i class="fas fa-sun ti-light" aria-hidden="true"></i>
+                    <i class="fas fa-moon ti-dark" aria-hidden="true"></i>
+                </button>
+                <a class="btn btn--primary btn--sm site-cta" href="-1-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B4%D8%A7%D8%AF.html"><i class="fas fa-play" aria-hidden="true"></i><span data-en="Listen now" data-fa="شروع پخش">شروع پخش</span></a>
+                <button type="button" class="site-menu-btn" id="siteMenuBtn" aria-controls="siteNav" aria-expanded="false" data-en-label="Open menu" data-fa-label="باز کردن منو" aria-label="باز کردن منو"><span></span></button>
+            </div>
         </div>
-    </section>
+    </header>
+    <div class="site-nav-backdrop" id="siteNavBackdrop" hidden></div>
+    <!-- /site:header -->
 
-    <section class="section">
-        <h2 style="font-size: 2rem; margin-bottom: 2rem;" data-en="Recent News" data-fa="خبرهای اخیر">Recent News</h2>
-        
-        <div class="press-item">
-            <h3 data-en="FiveTa Reaches 1 Million Users" data-fa="فایو تا ۱ میلیون کاربر را رساند">FiveTa Reaches 1 Million Users</h3>
-            <p style="margin-top: 0.5rem;" data-en="FiveTa has just crossed the milestone of 1 million active users." data-fa="فایو تا تازه از مرحله ۱ میلیون کاربر فعال عبور کرد.">FiveTa has just crossed the milestone of 1 million active users.</p>
-            <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-secondary);" data-en="June 21, 2023" data-fa="۱ تیر ۱۴۰۲">June 21, 2023</p>
+    <main id="main">
+        <section class="page-hero">
+            <div class="container">
+                <span class="eyebrow"><i class="fas fa-newspaper" aria-hidden="true"></i><span data-en="Newsroom" data-fa="اتاق خبر">اتاق خبر</span></span>
+                <h1 class="page-hero__title" data-en="Press & news" data-fa="اخبار و رسانه">اخبار و رسانه</h1>
+                <p class="page-hero__lead" data-en="The latest news and updates from Fiveta." data-fa="آخرین اخبار و به‌روزرسانی‌های فایو تا.">آخرین اخبار و به‌روزرسانی‌های فایو تا.</p>
+            </div>
+        </section>
+
+        <section class="container" aria-labelledby="news-title">
+            <h2 id="news-title" class="visually-hidden" data-en="Recent news" data-fa="خبرهای اخیر">خبرهای اخیر</h2>
+            <div class="news">
+                <article class="card news-item reveal">
+                    <time class="news-date" datetime="2023-06-21"><i class="far fa-calendar" aria-hidden="true"></i><span data-en="Jun 21, 2023" data-fa="۳۱ خرداد ۱۴۰۲">۳۱ خرداد ۱۴۰۲</span></time>
+                    <div>
+                        <span class="news-tag" data-en="Milestone" data-fa="رکورد">رکورد</span>
+                        <h2 data-en="Fiveta reaches 1 million users" data-fa="فایو تا به ۱ میلیون کاربر رسید">فایو تا به ۱ میلیون کاربر رسید</h2>
+                        <p data-en="Fiveta has just crossed the milestone of 1 million active users." data-fa="فایو تا از مرز ۱ میلیون کاربر فعال عبور کرد.">فایو تا از مرز ۱ میلیون کاربر فعال عبور کرد.</p>
+                    </div>
+                </article>
+                <article class="card news-item reveal">
+                    <time class="news-date" datetime="2023-06-06"><i class="far fa-calendar" aria-hidden="true"></i><span data-en="Jun 6, 2023" data-fa="۱۶ خرداد ۱۴۰۲">۱۶ خرداد ۱۴۰۲</span></time>
+                    <div>
+                        <span class="news-tag" data-en="Product" data-fa="محصول">محصول</span>
+                        <h2 data-en="Launching version 2.0" data-fa="انتشار نسخه ۲.۰">انتشار نسخه ۲.۰</h2>
+                        <p data-en="Fiveta 2.0 is now available with exciting new features." data-fa="نسخه ۲.۰ فایو تا با امکانات جدید منتشر شد.">نسخه ۲.۰ فایو تا با امکانات جدید منتشر شد.</p>
+                    </div>
+                </article>
+                <article class="card news-item reveal">
+                    <time class="news-date" datetime="2023-05-26"><i class="far fa-calendar" aria-hidden="true"></i><span data-en="May 26, 2023" data-fa="۵ خرداد ۱۴۰۲">۵ خرداد ۱۴۰۲</span></time>
+                    <div>
+                        <span class="news-tag" data-en="Partnership" data-fa="همکاری">همکاری</span>
+                        <h2 data-en="Partnership with Iranian artists" data-fa="همکاری با هنرمندان ایرانی">همکاری با هنرمندان ایرانی</h2>
+                        <p data-en="Fiveta partners with hundreds of Iranian artists." data-fa="فایو تا با صدها هنرمند ایرانی همکاری می‌کند.">فایو تا با صدها هنرمند ایرانی همکاری می‌کند.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="container section" style="padding-bottom: 0;">
+            <div class="callout reveal">
+                <div class="brand-assets">
+                    <img src="android-chrome-192x192.png" alt="" width="64" height="64">
+                    <div>
+                        <h2 data-en="Media enquiries" data-fa="ارتباط با رسانه‌ها">ارتباط با رسانه‌ها</h2>
+                        <p data-en="For interviews, logos and brand assets, get in touch." data-fa="برای مصاحبه، لوگو و فایل‌های برند با ما در تماس باشید.">برای مصاحبه، لوگو و فایل‌های برند با ما در تماس باشید.</p>
+                    </div>
+                </div>
+                <a class="btn btn--primary" href="mailto:info@fiveta.ir?subject=Press"><i class="fas fa-envelope" aria-hidden="true"></i><span data-en="Contact press team" data-fa="تماس با روابط عمومی">تماس با روابط عمومی</span></a>
+            </div>
+        </section>
+    </main>
+
+    <!-- site:footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer__grid">
+                <div class="site-footer__about">
+                    <a class="site-brand" href="index.html" aria-label="Fiveta Music">
+                        <img src="android-chrome-192x192.png" alt="" width="36" height="36" loading="lazy">
+                        <span data-en="Fiveta Music" data-fa="فایو تا">فایو تا</span>
+                    </a>
+                    <p data-en="Persian music, organised by mood, style and charts. Discover, play and share the songs you love." data-fa="موسیقی فارسی، دسته‌بندی‌شده بر اساس حال‌وهوا، سبک و فهرست‌های برتر. کشف کنید، گوش دهید و به اشتراک بگذارید.">موسیقی فارسی، دسته‌بندی‌شده بر اساس حال‌وهوا، سبک و فهرست‌های برتر. کشف کنید، گوش دهید و به اشتراک بگذارید.</p>
+                    <div class="site-footer__social">
+                        <a href="mailto:info@fiveta.ir" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+                        <a href="https://www.instagram.com/fiveta_music" target="_blank" rel="noopener me" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a href="https://www.aparat.com/FiveTa" target="_blank" rel="noopener me" aria-label="Aparat"><i class="fas fa-circle-play" aria-hidden="true"></i></a>
+                        <a href="https://www.youtube.com/fivetamusic" target="_blank" rel="noopener me" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+                <nav data-en-label="Listen" data-fa-label="گوش دهید" aria-label="گوش دهید">
+                    <h2 data-en="Listen" data-fa="گوش دهید">گوش دهید</h2>
+                    <ul>
+                        <li><a href="-1-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B4%D8%A7%D8%AF.html" data-en="Happy" data-fa="آهنگ شاد">آهنگ شاد</a></li>
+                        <li><a href="-3-%D8%A2%D9%87%D9%86%DA%AF%20%D8%BA%D9%85%DA%AF%DB%8C%D9%86.html" data-en="Sad" data-fa="آهنگ غمگین">آهنگ غمگین</a></li>
+                        <li><a href="-6-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B3%D9%86%D8%AA%DB%8C.html" data-en="Traditional" data-fa="آهنگ سنتی">آهنگ سنتی</a></li>
+                        <li><a href="-12-%D8%A8%DB%8C%20%DA%A9%D9%84%D8%A7%D9%85.html" data-en="Instrumental" data-fa="بی کلام">بی کلام</a></li>
+                        <li><a href="-9-%D8%B1%D9%85%DB%8C%DA%A9%D8%B3.html" data-en="Remix" data-fa="رمیکس">رمیکس</a></li>
+                        <li><a href="-310-%D8%A8%D8%B1%D8%AA%D8%B1%DB%8C%D9%86%20%D8%A2%D9%87%D9%86%DA%AF%E2%80%8C%D9%87%D8%A7%DB%8C%20%D8%B3%D8%A7%D9%84.html" data-en="Top of the Year" data-fa="برترین آهنگ‌های سال">برترین آهنگ‌های سال</a></li>
+                        <li><a href="index.html#genres" data-en="All genres →" data-fa="همه سبک‌ها ←">همه سبک‌ها ←</a></li>
+                    </ul>
+                </nav>
+                <nav data-en-label="Product" data-fa-label="محصول" aria-label="محصول">
+                    <h2 data-en="Product" data-fa="محصول">محصول</h2>
+                    <ul>
+                        <li><a href="features.html" data-en="Features" data-fa="ویژگی‌ها">ویژگی‌ها</a></li>
+                        <li><a href="ai.html" data-en="AI discovery" data-fa="کشف هوشمند">کشف هوشمند</a></li>
+                        <li><a href="location.html" data-en="Location discovery" data-fa="کشف مکانی">کشف مکانی</a></li>
+                        <li><a href="premium.html" data-en="Premium" data-fa="پرمیوم">پرمیوم</a></li>
+                        <li><a href="mobile-app.html" data-en="Mobile app" data-fa="اپلیکیشن موبایل">اپلیکیشن موبایل</a></li>
+                        <li><a href="download.html" data-en="Download" data-fa="دانلود">دانلود</a></li>
+                    </ul>
+                </nav>
+                <nav data-en-label="Company" data-fa-label="فایو تا" aria-label="فایو تا">
+                    <h2 data-en="Company" data-fa="فایو تا">فایو تا</h2>
+                    <ul>
+                        <li><a href="about.html" data-en="About us" data-fa="درباره ما">درباره ما</a></li>
+                        <li><a href="press.html" data-en="Press &amp; news" data-fa="اخبار و رسانه">اخبار و رسانه</a></li>
+                        <li><a href="careers.html" data-en="Careers" data-fa="فرصت‌های شغلی">فرصت‌های شغلی</a></li>
+                        <li><a href="mailto:info@fiveta.ir" data-en="Contact" data-fa="تماس با ما">تماس با ما</a></li>
+                    </ul>
+                </nav>
+                <nav data-en-label="Support" data-fa-label="پشتیبانی" aria-label="پشتیبانی">
+                    <h2 data-en="Support" data-fa="پشتیبانی">پشتیبانی</h2>
+                    <ul>
+                        <li><a href="help.html" data-en="Help center" data-fa="مرکز راهنما">مرکز راهنما</a></li>
+                        <li><a href="faq.html" data-en="FAQ" data-fa="سؤالات متداول">سؤالات متداول</a></li>
+                        <li><a href="terms.html" data-en="Terms of service" data-fa="شرایط استفاده">شرایط استفاده</a></li>
+                        <li><a href="privacy.html" data-en="Privacy policy" data-fa="حریم خصوصی">حریم خصوصی</a></li>
+                        <li><a href="cookie-policy.html" data-en="Cookie policy" data-fa="سیاست کوکی">سیاست کوکی</a></li>
+                        <li><a href="copyright.html" data-en="Copyright policy" data-fa="حق نشر">حق نشر</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <p class="site-footer__ip" data-en="Fiveta respects creators and their intellectual property. Music, artwork and trademarks belong to their respective owners. &lt;a href='copyright.html'&gt;Report a copyright concern&lt;/a&gt;." data-fa="فایو تا به پدیدآورندگان و مالکیت معنوی آن‌ها احترام می‌گذارد. موسیقی، آثار هنری و علائم تجاری متعلق به صاحبانشان است. &lt;a href='copyright.html'&gt;گزارش نگرانی درباره حق نشر&lt;/a&gt;.">فایو تا به پدیدآورندگان و مالکیت معنوی آن‌ها احترام می‌گذارد. موسیقی، آثار هنری و علائم تجاری متعلق به صاحبانشان است. <a href="copyright.html">گزارش نگرانی درباره حق نشر</a>.</p>
+            <div class="site-footer__bottom">
+                <p data-en="© 2026 Fiveta Music. All rights reserved." data-fa="© ۲۰۲۶ فایو تا. تمامی حقوق محفوظ است.">© ۲۰۲۶ فایو تا. تمامی حقوق محفوظ است.</p>
+                <p><a href="mailto:info@fiveta.ir" dir="ltr">info@fiveta.ir</a></p>
+            </div>
         </div>
-
-        <div class="press-item">
-            <h3 data-en="Launching Version 2.0" data-fa="راه‌اندازی نسخه جدید">Launching Version 2.0</h3>
-            <p style="margin-top: 0.5rem;" data-en="FiveTa 2.0 is now available with exciting new features." data-fa="نسخه ۲.۰ فایو تا با ویژگی‌های جدید راه‌اندازی شد.">FiveTa 2.0 is now available with exciting new features.</p>
-            <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-secondary);" data-en="June 6, 2023" data-fa="۱۵ خرداد ۱۴۰۲">June 6, 2023</p>
-        </div>
-
-        <div class="press-item">
-            <h3 data-en="Partnership with Iranian Artists" data-fa="تعاون با هنرمندان ایرانی">Partnership with Iranian Artists</h3>
-            <p style="margin-top: 0.5rem;" data-en="FiveTa partners with hundreds of Iranian artists." data-fa="فایو تا با صدها هنرمند ایرانی همکاری کرد.">FiveTa partners with hundreds of Iranian artists.</p>
-            <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-secondary);" data-en="May 26, 2023" data-fa="۲۰ اردیبهشت ۱۴۰۲">May 26, 2023</p>
-        </div>
-    </section>
-
-    <footer>
-        <p>&copy; 2026 Fiveta Music</p>
     </footer>
-
-    <script>
-        let currentLang = localStorage.getItem('language') || 'en';
-        function setLanguage(lang) {
-            currentLang = lang;
-            localStorage.setItem('language', lang);
-            const html = document.getElementById('html-root');
-            html.setAttribute('dir', lang === 'fa' ? 'rtl' : 'ltr');
-            html.setAttribute('lang', lang);
-            document.querySelectorAll('[data-en]').forEach(element => {
-                const text = element.getAttribute(`data-${lang}`);
-                if (text) element.innerHTML = text;
-            });
-            document.querySelectorAll('.lang-btn').forEach(btn => {
-                btn.classList.remove('active');
-                if (btn.getAttribute('data-lang') === lang) btn.classList.add('active');
-            });
-        }
-        document.addEventListener('DOMContentLoaded', function() {
-            setLanguage(currentLang);
-            document.querySelectorAll('.lang-btn').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    setLanguage(this.getAttribute('data-lang'));
-                });
-            });
-        });
-    </script>
+    <button type="button" class="back-to-top" id="backToTop" data-en-label="Back to top" data-fa-label="بازگشت به بالا" aria-label="بازگشت به بالا"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
+    <div class="toast" id="siteToast" role="status" aria-live="polite"></div>
+    <script src="assets/site.js"></script>
+    <!-- /site:footer -->
 </body>
 </html>

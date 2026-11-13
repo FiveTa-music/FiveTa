@@ -1,122 +1,422 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" id="html-root">
+<html lang="fa" dir="rtl">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Mobile App - Fiveta Music | اپلیکیشن موبایل - فایو تا</title>
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        :root {
-            --primary-color: #6366f1;
-            --dark-bg: #0f172a;
-            --text-primary: #f8fafc;
-            --text-secondary: #cbd5e1;
-            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    <title>اپلیکیشن موبایل - فایو تا | Fiveta Mobile App</title>
+    <meta name="description" content="فایو تا را روی گوشی اندروید یا آیفون نصب کنید و موسیقی را همیشه همراه داشته باشید.">
+    <link rel="canonical" href="https://fiveta.ir/mobile-app.html">
+    <!-- site:head -->
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Fiveta">
+    <meta name="format-detection" content="telephone=no">
+
+    <!-- Social sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Fiveta Music | فایو تا">
+    <meta property="og:title" content="اپلیکیشن موبایل - فایو تا | Fiveta Mobile App">
+    <meta property="og:description" content="فایو تا را روی گوشی اندروید یا آیفون نصب کنید و موسیقی را همیشه همراه داشته باشید.">
+    <meta property="og:url" content="https://fiveta.ir/mobile-app.html">
+    <meta property="og:image" content="https://fiveta.ir/android-chrome-512x512.png">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:image:alt" content="Fiveta Music">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="اپلیکیشن موبایل - فایو تا | Fiveta Mobile App">
+    <meta name="twitter:description" content="فایو تا را روی گوشی اندروید یا آیفون نصب کنید و موسیقی را همیشه همراه داشته باشید.">
+    <meta name="twitter:image" content="https://fiveta.ir/android-chrome-512x512.png">
+
+    <!-- Icons & assets -->
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap">
+    <!-- icons are decorative: load without blocking first paint -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    <link rel="stylesheet" href="assets/site.css">
+    <script>
+        /* apply language (?lang= link or saved choice) + theme before first paint */
+        (function () {
+            var d = document.documentElement, l = 'fa', th = null;
+            var q = /[?&]lang=(fa|en)\b/.exec(location.search);
+            try {
+                l = q ? q[1] : (localStorage.getItem('language') || 'fa');
+                if (q) localStorage.setItem('language', l);
+                th = localStorage.getItem('theme');
+            } catch (e) { if (q) l = q[1]; }
+            d.lang = l;
+            d.dir = l === 'en' ? 'ltr' : 'rtl';
+            if (th === 'light' || th === 'dark') d.setAttribute('data-theme', th);
+            /* markup is Persian: hide briefly until site.js swaps in English (failsafe 1.5s) */
+            if (l === 'en') { d.classList.add('i18n-pending'); setTimeout(function () { d.classList.remove('i18n-pending'); }, 1500); }
+        })();
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "فایو تا",
+          "item": "https://fiveta.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "اپلیکیشن موبایل",
+          "item": "https://fiveta.ir/mobile-app.html"
         }
-        body { font-family: 'Poppins', sans-serif; background: var(--dark-bg); color: var(--text-primary); overflow-x: hidden; }
-        [dir="rtl"] body { font-family: 'Vazirmatn', sans-serif; }
-        .animated-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); }
-        nav { position: fixed; top: 0; width: 100%; padding: 1.5rem 5%; display: flex; justify-content: space-between; align-items: center; z-index: 1000; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
-        .logo { font-size: 1.8rem; font-weight: 800; background: var(--gradient-1); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; display: flex; align-items: center; gap: 0.5rem; cursor: pointer; }
-        .lang-switcher { display: flex; gap: 0.5rem; background: rgba(255, 255, 255, 0.05); padding: 0.5rem; border-radius: 25px; }
-        .lang-btn { padding: 0.5rem 1rem; background: transparent; border: none; color: var(--text-secondary); cursor: pointer; border-radius: 20px; font-weight: 600; }
-        .lang-btn.active { background: var(--gradient-1); color: white; }
-        .hero { min-height: 60vh; display: flex; align-items: center; justify-content: center; padding: 6rem 5% 3rem; }
-        .hero-title { font-size: clamp(2.5rem, 8vw, 5rem); font-weight: 800; background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-        .section { padding: 4rem 5%; max-width: 1400px; margin: 0 auto; }
-        .features-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin: 2rem 0; }
-        .feature-item { padding: 2rem; background: rgba(255, 255, 255, 0.03); border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.05); }
-        .feature-item i { font-size: 2rem; color: var(--primary-color); margin-bottom: 1rem; }
-        .feature-item h3 { margin: 1rem 0 0.5rem; }
-        footer { padding: 3rem 5%; background: rgba(15, 23, 42, 0.5); border-top: 1px solid rgba(255, 255, 255, 0.05); text-align: center; color: var(--text-secondary); }
+      ]
+    }
+    </script>
+    <!-- /site:head -->
+    <style>
+        .app-hero__grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+            gap: clamp(2rem, 6vw, 4rem);
+            align-items: center;
+            text-align: start;
+        }
+        .app-hero__grid .page-hero__lead { margin-inline: 0; }
+        .app-hero__grid .page-hero__actions { justify-content: flex-start; }
+
+        /* CSS phone mock-up */
+        .phone {
+            width: min(260px, 70vw);
+            aspect-ratio: 9 / 19;
+            margin-inline: auto;
+            padding: 12px;
+            border-radius: 42px;
+            background: linear-gradient(160deg, #2a3350, #0f1424);
+            border: 1px solid var(--border-strong);
+            box-shadow: 0 40px 90px rgba(2, 6, 23, .6), inset 0 0 0 2px rgba(255,255,255,.04);
+            position: relative;
+        }
+        .phone::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            width: 70px; height: 18px;
+            margin-left: -35px;
+            border-radius: 12px;
+            background: #05070f;
+            z-index: 1;
+        }
+        .phone__screen {
+            height: 100%;
+            border-radius: 32px;
+            overflow: hidden;
+            background: linear-gradient(180deg, #1b1f3b 0%, #0b1020 70%);
+            padding: 48px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .phone__art {
+            aspect-ratio: 1;
+            border-radius: 18px;
+            background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.35), transparent 40%), linear-gradient(135deg, #667eea, #764ba2 55%, #f5576c);
+            display: grid;
+            place-items: center;
+        }
+        .phone__art img { width: 42%; border-radius: 18px; }
+        .phone__row { height: 34px; border-radius: 10px; background: rgba(255,255,255,.06); display: flex; align-items: center; gap: 8px; padding: 0 8px; }
+        .phone__row::before { content: ''; width: 22px; height: 22px; border-radius: 6px; background: var(--gradient-1); }
+        .phone__row:nth-child(3)::before { background: var(--gradient-2); }
+        .phone__row:nth-child(4)::before { background: var(--gradient-3); }
+        .phone__row::after { content: ''; height: 6px; flex: 1; max-width: 60%; border-radius: 3px; background: rgba(255,255,255,.18); }
+
+        .steps { counter-reset: step; list-style: none; display: grid; gap: .9rem; margin-top: 1.25rem; }
+        .steps li {
+            counter-increment: step;
+            display: flex;
+            gap: .9rem;
+            align-items: flex-start;
+            color: var(--text-secondary);
+        }
+        .steps li::before {
+            content: counter(step);
+            flex-shrink: 0;
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--accent-soft);
+            color: var(--accent-text);
+            font-weight: 700;
+            font-size: .85rem;
+        }
+        [dir="rtl"] .steps li::before { content: counter(step, persian); }
+        .platform-head { display: flex; align-items: center; gap: .9rem; }
+        .platform-head .icon-badge { margin: 0; }
+        .platform-head h3 { margin: 0; font-size: 1.25rem; }
+
+        @media (max-width: 860px) {
+            .app-hero__grid { grid-template-columns: 1fr; text-align: center; }
+            .app-hero__grid .page-hero__lead { margin-inline: auto; }
+            .app-hero__grid .page-hero__actions { justify-content: center; }
+        }
     </style>
 </head>
 <body>
     <div class="animated-bg"></div>
-    <nav>
-        <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
-            <span>🎵</span>
-            <span data-en="Fiveta Music" data-fa="فایو تا">Fiveta Music</span>
-        </div>
-        <div style="display: flex; gap: 1rem; align-items: center;">
-            <div class="lang-switcher">
-                <button class="lang-btn" data-lang="en">EN</button>
-                <button class="lang-btn active" data-lang="fa">فا</button>
-            </div>
-        </div>
-    </nav>
 
-    <section class="hero">
-        <div style="text-align: center;">
-            <h1 class="hero-title" data-en="Mobile App" data-fa="اپلیکیشن موبایل">Mobile App</h1>
-            <p style="font-size: 1.2rem; color: var(--text-secondary); margin-top: 1rem;" data-en="Take music everywhere with you" data-fa="موسیقی را همیشه با خود ببرید">Take music everywhere with you</p>
+    <!-- site:header -->
+    <a class="skip-link" href="#main" data-en="Skip to content" data-fa="رفتن به محتوا">رفتن به محتوا</a>
+    <header class="site-header" id="siteHeader">
+        <div class="site-header__inner">
+            <a class="site-brand" href="index.html" aria-label="Fiveta Music">
+                <img src="android-chrome-192x192.png" alt="" width="36" height="36">
+                <span data-en="Fiveta" data-fa="فایو تا">فایو تا</span>
+            </a>
+            <nav class="site-nav" id="siteNav" data-en-label="Main" data-fa-label="منوی اصلی" aria-label="منوی اصلی">
+                <ul>
+                    <li><a href="index.html" data-en="Home" data-fa="خانه">خانه</a></li>
+                    <li><a href="index.html#genres" data-en="Browse" data-fa="سبک‌ها">سبک‌ها</a></li>
+                    <li><a href="features.html" data-en="Features" data-fa="ویژگی‌ها">ویژگی‌ها</a></li>
+                    <li><a href="ai.html" data-en="AI" data-fa="هوش مصنوعی">هوش مصنوعی</a></li>
+                    <li><a href="location.html" data-en="Location" data-fa="موقعیت مکانی">موقعیت مکانی</a></li>
+                    <li><a href="premium.html" data-en="Premium" data-fa="پرمیوم">پرمیوم</a></li>
+                    <li><a href="faq.html" data-en="FAQ" data-fa="سؤالات">سؤالات</a></li>
+                </ul>
+                <div class="site-nav__extra">
+                    <a class="btn btn--primary" href="-1-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B4%D8%A7%D8%AF.html"><i class="fas fa-play" aria-hidden="true"></i><span data-en="Start listening" data-fa="شروع پخش">شروع پخش</span></a>
+                </div>
+            </nav>
+            <div class="site-actions">
+                <div class="lang-toggle" role="group" aria-label="Language / زبان">
+                    <button type="button" data-lang="fa" aria-pressed="true" lang="fa">فا</button>
+                    <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+                </div>
+                <button type="button" class="icon-button theme-toggle" data-mode="auto" aria-label="پوسته: خودکار (تنظیمات سیستم) — تغییر پوسته" title="پوسته: خودکار (تنظیمات سیستم)">
+                    <i class="fas fa-circle-half-stroke ti-auto" aria-hidden="true"></i>
+                    <i class="fas fa-sun ti-light" aria-hidden="true"></i>
+                    <i class="fas fa-moon ti-dark" aria-hidden="true"></i>
+                </button>
+                <a class="btn btn--primary btn--sm site-cta" href="-1-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B4%D8%A7%D8%AF.html"><i class="fas fa-play" aria-hidden="true"></i><span data-en="Listen now" data-fa="شروع پخش">شروع پخش</span></a>
+                <button type="button" class="site-menu-btn" id="siteMenuBtn" aria-controls="siteNav" aria-expanded="false" data-en-label="Open menu" data-fa-label="باز کردن منو" aria-label="باز کردن منو"><span></span></button>
+            </div>
         </div>
-    </section>
+    </header>
+    <div class="site-nav-backdrop" id="siteNavBackdrop" hidden></div>
+    <!-- /site:header -->
 
-    <section class="section">
-        <h2 style="font-size: 2rem; margin-bottom: 2rem;" data-en="App Features" data-fa="ویژگی‌های اپلیکیشن">App Features</h2>
-        <div class="features-list">
-            <div class="feature-item">
-                <i class="fas fa-mobile-alt"></i>
-                <h3 data-en="Optimized Interface" data-fa="رابط کاربری بهینه">Optimized Interface</h3>
-                <p style="color: var(--text-secondary);" data-en="Clean and user-friendly design" data-fa="طراحی تمیز و کاربر‌پسند">Clean and user-friendly design</p>
+    <main id="main">
+        <section class="page-hero">
+            <div class="container app-hero__grid">
+                <div>
+                    <span class="eyebrow"><i class="fas fa-mobile-screen" aria-hidden="true"></i><span data-en="Android & iPhone" data-fa="اندروید و آیفون">اندروید و آیفون</span></span>
+                    <h1 class="page-hero__title" data-en="Take music <span class='text-gradient'>everywhere</span>" data-fa="موسیقی را <span class='text-gradient'>همیشه همراه</span> داشته باشید">موسیقی را <span class="text-gradient">همیشه همراه</span> داشته باشید</h1>
+                    <p class="page-hero__lead" data-en="Install Fiveta on your phone's home screen in a few seconds — it opens full-screen, just like an app." data-fa="فایو تا را در چند ثانیه روی صفحه اصلی گوشی نصب کنید؛ تمام‌صفحه و درست مثل یک اپلیکیشن باز می‌شود.">فایو تا را در چند ثانیه روی صفحه اصلی گوشی نصب کنید؛ تمام‌صفحه و درست مثل یک اپلیکیشن باز می‌شود.</p>
+                    <div class="page-hero__actions">
+                        <button type="button" class="btn btn--primary btn--lg" id="installBtn" hidden>
+                            <i class="fas fa-download" aria-hidden="true"></i>
+                            <span data-en="Install now" data-fa="همین حالا نصب کنید">همین حالا نصب کنید</span>
+                        </button>
+                        <a class="btn btn--primary btn--lg" href="#install" id="installHowTo">
+                            <i class="fas fa-download" aria-hidden="true"></i>
+                            <span data-en="How to install" data-fa="روش نصب">روش نصب</span>
+                        </a>
+                        <a class="btn btn--ghost btn--lg" href="index.html#genres">
+                            <i class="fas fa-play" aria-hidden="true"></i>
+                            <span data-en="Listen in browser" data-fa="پخش در مرورگر">پخش در مرورگر</span>
+                        </a>
+                    </div>
+                </div>
+                <div aria-hidden="true">
+                    <div class="phone">
+                        <div class="phone__screen">
+                            <div class="phone__art"><img src="android-chrome-192x192.png" alt="" width="192" height="192"></div>
+                            <div class="phone__row"></div>
+                            <div class="phone__row"></div>
+                            <div class="phone__row"></div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="feature-item">
-                <i class="fas fa-download"></i>
-                <h3 data-en="Offline Downloads" data-fa="دانلود آفلاین">Offline Downloads</h3>
-                <p style="color: var(--text-secondary);" data-en="Download music to listen later" data-fa="موسیقی را دانلود کنید و بعداً گوش دهید">Download music to listen later</p>
+        </section>
+
+        <section class="container" aria-labelledby="features-title">
+            <div class="section-header reveal">
+                <h2 class="section-title" id="features-title" data-en="App features" data-fa="ویژگی‌های اپلیکیشن">ویژگی‌های اپلیکیشن</h2>
             </div>
-            <div class="feature-item">
-                <i class="fas fa-battery-full"></i>
-                <h3 data-en="Battery Optimization" data-fa="بهینه‌سازی باتری">Battery Optimization</h3>
-                <p style="color: var(--text-secondary);" data-en="Lower battery consumption" data-fa="مصرف باتری پایین‌تر">Lower battery consumption</p>
+            <div class="grid">
+                <div class="card card--hover reveal">
+                    <span class="icon-badge" aria-hidden="true"><i class="fas fa-wand-magic-sparkles"></i></span>
+                    <h3 data-en="Optimised interface" data-fa="رابط کاربری بهینه">رابط کاربری بهینه</h3>
+                    <p data-en="A clean, easy-to-use design made for small screens." data-fa="طراحی تمیز و کاربرپسند، مناسب صفحه‌های کوچک.">طراحی تمیز و کاربرپسند، مناسب صفحه‌های کوچک.</p>
+                </div>
+                <div class="card card--hover reveal">
+                    <span class="icon-badge icon-badge--2" aria-hidden="true"><i class="fas fa-download"></i></span>
+                    <h3 data-en="Offline downloads" data-fa="دانلود آفلاین">دانلود آفلاین</h3>
+                    <p data-en="Download music and listen later, even without internet." data-fa="موسیقی را دانلود کنید و بعداً، حتی بدون اینترنت، گوش دهید.">موسیقی را دانلود کنید و بعداً، حتی بدون اینترنت، گوش دهید.</p>
+                </div>
+                <div class="card card--hover reveal">
+                    <span class="icon-badge icon-badge--4" aria-hidden="true"><i class="fas fa-battery-three-quarters"></i></span>
+                    <h3 data-en="Battery friendly" data-fa="بهینه‌سازی باتری">بهینه‌سازی باتری</h3>
+                    <p data-en="Lower battery consumption while you listen." data-fa="مصرف باتری کمتر هنگام پخش موسیقی.">مصرف باتری کمتر هنگام پخش موسیقی.</p>
+                </div>
+                <div class="card card--hover reveal">
+                    <span class="icon-badge icon-badge--3" aria-hidden="true"><i class="fas fa-cloud"></i></span>
+                    <h3 data-en="Cloud sync" data-fa="همگام‌سازی ابری">همگام‌سازی ابری</h3>
+                    <p data-en="Stay in sync across all your devices." data-fa="در همه دستگاه‌هایتان همگام بمانید.">در همه دستگاه‌هایتان همگام بمانید.</p>
+                </div>
             </div>
-            <div class="feature-item">
-                <i class="fas fa-cloud"></i>
-                <h3 data-en="Cloud Sync" data-fa="تزامن ابری">Cloud Sync</h3>
-                <p style="color: var(--text-secondary);" data-en="Sync across all your devices" data-fa="در تمام دستگاه‌ها تزامن شود">Sync across all your devices</p>
+        </section>
+
+        <section class="container section" id="install" aria-labelledby="install-title">
+            <div class="section-header reveal">
+                <h2 class="section-title" id="install-title" data-en="Install in 3 steps" data-fa="نصب در ۳ مرحله">نصب در ۳ مرحله</h2>
+                <p class="section-subtitle" data-en="No app store needed. Open fiveta.ir on your phone, then:" data-fa="نیازی به اپ استور نیست. fiveta.ir را در گوشی باز کنید و سپس:">نیازی به اپ استور نیست. fiveta.ir را در گوشی باز کنید و سپس:</p>
+            </div>
+            <div class="grid">
+                <div class="card reveal">
+                    <div class="platform-head">
+                        <span class="icon-badge icon-badge--4" aria-hidden="true"><i class="fab fa-android"></i></span>
+                        <h3 data-en="Android (Chrome)" data-fa="اندروید (کروم)">اندروید (کروم)</h3>
+                    </div>
+                    <ol class="steps">
+                        <li data-en="Tap the ⋮ menu in the top corner." data-fa="روی منوی ⋮ در گوشه بالا بزنید.">روی منوی ⋮ در گوشه بالا بزنید.</li>
+                        <li data-en="Choose “Add to Home screen” or “Install app”." data-fa="گزینه «افزودن به صفحه اصلی» یا «نصب برنامه» را انتخاب کنید.">گزینه «افزودن به صفحه اصلی» یا «نصب برنامه» را انتخاب کنید.</li>
+                        <li data-en="Confirm — the Fiveta icon appears on your home screen." data-fa="تأیید کنید؛ آیکون فایو تا روی صفحه اصلی ظاهر می‌شود.">تأیید کنید؛ آیکون فایو تا روی صفحه اصلی ظاهر می‌شود.</li>
+                    </ol>
+                </div>
+                <div class="card reveal">
+                    <div class="platform-head">
+                        <span class="icon-badge" aria-hidden="true"><i class="fab fa-apple"></i></span>
+                        <h3 data-en="iPhone & iPad (Safari)" data-fa="آیفون و آیپد (سافاری)">آیفون و آیپد (سافاری)</h3>
+                    </div>
+                    <ol class="steps">
+                        <li data-en="Tap the Share button at the bottom of the screen." data-fa="روی دکمه اشتراک‌گذاری (Share) پایین صفحه بزنید.">روی دکمه اشتراک‌گذاری (Share) پایین صفحه بزنید.</li>
+                        <li data-en="Scroll down and choose “Add to Home Screen”." data-fa="پایین بروید و «Add to Home Screen» را انتخاب کنید.">پایین بروید و «Add to Home Screen» را انتخاب کنید.</li>
+                        <li data-en="Tap “Add” — Fiveta is now on your home screen." data-fa="روی «Add» بزنید؛ فایو تا روی صفحه اصلی اضافه شد.">روی «Add» بزنید؛ فایو تا روی صفحه اصلی اضافه شد.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section class="container" style="padding-bottom: 0;">
+            <div class="callout reveal">
+                <div>
+                    <h2 data-en="Want even more?" data-fa="امکانات بیشتر می‌خواهید؟">امکانات بیشتر می‌خواهید؟</h2>
+                    <p data-en="Premium adds ad-free listening, higher quality and offline downloads." data-fa="پرمیوم پخش بدون تبلیغ، کیفیت بالاتر و دانلود آفلاین را اضافه می‌کند.">پرمیوم پخش بدون تبلیغ، کیفیت بالاتر و دانلود آفلاین را اضافه می‌کند.</p>
+                </div>
+                <a class="btn btn--primary" href="premium.html"><i class="fas fa-crown" aria-hidden="true"></i><span data-en="See Premium" data-fa="مشاهده پرمیوم">مشاهده پرمیوم</span></a>
+            </div>
+        </section>
+    </main>
+
+    <!-- site:footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer__grid">
+                <div class="site-footer__about">
+                    <a class="site-brand" href="index.html" aria-label="Fiveta Music">
+                        <img src="android-chrome-192x192.png" alt="" width="36" height="36" loading="lazy">
+                        <span data-en="Fiveta Music" data-fa="فایو تا">فایو تا</span>
+                    </a>
+                    <p data-en="Persian music, organised by mood, style and charts. Discover, play and share the songs you love." data-fa="موسیقی فارسی، دسته‌بندی‌شده بر اساس حال‌وهوا، سبک و فهرست‌های برتر. کشف کنید، گوش دهید و به اشتراک بگذارید.">موسیقی فارسی، دسته‌بندی‌شده بر اساس حال‌وهوا، سبک و فهرست‌های برتر. کشف کنید، گوش دهید و به اشتراک بگذارید.</p>
+                    <div class="site-footer__social">
+                        <a href="mailto:info@fiveta.ir" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+                        <a href="https://www.instagram.com/fiveta_music" target="_blank" rel="noopener me" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a href="https://www.aparat.com/FiveTa" target="_blank" rel="noopener me" aria-label="Aparat"><i class="fas fa-circle-play" aria-hidden="true"></i></a>
+                        <a href="https://www.youtube.com/fivetamusic" target="_blank" rel="noopener me" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+                <nav data-en-label="Listen" data-fa-label="گوش دهید" aria-label="گوش دهید">
+                    <h2 data-en="Listen" data-fa="گوش دهید">گوش دهید</h2>
+                    <ul>
+                        <li><a href="-1-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B4%D8%A7%D8%AF.html" data-en="Happy" data-fa="آهنگ شاد">آهنگ شاد</a></li>
+                        <li><a href="-3-%D8%A2%D9%87%D9%86%DA%AF%20%D8%BA%D9%85%DA%AF%DB%8C%D9%86.html" data-en="Sad" data-fa="آهنگ غمگین">آهنگ غمگین</a></li>
+                        <li><a href="-6-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B3%D9%86%D8%AA%DB%8C.html" data-en="Traditional" data-fa="آهنگ سنتی">آهنگ سنتی</a></li>
+                        <li><a href="-12-%D8%A8%DB%8C%20%DA%A9%D9%84%D8%A7%D9%85.html" data-en="Instrumental" data-fa="بی کلام">بی کلام</a></li>
+                        <li><a href="-9-%D8%B1%D9%85%DB%8C%DA%A9%D8%B3.html" data-en="Remix" data-fa="رمیکس">رمیکس</a></li>
+                        <li><a href="-310-%D8%A8%D8%B1%D8%AA%D8%B1%DB%8C%D9%86%20%D8%A2%D9%87%D9%86%DA%AF%E2%80%8C%D9%87%D8%A7%DB%8C%20%D8%B3%D8%A7%D9%84.html" data-en="Top of the Year" data-fa="برترین آهنگ‌های سال">برترین آهنگ‌های سال</a></li>
+                        <li><a href="index.html#genres" data-en="All genres →" data-fa="همه سبک‌ها ←">همه سبک‌ها ←</a></li>
+                    </ul>
+                </nav>
+                <nav data-en-label="Product" data-fa-label="محصول" aria-label="محصول">
+                    <h2 data-en="Product" data-fa="محصول">محصول</h2>
+                    <ul>
+                        <li><a href="features.html" data-en="Features" data-fa="ویژگی‌ها">ویژگی‌ها</a></li>
+                        <li><a href="ai.html" data-en="AI discovery" data-fa="کشف هوشمند">کشف هوشمند</a></li>
+                        <li><a href="location.html" data-en="Location discovery" data-fa="کشف مکانی">کشف مکانی</a></li>
+                        <li><a href="premium.html" data-en="Premium" data-fa="پرمیوم">پرمیوم</a></li>
+                        <li><a href="mobile-app.html" data-en="Mobile app" data-fa="اپلیکیشن موبایل">اپلیکیشن موبایل</a></li>
+                        <li><a href="download.html" data-en="Download" data-fa="دانلود">دانلود</a></li>
+                    </ul>
+                </nav>
+                <nav data-en-label="Company" data-fa-label="فایو تا" aria-label="فایو تا">
+                    <h2 data-en="Company" data-fa="فایو تا">فایو تا</h2>
+                    <ul>
+                        <li><a href="about.html" data-en="About us" data-fa="درباره ما">درباره ما</a></li>
+                        <li><a href="press.html" data-en="Press &amp; news" data-fa="اخبار و رسانه">اخبار و رسانه</a></li>
+                        <li><a href="careers.html" data-en="Careers" data-fa="فرصت‌های شغلی">فرصت‌های شغلی</a></li>
+                        <li><a href="mailto:info@fiveta.ir" data-en="Contact" data-fa="تماس با ما">تماس با ما</a></li>
+                    </ul>
+                </nav>
+                <nav data-en-label="Support" data-fa-label="پشتیبانی" aria-label="پشتیبانی">
+                    <h2 data-en="Support" data-fa="پشتیبانی">پشتیبانی</h2>
+                    <ul>
+                        <li><a href="help.html" data-en="Help center" data-fa="مرکز راهنما">مرکز راهنما</a></li>
+                        <li><a href="faq.html" data-en="FAQ" data-fa="سؤالات متداول">سؤالات متداول</a></li>
+                        <li><a href="terms.html" data-en="Terms of service" data-fa="شرایط استفاده">شرایط استفاده</a></li>
+                        <li><a href="privacy.html" data-en="Privacy policy" data-fa="حریم خصوصی">حریم خصوصی</a></li>
+                        <li><a href="cookie-policy.html" data-en="Cookie policy" data-fa="سیاست کوکی">سیاست کوکی</a></li>
+                        <li><a href="copyright.html" data-en="Copyright policy" data-fa="حق نشر">حق نشر</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <p class="site-footer__ip" data-en="Fiveta respects creators and their intellectual property. Music, artwork and trademarks belong to their respective owners. &lt;a href='copyright.html'&gt;Report a copyright concern&lt;/a&gt;." data-fa="فایو تا به پدیدآورندگان و مالکیت معنوی آن‌ها احترام می‌گذارد. موسیقی، آثار هنری و علائم تجاری متعلق به صاحبانشان است. &lt;a href='copyright.html'&gt;گزارش نگرانی درباره حق نشر&lt;/a&gt;.">فایو تا به پدیدآورندگان و مالکیت معنوی آن‌ها احترام می‌گذارد. موسیقی، آثار هنری و علائم تجاری متعلق به صاحبانشان است. <a href="copyright.html">گزارش نگرانی درباره حق نشر</a>.</p>
+            <div class="site-footer__bottom">
+                <p data-en="© 2026 Fiveta Music. All rights reserved." data-fa="© ۲۰۲۶ فایو تا. تمامی حقوق محفوظ است.">© ۲۰۲۶ فایو تا. تمامی حقوق محفوظ است.</p>
+                <p><a href="mailto:info@fiveta.ir" dir="ltr">info@fiveta.ir</a></p>
             </div>
         </div>
-    </section>
-
-    <footer>
-        <p data-en="&copy; 2026 Fiveta Music. All rights reserved." data-fa="&copy; 2026 فایو تا. تمامی حقوق محفوظ است.">&copy; 2026 Fiveta Music. All rights reserved.</p>
     </footer>
+    <button type="button" class="back-to-top" id="backToTop" data-en-label="Back to top" data-fa-label="بازگشت به بالا" aria-label="بازگشت به بالا"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
+    <div class="toast" id="siteToast" role="status" aria-live="polite"></div>
+    <script src="assets/site.js"></script>
+    <!-- /site:footer -->
 
     <script>
-        let currentLang = localStorage.getItem('language') || 'fa';
-        
-        function setLanguage(lang) {
-            currentLang = lang;
-            localStorage.setItem('language', lang);
-            
-            const html = document.getElementById('html-root');
-            html.setAttribute('dir', lang === 'fa' ? 'rtl' : 'ltr');
-            html.setAttribute('lang', lang === 'fa' ? 'fa' : 'en');
-            
-            document.querySelectorAll('[data-en]').forEach(element => {
-                const text = element.getAttribute(`data-${lang}`);
-                if (text) element.innerHTML = text;
+        /* Offer a one-tap install where the browser supports it (Chrome/Edge on Android & desktop) */
+        (function () {
+            var deferred = null;
+            var btn = document.getElementById('installBtn');
+            var howTo = document.getElementById('installHowTo');
+            window.addEventListener('beforeinstallprompt', function (e) {
+                e.preventDefault();
+                deferred = e;
+                btn.hidden = false;
+                howTo.hidden = true;
             });
-            
-            document.querySelectorAll('.lang-btn').forEach(btn => {
-                btn.classList.remove('active');
-                if (btn.getAttribute('data-lang') === lang) btn.classList.add('active');
-            });
-        }
-        
-        document.addEventListener('DOMContentLoaded', function() {
-            setLanguage(currentLang);
-            document.querySelectorAll('.lang-btn').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    setLanguage(this.getAttribute('data-lang'));
+            btn.addEventListener('click', function () {
+                if (!deferred) return;
+                deferred.prompt();
+                deferred.userChoice.finally(function () {
+                    deferred = null;
+                    btn.hidden = true;
+                    howTo.hidden = false;
                 });
             });
-        });
+        })();
     </script>
 </body>
 </html>

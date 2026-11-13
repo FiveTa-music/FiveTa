@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>کشف هوشمند موسیقی با هوش مصنوعی - فایو تا | AI Music Discovery</title>
+    <meta name="description" content="برنامه فایو تا برای کشف هوشمند موسیقی: جستجو با زبان طبیعی، پیشنهادهای متناسب با حال، فعالیت و شرایط شما، و کاوش شخصی‌سازی‌شده. این قابلیت‌ها در حال توسعه هستند.">
+    <link rel="canonical" href="https://fiveta.ir/ai.html">
+    <!-- site:head -->
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Fiveta">
+    <meta name="format-detection" content="telephone=no">
+
+    <!-- Social sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Fiveta Music | فایو تا">
+    <meta property="og:title" content="کشف هوشمند موسیقی با هوش مصنوعی - فایو تا | AI Music Discovery">
+    <meta property="og:description" content="برنامه فایو تا برای کشف هوشمند موسیقی: جستجو با زبان طبیعی، پیشنهادهای متناسب با حال، فعالیت و شرایط شما، و کاوش شخصی‌سازی‌شده. این قابلیت‌ها در حال توسعه هستند.">
+    <meta property="og:url" content="https://fiveta.ir/ai.html">
+    <meta property="og:image" content="https://fiveta.ir/android-chrome-512x512.png">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:image:alt" content="Fiveta Music">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="کشف هوشمند موسیقی با هوش مصنوعی - فایو تا | AI Music Discovery">
+    <meta name="twitter:description" content="برنامه فایو تا برای کشف هوشمند موسیقی: جستجو با زبان طبیعی، پیشنهادهای متناسب با حال، فعالیت و شرایط شما، و کاوش شخصی‌سازی‌شده. این قابلیت‌ها در حال توسعه هستند.">
+    <meta name="twitter:image" content="https://fiveta.ir/android-chrome-512x512.png">
+
+    <!-- Icons & assets -->
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap">
+    <!-- icons are decorative: load without blocking first paint -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    <link rel="stylesheet" href="assets/site.css">
+    <script>
+        /* apply language (?lang= link or saved choice) + theme before first paint */
+        (function () {
+            var d = document.documentElement, l = 'fa', th = null;
+            var q = /[?&]lang=(fa|en)\b/.exec(location.search);
+            try {
+                l = q ? q[1] : (localStorage.getItem('language') || 'fa');
+                if (q) localStorage.setItem('language', l);
+                th = localStorage.getItem('theme');
+            } catch (e) { if (q) l = q[1]; }
+            d.lang = l;
+            d.dir = l === 'en' ? 'ltr' : 'rtl';
+            if (th === 'light' || th === 'dark') d.setAttribute('data-theme', th);
+            /* markup is Persian: hide briefly until site.js swaps in English (failsafe 1.5s) */
+            if (l === 'en') { d.classList.add('i18n-pending'); setTimeout(function () { d.classList.remove('i18n-pending'); }, 1500); }
+        })();
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "فایو تا",
+          "item": "https://fiveta.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "هوش مصنوعی",
+          "item": "https://fiveta.ir/ai.html"
+        }
+      ]
+    }
+    </script>
+    <!-- /site:head -->
+    <style>
+        .ai-hero-visual {
+            position: relative;
+            max-width: 560px;
+            margin: 2.5rem auto 0;
+            padding: 1rem;
+            border-radius: 24px;
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            box-shadow: var(--card-shadow-hover);
+            text-align: start;
+        }
+        .ai-hero-visual__input {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            padding: .85rem 1rem;
+            border-radius: 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+        }
+        .ai-hero-visual__input i { color: var(--accent-text); }
+        .ai-hero-visual__caret { display: inline-block; width: 2px; height: 1.1em; background: var(--accent-text); vertical-align: middle; animation: caret 1s steps(1) infinite; }
+        @keyframes caret { 50% { opacity: 0; } }
+        .ai-hero-visual__tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .85rem; }
+        .ai-hero-visual__tags span { padding: .2rem .65rem; border-radius: 999px; font-size: .8rem; background: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--accent-border); }
+        .ai-hero-visual__label { display: block; margin-top: .75rem; font-size: .78rem; color: var(--text-muted); text-align: center; }
+        .cap-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        @media (max-width: 960px) { .cap-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 600px) { .cap-cards { grid-template-columns: 1fr; } }
+        .principles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        @media (max-width: 820px) { .principles { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="animated-bg"></div>
+
+    <!-- site:header -->
+    <a class="skip-link" href="#main" data-en="Skip to content" data-fa="رفتن به محتوا">رفتن به محتوا</a>
+    <header class="site-header" id="siteHeader">
+        <div class="site-header__inner">
+            <a class="site-brand" href="index.html" aria-label="Fiveta Music">
+                <img src="android-chrome-192x192.png" alt="" width="36" height="36">
+                <span data-en="Fiveta" data-fa="فایو تا">فایو تا</span>
+            </a>
+            <nav class="site-nav" id="siteNav" data-en-label="Main" data-fa-label="منوی اصلی" aria-label="منوی اصلی">
+                <ul>
+                    <li><a href="index.html" data-en="Home" data-fa="خانه">خانه</a></li>
+                    <li><a href="index.html#genres" data-en="Browse" data-fa="سبک‌ها">سبک‌ها</a></li>
+                    <li><a href="features.html" data-en="Features" data-fa="ویژگی‌ها">ویژگی‌ها</a></li>
+                    <li><a href="ai.html" data-en="AI" data-fa="هوش مصنوعی">هوش مصنوعی</a></li>
+                    <li><a href="location.html" data-en="Location" data-fa="موقعیت مکانی">موقعیت مکانی</a></li>
+                    <li><a href="premium.html" data-en="Premium" data-fa="پرمیوم">پرمیوم</a></li>
+                    <li><a href="faq.html" data-en="FAQ" data-fa="سؤالات">سؤالات</a></li>
+                </ul>
+                <div class="site-nav__extra">
+                    <a class="btn btn--primary" href="-1-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B4%D8%A7%D8%AF.html"><i class="fas fa-play" aria-hidden="true"></i><span data-en="Start listening" data-fa="شروع پخش">شروع پخش</span></a>
+                </div>
+            </nav>
+            <div class="site-actions">
+                <div class="lang-toggle" role="group" aria-label="Language / زبان">
+                    <button type="button" data-lang="fa" aria-pressed="true" lang="fa">فا</button>
+                    <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+                </div>
+                <button type="button" class="icon-button theme-toggle" data-mode="auto" aria-label="پوسته: خودکار (تنظیمات سیستم) — تغییر پوسته" title="پوسته: خودکار (تنظیمات سیستم)">
+                    <i class="fas fa-circle-half-stroke ti-auto" aria-hidden="true"></i>
+                    <i class="fas fa-sun ti-light" aria-hidden="true"></i>
+                    <i class="fas fa-moon ti-dark" aria-hidden="true"></i>
+                </button>
+                <a class="btn btn--primary btn--sm site-cta" href="-1-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B4%D8%A7%D8%AF.html"><i class="fas fa-play" aria-hidden="true"></i><span data-en="Listen now" data-fa="شروع پخش">شروع پخش</span></a>
+                <button type="button" class="site-menu-btn" id="siteMenuBtn" aria-controls="siteNav" aria-expanded="false" data-en-label="Open menu" data-fa-label="باز کردن منو" aria-label="باز کردن منو"><span></span></button>
+            </div>
+        </div>
+    </header>
+    <div class="site-nav-backdrop" id="siteNavBackdrop" hidden></div>
+    <!-- /site:header -->
+
+    <main id="main">
+        <section class="page-hero">
+            <div class="container">
+                <span class="eyebrow"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><span data-en="AI & intelligence" data-fa="هوش مصنوعی">هوش مصنوعی</span></span>
+                <h1 class="page-hero__title" data-en="Music discovery that <span class='text-gradient'>understands you</span>" data-fa="کشف موسیقی که <span class='text-gradient'>شما را می‌فهمد</span>">کشف موسیقی که <span class="text-gradient">شما را می‌فهمد</span></h1>
+                <p class="page-hero__lead" data-en="Say what you're in the mood for, in your own words, and get music that fits the moment. Here's how we're designing intelligent discovery for Fiveta." data-fa="با زبان خودتان بگویید چه حالی دارید و موسیقی متناسب با همان لحظه را بشنوید. این صفحه توضیح می‌دهد کشف هوشمند فایو تا را چگونه طراحی می‌کنیم.">با زبان خودتان بگویید چه حالی دارید و موسیقی متناسب با همان لحظه را بشنوید. این صفحه توضیح می‌دهد کشف هوشمند فایو تا را چگونه طراحی می‌کنیم.</p>
+
+                <div class="ai-hero-visual" aria-hidden="true">
+                    <div class="ai-hero-visual__input">
+                        <i class="fas fa-comment-dots"></i>
+                        <span data-en="Something upbeat for a long drive" data-fa="یه چیز پرانرژی برای رانندگی طولانی">یه چیز پرانرژی برای رانندگی طولانی</span><span class="ai-hero-visual__caret"></span>
+                    </div>
+                    <div class="ai-hero-visual__tags">
+                        <span data-en="mood: upbeat" data-fa="حال: پرانرژی">حال: پرانرژی</span>
+                        <span data-en="activity: driving" data-fa="فعالیت: رانندگی">فعالیت: رانندگی</span>
+                        <span data-en="length: long playlist" data-fa="طول: پلی‌لیست بلند">طول: پلی‌لیست بلند</span>
+                    </div>
+                    <span class="ai-hero-visual__label" data-en="Illustration of a planned feature — not a screenshot" data-fa="تصویرسازی یک قابلیت برنامه‌ریزی‌شده؛ نه تصویر واقعی برنامه">تصویرسازی یک قابلیت برنامه‌ریزی‌شده؛ نه تصویر واقعی برنامه</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="notice reveal" role="note">
+                <i class="fas fa-flask" aria-hidden="true"></i>
+                <p data-en="<strong>In development.</strong> The AI features on this page are planned and not available yet. Today, Fiveta helps you discover music through 14 genre and mood categories, charts and search by song or artist name." data-fa="<strong>در حال توسعه.</strong> قابلیت‌های هوش مصنوعی این صفحه برنامه‌ریزی‌شده‌اند و هنوز در دسترس نیستند. امروز فایو تا با ۱۴ دسته سبک و حال، فهرست‌های برتر و جستجو با نام آهنگ یا خواننده به کشف موسیقی کمک می‌کند."><strong>در حال توسعه.</strong> قابلیت‌های هوش مصنوعی این صفحه برنامه‌ریزی‌شده‌اند و هنوز در دسترس نیستند. امروز فایو تا با ۱۴ دسته سبک و حال، فهرست‌های برتر و جستجو با نام آهنگ یا خواننده به کشف موسیقی کمک می‌کند.</p>
+            </div>
+        </div>
+
+        <!-- ===== How it works ===== -->
+        <section class="section container" aria-labelledby="how-title">
+            <div class="section-header reveal">
+                <span class="eyebrow"><i class="fas fa-diagram-project" aria-hidden="true"></i><span data-en="How it will work" data-fa="چگونه کار خواهد کرد">چگونه کار خواهد کرد</span></span>
+                <h2 class="section-title" id="how-title" data-en="From your words to the right music" data-fa="از حرف شما تا موسیقی مناسب">از حرف شما تا موسیقی مناسب</h2>
+                <p class="section-subtitle" data-en="A conceptual view of the planned discovery flow." data-fa="نمای مفهومی جریان کشف برنامه‌ریزی‌شده.">نمای مفهومی جریان کشف برنامه‌ریزی‌شده.</p>
+            </div>
+            <ol class="flow reveal">
+                <li>
+                    <span class="icon-badge" aria-hidden="true"><i class="fas fa-keyboard"></i></span>
+                    <h3 data-en="You ask" data-fa="شما می‌پرسید">شما می‌پرسید</h3>
+                    <p data-en="Type a mood, an activity, or a song you love — in Persian or English." data-fa="یک حال، یک فعالیت یا آهنگی که دوست دارید را بنویسید؛ فارسی یا انگلیسی.">یک حال، یک فعالیت یا آهنگی که دوست دارید را بنویسید؛ فارسی یا انگلیسی.</p>
+                    <div class="flow-chips"><span data-en="mood" data-fa="حال">حال</span><span data-en="activity" data-fa="فعالیت">فعالیت</span><span data-en="a song" data-fa="یک آهنگ">یک آهنگ</span></div>
+                </li>
+                <li>
+                    <span class="icon-badge icon-badge--6" aria-hidden="true"><i class="fas fa-brain"></i></span>
+                    <h3 data-en="Understanding intent" data-fa="درک منظور شما">درک منظور شما</h3>
+                    <p data-en="Your request is turned into musical traits: energy, genre, tempo, language, vocals or instrumental." data-fa="درخواست شما به ویژگی‌های موسیقایی تبدیل می‌شود: انرژی، سبک، ریتم، زبان، باکلام یا بی‌کلام.">درخواست شما به ویژگی‌های موسیقایی تبدیل می‌شود: انرژی، سبک، ریتم، زبان، باکلام یا بی‌کلام.</p>
+                    <div class="flow-chips"><span data-en="energy" data-fa="انرژی">انرژی</span><span data-en="genre" data-fa="سبک">سبک</span><span data-en="tempo" data-fa="ریتم">ریتم</span></div>
+                </li>
+                <li>
+                    <span class="icon-badge icon-badge--3" aria-hidden="true"><i class="fas fa-sliders"></i></span>
+                    <h3 data-en="Adding context" data-fa="افزودن شرایط">افزودن شرایط</h3>
+                    <p data-en="Time of day and what you've enjoyed before can refine results. Location is used only if you allow it." data-fa="زمان روز و آنچه قبلاً پسندیده‌اید نتیجه را دقیق‌تر می‌کند. موقعیت مکانی فقط با اجازه شما استفاده می‌شود.">زمان روز و آنچه قبلاً پسندیده‌اید نتیجه را دقیق‌تر می‌کند. موقعیت مکانی فقط با اجازه شما استفاده می‌شود.</p>
+                    <div class="flow-chips"><span data-en="time of day" data-fa="زمان روز">زمان روز</span><span data-en="listening history" data-fa="سابقه شنیدن">سابقه شنیدن</span><span data-en="location (optional)" data-fa="مکان (اختیاری)">مکان (اختیاری)</span></div>
+                </li>
+                <li>
+                    <span class="icon-badge icon-badge--2" aria-hidden="true"><i class="fas fa-list-check"></i></span>
+                    <h3 data-en="Your recommendations" data-fa="پیشنهادهای شما">پیشنهادهای شما</h3>
+                    <p data-en="A ready-to-play list, with a short note on why each pick fits — and easy ways to adjust it." data-fa="فهرستی آماده پخش، با توضیح کوتاهی درباره دلیل هر انتخاب و امکان تنظیم سریع آن.">فهرستی آماده پخش، با توضیح کوتاهی درباره دلیل هر انتخاب و امکان تنظیم سریع آن.</p>
+                    <div class="flow-chips"><span data-en="playlist" data-fa="پلی‌لیست">پلی‌لیست</span><span data-en="why this?" data-fa="چرا این؟">چرا این؟</span></div>
+                </li>
+            </ol>
+        </section>
+
+        <!-- ===== Example requests ===== -->
+        <section class="container" aria-labelledby="examples-title">
+            <div class="section-header reveal">
+                <h2 class="section-title" id="examples-title" data-en="Ask the way you talk" data-fa="همان‌طور که حرف می‌زنید بپرسید">همان‌طور که حرف می‌زنید بپرسید</h2>
+                <p class="section-subtitle" data-en="Examples of the kind of requests natural-language search is designed for." data-fa="نمونه‌هایی از درخواست‌هایی که جستجو با زبان طبیعی برایشان طراحی می‌شود.">نمونه‌هایی از درخواست‌هایی که جستجو با زبان طبیعی برایشان طراحی می‌شود.</p>
+            </div>
+            <div class="prompt-grid reveal">
+                <p class="prompt"><i class="fas fa-quote-right" aria-hidden="true"></i><span data-en="Calm instrumental music for studying" data-fa="موسیقی بی‌کلام آرام برای درس خواندن">موسیقی بی‌کلام آرام برای درس خواندن</span></p>
+                <p class="prompt"><i class="fas fa-quote-right" aria-hidden="true"></i><span data-en="Upbeat Persian pop for a party" data-fa="پاپ فارسی شاد برای مهمانی">پاپ فارسی شاد برای مهمانی</span></p>
+                <p class="prompt"><i class="fas fa-quote-right" aria-hidden="true"></i><span data-en="Traditional music for a rainy evening" data-fa="موسیقی سنتی برای یک عصر بارانی">موسیقی سنتی برای یک عصر بارانی</span></p>
+                <p class="prompt"><i class="fas fa-quote-right" aria-hidden="true"></i><span data-en="Songs similar to the one I just played" data-fa="آهنگ‌هایی شبیه همینی که الان پخش کردم">آهنگ‌هایی شبیه همینی که الان پخش کردم</span></p>
+                <p class="prompt"><i class="fas fa-quote-right" aria-hidden="true"></i><span data-en="High-energy remixes for a workout" data-fa="رمیکس‌های پرانرژی برای ورزش">رمیکس‌های پرانرژی برای ورزش</span></p>
+                <p class="prompt"><i class="fas fa-quote-right" aria-hidden="true"></i><span data-en="Sad songs, but nothing too slow" data-fa="آهنگ غمگین، ولی نه خیلی آرام">آهنگ غمگین، ولی نه خیلی آرام</span></p>
+            </div>
+        </section>
+
+        <!-- ===== Capabilities ===== -->
+        <section class="section container" aria-labelledby="caps-title">
+            <div class="section-header reveal">
+                <h2 class="section-title" id="caps-title" data-en="What intelligent discovery will add" data-fa="کشف هوشمند چه چیزی اضافه می‌کند">کشف هوشمند چه چیزی اضافه می‌کند</h2>
+            </div>
+            <div class="grid cap-cards">
+                <article class="card reveal">
+                    <span class="status status--planned" data-en="Planned" data-fa="برنامه‌ریزی‌شده">برنامه‌ریزی‌شده</span>
+                    <span class="icon-badge" aria-hidden="true"><i class="fas fa-bullseye"></i></span>
+                    <h3 data-en="Understanding intent" data-fa="درک منظور">درک منظور</h3>
+                    <p data-en="Knows that “something for a drive” and “road-trip music” mean the same thing." data-fa="می‌فهمد «یه چیزی برای رانندگی» و «موسیقی سفر جاده‌ای» یک منظور دارند.">می‌فهمد «یه چیزی برای رانندگی» و «موسیقی سفر جاده‌ای» یک منظور دارند.</p>
+                </article>
+                <article class="card reveal">
+                    <span class="status status--planned" data-en="Planned" data-fa="برنامه‌ریزی‌شده">برنامه‌ریزی‌شده</span>
+                    <span class="icon-badge icon-badge--3" aria-hidden="true"><i class="fas fa-comment-dots"></i></span>
+                    <h3 data-en="Natural-language search" data-fa="جستجو با زبان طبیعی">جستجو با زبان طبیعی</h3>
+                    <p data-en="Search with a description instead of an exact title — useful when you can't remember a name." data-fa="به‌جای نام دقیق، با توصیف جستجو کنید؛ مخصوصاً وقتی نام آهنگ یادتان نیست.">به‌جای نام دقیق، با توصیف جستجو کنید؛ مخصوصاً وقتی نام آهنگ یادتان نیست.</p>
+                </article>
+                <article class="card reveal">
+                    <span class="status status--planned" data-en="Planned" data-fa="برنامه‌ریزی‌شده">برنامه‌ریزی‌شده</span>
+                    <span class="icon-badge icon-badge--2" aria-hidden="true"><i class="fas fa-heart-pulse"></i></span>
+                    <h3 data-en="Context-aware recommendations" data-fa="پیشنهاد متناسب با شرایط">پیشنهاد متناسب با شرایط</h3>
+                    <p data-en="Suggestions that take the moment into account, not just your all-time favourites." data-fa="پیشنهادهایی که لحظه را در نظر می‌گیرند، نه فقط محبوب‌ترین‌های همیشگی شما را.">پیشنهادهایی که لحظه را در نظر می‌گیرند، نه فقط محبوب‌ترین‌های همیشگی شما را.</p>
+                </article>
+                <article class="card reveal">
+                    <span class="status status--planned" data-en="Planned" data-fa="برنامه‌ریزی‌شده">برنامه‌ریزی‌شده</span>
+                    <span class="icon-badge icon-badge--5" aria-hidden="true"><i class="fas fa-person-running"></i></span>
+                    <h3 data-en="Mood & activity discovery" data-fa="کشف بر اساس حال و فعالیت">کشف بر اساس حال و فعالیت</h3>
+                    <p data-en="Blend moods and activities — calm and focused, happy and energetic — beyond single categories." data-fa="ترکیب حال و فعالیت؛ آرام و متمرکز، شاد و پرانرژی؛ فراتر از یک دسته.">ترکیب حال و فعالیت؛ آرام و متمرکز، شاد و پرانرژی؛ فراتر از یک دسته.</p>
+                </article>
+                <article class="card reveal">
+                    <span class="status status--planned" data-en="Planned" data-fa="برنامه‌ریزی‌شده">برنامه‌ریزی‌شده</span>
+                    <span class="icon-badge icon-badge--4" aria-hidden="true"><i class="fas fa-filter"></i></span>
+                    <h3 data-en="Intelligent filtering" data-fa="فیلتر هوشمند">فیلتر هوشمند</h3>
+                    <p data-en="Narrow results the way you'd say it: “instrumental only”, “no remixes”, “Persian only”." data-fa="نتایج را همان‌طور که می‌گویید محدود کنید: «فقط بی‌کلام»، «بدون رمیکس»، «فقط فارسی».">نتایج را همان‌طور که می‌گویید محدود کنید: «فقط بی‌کلام»، «بدون رمیکس»، «فقط فارسی».</p>
+                </article>
+                <article class="card reveal">
+                    <span class="status status--planned" data-en="Planned" data-fa="برنامه‌ریزی‌شده">برنامه‌ریزی‌شده</span>
+                    <span class="icon-badge icon-badge--6" aria-hidden="true"><i class="fas fa-route"></i></span>
+                    <h3 data-en="Personalised exploration" data-fa="کاوش شخصی‌سازی‌شده">کاوش شخصی‌سازی‌شده</h3>
+                    <p data-en="Gently step outside your usual taste with picks that are new to you but still feel right." data-fa="با پیشنهادهایی تازه ولی هم‌سو با سلیقه‌تان، کمی از عادت‌های همیشگی فراتر بروید.">با پیشنهادهایی تازه ولی هم‌سو با سلیقه‌تان، کمی از عادت‌های همیشگی فراتر بروید.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ===== Today vs planned ===== -->
+        <section class="container" aria-labelledby="compare-title">
+            <div class="section-header reveal">
+                <h2 class="section-title" id="compare-title" data-en="Today, and with intelligent discovery" data-fa="امروز، و با کشف هوشمند">امروز، و با کشف هوشمند</h2>
+            </div>
+            <div class="compare-wrap reveal">
+                <table class="compare">
+                    <thead>
+                        <tr>
+                            <th scope="col" data-en="Task" data-fa="کار">کار</th>
+                            <th scope="col"><span class="status" data-en="Today" data-fa="امروز">امروز</span></th>
+                            <th scope="col"><span class="status status--planned" data-en="Planned" data-fa="برنامه‌ریزی‌شده">برنامه‌ریزی‌شده</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row" data-en="Finding a song" data-fa="پیدا کردن آهنگ">پیدا کردن آهنگ</th>
+                            <td data-en="Search by song or artist name" data-fa="جستجو با نام آهنگ یا خواننده">جستجو با نام آهنگ یا خواننده</td>
+                            <td data-en="Describe it in your own words" data-fa="توصیف با زبان خودتان">توصیف با زبان خودتان</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" data-en="Matching a mood" data-fa="یافتن موسیقی متناسب با حال">یافتن موسیقی متناسب با حال</th>
+                            <td data-en="Choose one of 14 categories" data-fa="انتخاب یکی از ۱۴ دسته">انتخاب یکی از ۱۴ دسته</td>
+                            <td data-en="Blend moods, activities and time of day" data-fa="ترکیب حال، فعالیت و زمان روز">ترکیب حال، فعالیت و زمان روز</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" data-en="Getting suggestions" data-fa="دریافت پیشنهاد">دریافت پیشنهاد</th>
+                            <td data-en="Charts and new releases" data-fa="فهرست‌های برتر و آهنگ‌های تازه">فهرست‌های برتر و آهنگ‌های تازه</td>
+                            <td data-en="Picks tuned to you, with reasons" data-fa="پیشنهادهای مخصوص شما، همراه با دلیل">پیشنهادهای مخصوص شما، همراه با دلیل</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ===== Principles ===== -->
+        <section class="section container" aria-labelledby="principles-title">
+            <div class="section-header reveal">
+                <h2 class="section-title" id="principles-title" data-en="Our principles for AI" data-fa="اصول ما برای هوش مصنوعی">اصول ما برای هوش مصنوعی</h2>
+            </div>
+            <div class="grid principles">
+                <div class="card reveal">
+                    <span class="icon-badge icon-badge--4" aria-hidden="true"><i class="fas fa-hand"></i></span>
+                    <h3 data-en="You stay in control" data-fa="کنترل دست شماست">کنترل دست شماست</h3>
+                    <p data-en="Suggestions are a starting point. You can always browse, search and play manually." data-fa="پیشنهادها فقط نقطه شروع‌اند. همیشه می‌توانید خودتان مرور، جستجو و پخش کنید.">پیشنهادها فقط نقطه شروع‌اند. همیشه می‌توانید خودتان مرور، جستجو و پخش کنید.</p>
+                </div>
+                <div class="card reveal">
+                    <span class="icon-badge icon-badge--3" aria-hidden="true"><i class="fas fa-eye"></i></span>
+                    <h3 data-en="Clear and explainable" data-fa="شفاف و قابل توضیح">شفاف و قابل توضیح</h3>
+                    <p data-en="AI-generated suggestions will be labelled, with a short reason why they were picked." data-fa="پیشنهادهای هوشمند برچسب‌گذاری می‌شوند و دلیل کوتاهی برای انتخابشان نمایش داده می‌شود.">پیشنهادهای هوشمند برچسب‌گذاری می‌شوند و دلیل کوتاهی برای انتخابشان نمایش داده می‌شود.</p>
+                </div>
+                <div class="card reveal">
+                    <span class="icon-badge" aria-hidden="true"><i class="fas fa-user-shield"></i></span>
+                    <h3 data-en="Privacy by design" data-fa="حریم خصوصی از ابتدا">حریم خصوصی از ابتدا</h3>
+                    <p data-en="Only the information needed for a feature is used, and sensitive context like location is always optional." data-fa="فقط اطلاعات لازم برای هر قابلیت استفاده می‌شود و اطلاعات حساسی مثل موقعیت مکانی همیشه اختیاری است.">فقط اطلاعات لازم برای هر قابلیت استفاده می‌شود و اطلاعات حساسی مثل موقعیت مکانی همیشه اختیاری است.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="container" style="padding-bottom: 0;">
+            <div class="callout reveal">
+                <div>
+                    <h2 data-en="Explore what's live today" data-fa="امکانات فعال امروز را ببینید">امکانات فعال امروز را ببینید</h2>
+                    <p data-en="While intelligent discovery is in development, 14 genres and moods are ready to play." data-fa="تا زمانی که کشف هوشمند آماده شود، ۱۴ سبک و حال آماده پخش هستند.">تا زمانی که کشف هوشمند آماده شود، ۱۴ سبک و حال آماده پخش هستند.</p>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:.75rem">
+                    <a class="btn btn--primary" href="index.html#genres"><i class="fas fa-play" aria-hidden="true"></i><span data-en="Explore Fiveta" data-fa="کاوش در فایو تا">کاوش در فایو تا</span></a>
+                    <a class="btn btn--ghost" href="location.html"><i class="fas fa-location-dot" aria-hidden="true"></i><span data-en="Location intelligence" data-fa="هوش مکانی">هوش مکانی</span></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- site:footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer__grid">
+                <div class="site-footer__about">
+                    <a class="site-brand" href="index.html" aria-label="Fiveta Music">
+                        <img src="android-chrome-192x192.png" alt="" width="36" height="36" loading="lazy">
+                        <span data-en="Fiveta Music" data-fa="فایو تا">فایو تا</span>
+                    </a>
+                    <p data-en="Persian music, organised by mood, style and charts. Discover, play and share the songs you love." data-fa="موسیقی فارسی، دسته‌بندی‌شده بر اساس حال‌وهوا، سبک و فهرست‌های برتر. کشف کنید، گوش دهید و به اشتراک بگذارید.">موسیقی فارسی، دسته‌بندی‌شده بر اساس حال‌وهوا، سبک و فهرست‌های برتر. کشف کنید، گوش دهید و به اشتراک بگذارید.</p>
+                    <div class="site-footer__social">
+                        <a href="mailto:info@fiveta.ir" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+                        <a href="https://www.instagram.com/fiveta_music" target="_blank" rel="noopener me" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a href="https://www.aparat.com/FiveTa" target="_blank" rel="noopener me" aria-label="Aparat"><i class="fas fa-circle-play" aria-hidden="true"></i></a>
+                        <a href="https://www.youtube.com/fivetamusic" target="_blank" rel="noopener me" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+                <nav data-en-label="Listen" data-fa-label="گوش دهید" aria-label="گوش دهید">
+                    <h2 data-en="Listen" data-fa="گوش دهید">گوش دهید</h2>
+                    <ul>
+                        <li><a href="-1-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B4%D8%A7%D8%AF.html" data-en="Happy" data-fa="آهنگ شاد">آهنگ شاد</a></li>
+                        <li><a href="-3-%D8%A2%D9%87%D9%86%DA%AF%20%D8%BA%D9%85%DA%AF%DB%8C%D9%86.html" data-en="Sad" data-fa="آهنگ غمگین">آهنگ غمگین</a></li>
+                        <li><a href="-6-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B3%D9%86%D8%AA%DB%8C.html" data-en="Traditional" data-fa="آهنگ سنتی">آهنگ سنتی</a></li>
+                        <li><a href="-12-%D8%A8%DB%8C%20%DA%A9%D9%84%D8%A7%D9%85.html" data-en="Instrumental" data-fa="بی کلام">بی کلام</a></li>
+                        <li><a href="-9-%D8%B1%D9%85%DB%8C%DA%A9%D8%B3.html" data-en="Remix" data-fa="رمیکس">رمیکس</a></li>
+                        <li><a href="-310-%D8%A8%D8%B1%D8%AA%D8%B1%DB%8C%D9%86%20%D8%A2%D9%87%D9%86%DA%AF%E2%80%8C%D9%87%D8%A7%DB%8C%20%D8%B3%D8%A7%D9%84.html" data-en="Top of the Year" data-fa="برترین آهنگ‌های سال">برترین آهنگ‌های سال</a></li>
+                        <li><a href="index.html#genres" data-en="All genres →" data-fa="همه سبک‌ها ←">همه سبک‌ها ←</a></li>
+                    </ul>
+                </nav>
+                <nav data-en-label="Product" data-fa-label="محصول" aria-label="محصول">
+                    <h2 data-en="Product" data-fa="محصول">محصول</h2>
+                    <ul>
+                        <li><a href="features.html" data-en="Features" data-fa="ویژگی‌ها">ویژگی‌ها</a></li>
+                        <li><a href="ai.html" data-en="AI discovery" data-fa="کشف هوشمند">کشف هوشمند</a></li>
+                        <li><a href="location.html" data-en="Location discovery" data-fa="کشف مکانی">کشف مکانی</a></li>
+                        <li><a href="premium.html" data-en="Premium" data-fa="پرمیوم">پرمیوم</a></li>
+                        <li><a href="mobile-app.html" data-en="Mobile app" data-fa="اپلیکیشن موبایل">اپلیکیشن موبایل</a></li>
+                        <li><a href="download.html" data-en="Download" data-fa="دانلود">دانلود</a></li>
+                    </ul>
+                </nav>
+                <nav data-en-label="Company" data-fa-label="فایو تا" aria-label="فایو تا">
+                    <h2 data-en="Company" data-fa="فایو تا">فایو تا</h2>
+                    <ul>
+                        <li><a href="about.html" data-en="About us" data-fa="درباره ما">درباره ما</a></li>
+                        <li><a href="press.html" data-en="Press &amp; news" data-fa="اخبار و رسانه">اخبار و رسانه</a></li>
+                        <li><a href="careers.html" data-en="Careers" data-fa="فرصت‌های شغلی">فرصت‌های شغلی</a></li>
+                        <li><a href="mailto:info@fiveta.ir" data-en="Contact" data-fa="تماس با ما">تماس با ما</a></li>
+                    </ul>
+                </nav>
+                <nav data-en-label="Support" data-fa-label="پشتیبانی" aria-label="پشتیبانی">
+                    <h2 data-en="Support" data-fa="پشتیبانی">پشتیبانی</h2>
+                    <ul>
+                        <li><a href="help.html" data-en="Help center" data-fa="مرکز راهنما">مرکز راهنما</a></li>
+                        <li><a href="faq.html" data-en="FAQ" data-fa="سؤالات متداول">سؤالات متداول</a></li>
+                        <li><a href="terms.html" data-en="Terms of service" data-fa="شرایط استفاده">شرایط استفاده</a></li>
+                        <li><a href="privacy.html" data-en="Privacy policy" data-fa="حریم خصوصی">حریم خصوصی</a></li>
+                        <li><a href="cookie-policy.html" data-en="Cookie policy" data-fa="سیاست کوکی">سیاست کوکی</a></li>
+                        <li><a href="copyright.html" data-en="Copyright policy" data-fa="حق نشر">حق نشر</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <p class="site-footer__ip" data-en="Fiveta respects creators and their intellectual property. Music, artwork and trademarks belong to their respective owners. &lt;a href='copyright.html'&gt;Report a copyright concern&lt;/a&gt;." data-fa="فایو تا به پدیدآورندگان و مالکیت معنوی آن‌ها احترام می‌گذارد. موسیقی، آثار هنری و علائم تجاری متعلق به صاحبانشان است. &lt;a href='copyright.html'&gt;گزارش نگرانی درباره حق نشر&lt;/a&gt;.">فایو تا به پدیدآورندگان و مالکیت معنوی آن‌ها احترام می‌گذارد. موسیقی، آثار هنری و علائم تجاری متعلق به صاحبانشان است. <a href="copyright.html">گزارش نگرانی درباره حق نشر</a>.</p>
+            <div class="site-footer__bottom">
+                <p data-en="© 2026 Fiveta Music. All rights reserved." data-fa="© ۲۰۲۶ فایو تا. تمامی حقوق محفوظ است.">© ۲۰۲۶ فایو تا. تمامی حقوق محفوظ است.</p>
+                <p><a href="mailto:info@fiveta.ir" dir="ltr">info@fiveta.ir</a></p>
+            </div>
+        </div>
+    </footer>
+    <button type="button" class="back-to-top" id="backToTop" data-en-label="Back to top" data-fa-label="بازگشت به بالا" aria-label="بازگشت به بالا"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
+    <div class="toast" id="siteToast" role="status" aria-live="polite"></div>
+    <script src="assets/site.js"></script>
+    <!-- /site:footer -->
+</body>
+</html>
