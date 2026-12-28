@@ -1,0 +1,267 @@
+/* FIVETA song + singer pages. Loaded after site.css. Brand colour #4cb6cb. */
+body.ft-page{--c:#4cb6cb;--c-ink:#08323b;--c-text:#13707f;--bg:#f4f8f9;--card:#fff;--tx:#14242a;--mut:#5b6f76;--line:#dde8eb;--r:18px;
+ margin:0;background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,sans-serif;font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+html[data-theme="dark"] body.ft-page{--bg:#0e1518;--card:#162126;--tx:#e8f1f3;--mut:#96abb2;--line:#263940;--c-text:#72d0e2}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body.ft-page{--bg:#0e1518;--card:#162126;--tx:#e8f1f3;--mut:#96abb2;--line:#263940;--c-text:#72d0e2}}
+.ft-page *,.ft-page *::before,.ft-page *::after{box-sizing:border-box}
+.ft-page [hidden]{display:none!important}
+.ft-page a{color:inherit;text-decoration:none}
+.ft-page img{max-width:100%}
+.ft-page button,.ft-page input{font:inherit;color:inherit}
+.ft-page button{cursor:pointer}
+.ft-page :focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.ft-page h1,.ft-page h2,.ft-page p{margin:0}
+.ft-page h2{font-size:1.05rem}
+.ft-page .ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ft-page .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header */
+.ft-page .site-header{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line)}
+.ft-page .site-header__inner{max-width:1200px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:16px}
+.ft-page .site-brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.1rem}
+.ft-page .site-brand img{border-radius:10px}
+.ft-page .site-actions{display:flex;align-items:center;gap:6px;margin-inline-start:auto}
+.ft-page .lang-toggle{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ft-page .lang-toggle button{border:0;background:none;padding:0 10px;height:38px;font-size:.8rem;font-weight:700}
+.ft-page .lang-toggle button[aria-pressed="true"]{background:var(--c);color:var(--c-ink)}
+.ft-page .theme-toggle .ic{display:none}
+.ft-page .theme-toggle[data-mode="auto"] .ti-auto,.ft-page .theme-toggle[data-mode="light"] .ti-light,.ft-page .theme-toggle[data-mode="dark"] .ti-dark{display:block}
+.ft-page .ft-search-toggle{display:grid}
+.ft-page .ft-search-toggle[aria-expanded="true"]{background:var(--c);border-color:var(--c);color:var(--c-ink)}
+.ft-page .ft-search-row{display:none!important;position:absolute;top:100%;left:0;right:0;padding:14px 16px;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 16px 30px rgba(0,0,0,.14)}
+.ft-page .site-header.ft-search-open .ft-search-row{display:block!important}
+.ft-page .ft-search-form{display:flex;align-items:center;gap:6px;max-width:640px;margin:0 auto;padding:4px;border:2px solid var(--line);border-radius:99px;background:var(--bg)}
+.ft-page .ft-search-form:focus-within{border-color:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent)}
+.ft-page .ft-search-form .ft-search-input{flex:1;min-width:0;width:auto;height:40px;margin:0;padding:0 16px;border:0;outline:0;background:transparent;box-shadow:none;font-size:16px}
+.ft-page .ft-search-form .ft-search-btn{display:flex;flex:none;align-items:center;gap:6px;height:40px;margin:0;padding:0 18px;border:0;border-radius:99px;background:var(--c);color:var(--c-ink);font-weight:700}
+.ft-page .ft-filter{flex:1;min-width:0;height:42px;padding:0 16px;border:1px solid var(--line);border-radius:99px;background:var(--bg);font-size:16px}
+
+/* shared */
+.ft-page .ft-wrap{max-width:1200px;margin:0 auto;padding:20px 16px 40px}
+.ft-page .ft-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;min-width:0}
+.ft-page .ft-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.ft-page .ft-eyebrow{color:var(--c-text);font-weight:700;font-size:.8rem}
+.ft-page .ft-count{display:inline-block;padding:2px 12px;border-radius:99px;background:color-mix(in srgb,var(--c) 18%,transparent);font-size:.8rem;font-weight:700}
+.ft-page .ft-chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-size:.85rem}
+
+/* song */
+.ft-page .ft-song-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.ft-page .ft-col{display:grid;gap:20px;min-width:0}
+.ft-page .ft-song{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,var(--card)),var(--card) 65%)}
+.ft-page .ft-cover-wrap{position:relative;align-self:start}
+.ft-page .ft-cover{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:14px;background:var(--line);box-shadow:0 16px 36px rgba(10,60,72,.22)}
+.ft-page .ft-badge{display:none;position:absolute;bottom:10px;inset-inline-start:10px;padding:2px 12px;border-radius:99px;background:var(--c);color:var(--c-ink);font-size:.78rem;font-weight:700}
+.ft-page.ft-is-playing-song .ft-badge{display:block}
+.ft-page .ft-song-info h1{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.4;margin-bottom:8px}
+.ft-page .ft-artist{display:inline-flex;align-items:center;gap:10px}
+.ft-page .ft-artist img{width:48px;height:48px;border-radius:50%;object-fit:cover;background:var(--line)}
+.ft-page .ft-artist strong,.ft-page .ft-artist small{display:block}.ft-page .ft-artist small{color:var(--mut)}
+.ft-page .ft-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.ft-page .ft-btn{flex:1 1 140px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border:2px solid var(--c);border-radius:99px;background:var(--card);font-weight:700}
+.ft-page .ft-btn-primary{background:var(--c);color:var(--c-ink)!important}
+.ft-page .play-now>*{pointer-events:none}
+.ft-page .ft-meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0;color:var(--mut);font-size:.9rem}
+.ft-page .ft-meta div{display:flex;align-items:center;gap:6px}.ft-page .ft-meta dd{margin:0;color:var(--tx)}.ft-page .ft-meta dt{font-weight:400}.ft-page .ft-meta dt::after{content:":"}
+.ft-page .ft-lyrics{text-align:center;line-height:2.3;overflow:hidden}
+.ft-page .ft-lyrics.is-clamped{max-height:20em;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.ft-page .ft-more{display:flex;margin:10px auto 0}
+.ft-page .ft-sug-list{display:grid;gap:4px}
+.ft-page .ft-sug-item{display:flex;align-items:center;gap:12px;padding:6px;border-radius:12px;min-width:0}
+.ft-page .ft-sug-item:hover{background:var(--bg)}
+.ft-page .ft-sug-thumb img{display:block;width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--line)}
+.ft-page .ft-sug-body{min-width:0;flex:1}
+.ft-page .ft-sug-title,.ft-page .ft-sug-artist,.ft-page .ft-item-title,.ft-page .ft-item-sub{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:start}
+.ft-page .ft-sug-title,.ft-page .ft-item-title{font-weight:600}
+.ft-page .ft-sug-artist,.ft-page .ft-item-sub{color:var(--mut);font-size:.82rem}
+
+/* singer */
+.ft-page .ft-hero{display:flex;align-items:center;gap:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 30%,var(--card)),var(--card) 70%)}
+.ft-page .ft-hero>img{width:132px;height:132px;flex:none;border-radius:50%;object-fit:cover;border:4px solid var(--card);background:var(--line)}
+.ft-page .ft-hero h1{font-size:clamp(1.4rem,4vw,2.1rem);line-height:1.5}
+.ft-page .ft-hero p:not(.ft-eyebrow){color:var(--mut);margin-bottom:8px}
+.ft-page .ft-chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0;scrollbar-width:thin}
+.ft-page .ft-chips a{flex:none;padding:5px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-size:.85rem}
+.ft-page .ft-chips a:hover{border-color:var(--c)}
+.ft-page .ft-toolbar{display:flex;align-items:center;gap:12px;margin:6px 0 16px}
+.ft-page .ft-toolbar h2{margin-inline-end:auto}
+.ft-page .ft-filter{flex:0 1 260px;background:var(--card)}
+.ft-page .ft-view{display:flex;gap:4px}
+.ft-page .ft-view button{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.ft-page .ft-view button[aria-pressed="true"]{background:var(--c);color:var(--c-ink);border-color:var(--c)}
+.ft-page .ft-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.ft-page .ft-item{min-width:0;padding:10px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.ft-page .ft-art{position:relative}
+.ft-page .ft-art img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--line);color:transparent}
+.ft-page .ft-fab{position:absolute;bottom:8px;inset-inline-end:8px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--c);color:var(--c-ink);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.ft-page .ft-item-text{padding-top:8px}
+.ft-page .ft-grid.is-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:10px}
+.ft-page .is-list .ft-item{display:flex;align-items:center;gap:14px}
+.ft-page .is-list .ft-art{width:64px;flex:none}
+.ft-page .is-list .ft-item-text{min-width:0;flex:1;padding:0}
+.ft-page .ft-empty{padding:30px;text-align:center;color:var(--mut)}
+.ft-page .pagination{display:flex;justify-content:center;gap:6px;list-style:none;margin:28px 0 0;padding:0;direction:ltr}
+.ft-page .pagination li>*{display:grid;place-items:center;min-width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.ft-page .pagination .active>*{background:var(--c);color:var(--c-ink);border-color:var(--c)}
+.ft-page .pagination .disabled>*{opacity:.4}
+
+/* player: hidden until a song is played. LTR like audio controls.
+   #jp_container_N raises specificity so old jPlayer rules in site.css cannot bend the buttons. */
+.ft-page .ft-player{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;height:auto;margin:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--card);color:var(--tx);border-top:1px solid var(--line);box-shadow:0 -8px 28px rgba(0,0,0,.14);direction:ltr}
+.ft-page.ft-player-open .ft-player{display:block}
+.ft-page.ft-player-open{padding-bottom:96px}
+.ft-page .ft-player .hide{display:none!important}
+.ft-page #jp_container_N,.ft-page #jp_container_N .jp-type-playlist,.ft-page #jp_container_N .jp-gui,.ft-page #jp_container_N .jp-interface{position:static;width:auto;height:auto;margin:0;padding:0;border:0;background:none;box-shadow:none}
+.ft-page #jp_container_N .jp-controls{display:grid;grid-template-columns:minmax(0,230px) auto minmax(120px,1fr) auto;grid-template-areas:"info transport time extra";align-items:center;gap:20px;width:auto;height:auto;max-width:1200px;margin:0 auto;padding:0}
+.ft-page #jp_container_N .ft-now-playing{grid-area:info;display:flex;align-items:center;gap:10px;min-width:0;width:auto;margin:0}
+.ft-page #jp_container_N .ft-transport{grid-area:transport;display:flex;align-items:center;gap:6px}
+.ft-page #jp_container_N .ft-timeline{grid-area:time;display:flex;align-items:center;gap:10px;min-width:0}
+.ft-page #jp_container_N .ft-extra{grid-area:extra;display:flex;align-items:center;justify-content:flex-end;gap:4px}
+/* flex wrapper keeps links box-shaped even when jPlayer sets display:inline */
+.ft-page #jp_container_N .ft-pb{display:flex;flex:none;width:auto;margin:0;padding:0;float:none}
+.ft-page #jp_container_N .ft-pb a,.ft-page #jp_container_N .ft-player-close{position:relative;flex:0 0 40px;width:40px;height:40px;min-width:0;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--tx);line-height:0;cursor:pointer;box-shadow:none;text-indent:0;overflow:hidden;transition:background .15s,transform .15s}
+.ft-page #jp_container_N .ft-pb a::before,.ft-page #jp_container_N .ft-pb a::after{content:none}
+.ft-page #jp_container_N .ft-pb a .ic,.ft-page #jp_container_N .ft-player-close .ic{position:absolute;top:50%;left:50%;width:20px;height:20px;margin:0;transform:translate(-50%,-50%)}
+.ft-page #jp_container_N .ft-pb a:hover,.ft-page #jp_container_N .ft-player-close:hover{background:color-mix(in srgb,var(--c) 18%,transparent)}
+.ft-page #jp_container_N .ft-pb a:active{transform:scale(.93)}
+.ft-page #jp_container_N .ft-main-btn a{flex-basis:52px;width:52px;height:52px;background:var(--c);color:var(--c-ink);box-shadow:0 4px 14px color-mix(in srgb,var(--c) 55%,transparent)}
+.ft-page #jp_container_N .ft-main-btn a:hover{background:color-mix(in srgb,var(--c) 85%,#fff)}
+.ft-page #jp_container_N .ft-main-btn a .ic{width:24px;height:24px}
+.ft-page #jp_container_N .jp-shuffle-off,.ft-page #jp_container_N .jp-repeat-off{color:var(--c-text);background:color-mix(in srgb,var(--c) 18%,transparent)}
+.ft-page .ft-player-thumb{width:48px;height:48px;flex:none;border-radius:10px;object-fit:cover}
+.ft-page .ft-np-text{min-width:0;line-height:1.5;text-align:left}.ft-page .ft-np-text>*{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.ft-page .ft-np-text small{color:var(--mut)}
+.ft-page #jp_container_N .jp-progress{position:static;flex:1;min-width:0;width:auto;height:6px;margin:0;padding:0;border-radius:9px;background:var(--line);overflow:hidden}
+.ft-page #jp_container_N .jp-seek-bar{height:100%;cursor:pointer;background:transparent}
+.ft-page #jp_container_N .jp-play-bar{height:100%;background:var(--c)}
+.ft-page #jp_container_N .jp-current-time,.ft-page #jp_container_N .jp-duration{position:static;flex:none;width:auto;min-width:36px;margin:0;font-size:.75rem;color:var(--mut);text-align:center}
+.ft-page #jp_container_N .jp-volume{position:static;width:80px;height:6px;margin:0 6px 0 0;border-radius:9px;overflow:hidden}
+.ft-page #jp_container_N .jp-volume-bar{height:100%;background:var(--line);cursor:pointer}.ft-page #jp_container_N .jp-volume-bar-value{height:100%;background:var(--c)}
+.ft-page .jp-playlist ul{display:none!important;position:absolute;bottom:100%;right:16px;left:auto;width:min(320px,calc(100vw - 32px));max-height:50vh;overflow:auto;margin:0;padding:8px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:14px;direction:rtl}
+.ft-page .jp-playlist.open ul{display:block!important}
+@media (max-width:860px){
+ .ft-page.ft-player-open{padding-bottom:196px}
+ .ft-page #jp_container_N .jp-controls{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"info extra" "time time" "transport transport";gap:6px 10px}
+ .ft-page #jp_container_N .ft-transport{justify-content:center;gap:12px}
+ .ft-page #jp_container_N .jp-volume,.ft-page #jp_container_N .ft-mutes{display:none}
+}
+
+/* categories: header menu + list at page bottom */
+.ft-page .ft-browse{grid-column:1/-1;margin-top:24px}
+.ft-page .ft-song-layout .ft-browse{margin-top:0}
+.ft-page .ft-browse h2{margin-bottom:12px}
+
+/* hamburger + popular links + category drawer */
+.ft-page .icon-button{width:40px;height:40px;flex:none;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.ft-page .ft-search-toggle[aria-expanded="true"]{background:var(--c);border-color:var(--c);color:var(--c-ink)}
+.ft-page .ft-menu-btn{display:flex;flex:none;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:600}
+.ft-page .ft-menu-btn:hover{border-color:var(--c)}
+.ft-page dialog.ft-drawer{position:fixed;inset-block:0;inset-inline-start:auto;inset-inline-end:0;width:min(320px,86vw);height:100%;max-height:100%;margin:0;padding:0;border:0;background:var(--card);color:var(--tx);box-shadow:0 0 40px rgba(0,0,0,.3)}
+.ft-page dialog.ft-drawer::backdrop{background:rgba(5,20,25,.55)}
+.ft-page .ft-drawer-in{min-height:100%;padding:16px}
+.ft-page ul.ft-drawer-list{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+.ft-page ul.ft-drawer-list li a{display:flex;align-items:center;min-height:44px;padding:4px 14px;border-radius:12px;font-weight:500}
+.ft-page ul.ft-drawer-list li a:hover{background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c-text)}
+html:has(.ft-drawer[open]){overflow:hidden}
+@media (prefers-reduced-motion:no-preference){
+ .ft-page dialog.ft-drawer[open]{animation:ft-in .22s ease-out}
+ @keyframes ft-in{from{transform:translateX(var(--from,-100%))}}
+ html[dir="ltr"] .ft-page dialog.ft-drawer{--from:100%}
+}
+
+/* responsive */
+@media (max-width:1024px){
+ .ft-page .ft-song-layout{grid-template-columns:minmax(0,1fr)}
+ .ft-page .ft-sug-list{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+}
+@media (max-width:860px){
+}
+@media (max-width:640px){
+ .ft-page .ft-wrap{padding:12px 12px 32px}
+ .ft-page .ft-card{padding:14px}
+ .ft-page .site-header__inner{gap:8px;padding:8px 12px}
+ .ft-page .site-brand span{display:none}
+ .ft-page .ft-song{grid-template-columns:minmax(0,1fr);text-align:center}
+ .ft-page .ft-cover-wrap{width:min(100%,300px);margin:0 auto}
+ .ft-page .ft-meta{justify-content:center}
+ .ft-page .ft-hero{flex-direction:column;text-align:center}
+ .ft-page .ft-hero>img{width:104px;height:104px}
+ .ft-page .ft-toolbar{flex-wrap:wrap}
+ .ft-page .ft-filter{order:3;flex:1 0 100%}
+ .ft-page .ft-grid:not(.is-list){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .ft-page .ft-search-btn span{display:none}
+}
+@media (prefers-reduced-motion:no-preference){.ft-page .ft-item{transition:transform .2s,border-color .2s}.ft-page .ft-item:hover{transform:translateY(-3px);border-color:var(--c)}}
+html[dir="rtl"] .ft-page .ft-sug-title,html[dir="rtl"] .ft-page .ft-item-title{text-align:right}
+html[dir="ltr"] .ft-page .ft-sug-title,html[dir="ltr"] .ft-page .ft-item-title{text-align:left}
+@media (max-width:860px){
+}
+@media (max-width:520px){.ft-page .ft-menu-btn{width:40px;padding:0;justify-content:center}.ft-page .ft-menu-btn span{display:none}}
+/* play button on suggestion thumbnails */
+.ft-page .ft-sug .ft-art{flex:none;width:56px;height:56px}
+.ft-page .ft-fab[aria-busy="true"] .ic{visibility:hidden}
+.ft-page .ft-fab[aria-busy="true"]::after{content:"";position:absolute;inset:9px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:ft-spin .7s linear infinite}
+@keyframes ft-spin{to{transform:rotate(360deg)}}
+.ft-page .ft-sug .ft-art img{width:56px;height:56px;aspect-ratio:1;overflow:hidden;border-radius:10px}
+.ft-page .ft-sug .ft-sug-thumb{display:block;width:56px;height:56px;overflow:hidden;border-radius:10px}
+/* list rows: play button at the row end (left in Persian), cover left clear */
+.ft-page .ft-sug .ft-fab,.ft-page .is-list .ft-fab{flex:none;width:40px;height:40px;margin:0;padding:0;border:1.5px solid var(--c);border-radius:50%;background:transparent;box-shadow:none;color:var(--c-text);transition:background .15s,color .15s}
+.ft-page .ft-sug .ft-fab{position:relative;inset:auto}
+.ft-page .ft-sug .ft-fab:hover,.ft-page .ft-sug .ft-fab:focus-visible,.ft-page .is-list .ft-fab:hover,.ft-page .is-list .ft-fab:focus-visible{background:var(--c);color:var(--c-ink)}
+.ft-page .ft-sug .ft-fab .ic,.ft-page .is-list .ft-fab .ic{width:16px;height:16px}
+.ft-page .is-list .ft-item{position:relative;padding-inline-end:64px}
+.ft-page .is-list .ft-art{position:static}
+.ft-page .is-list .ft-fab{position:absolute;inset-block:0;inset-inline-start:auto;inset-inline-end:12px;margin-block:auto}
+.ft-page .is-list .ft-art,.ft-page .is-list .ft-art a,.ft-page .is-list .ft-art img{display:block;width:64px;height:64px;overflow:hidden;border-radius:10px}
+/* both pages use the whole screen; !important beats width or column limits from older stylesheets */
+body.ft-page main.ft-wrap,
+body.ft-page .site-header__inner,
+body.ft-page #jp_container_N .jp-controls{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;float:none!important}
+body.ft-page main.ft-wrap,
+body.ft-page .site-header__inner{padding-left:clamp(12px,2.5vw,40px)!important;padding-right:clamp(12px,2.5vw,40px)!important}
+body.ft-page.ft-singer-page #ft-song-grid.ft-grid{width:100%!important;max-width:none!important}
+@media (min-width:641px){body.ft-page.ft-singer-page #ft-song-grid.ft-grid:not(.is-list){grid-template-columns:repeat(auto-fill,minmax(200px,1fr))!important}}
+/* wide screens, song page: suggestions get a wider column with several items per row */
+@media (min-width:1500px){
+ body.ft-page.ft-song-page main.ft-song-layout{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important}
+ .ft-page .ft-sug-list{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));column-gap:12px}
+ .ft-page .ft-song{grid-template-columns:minmax(0,360px) minmax(0,1fr)}
+}
+/* search panel: see-through; only the field itself is solid so it stays readable */
+body.ft-page .ft-search-row{background:transparent!important;border:0!important;box-shadow:none!important}
+body.ft-page .ft-search-form{background:var(--card);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.ft-page ul.ft-drawer-list li a[aria-current="page"]{background:var(--c);color:var(--c-ink);font-weight:700}
+/* playlist items (markup made by jPlayerPlaylist) */
+.ft-page .jp-playlist ul li{display:block;margin:0;padding:0;border-radius:10px}
+.ft-page .jp-playlist ul li>div{display:flex;align-items:center;gap:6px}
+.ft-page .jp-playlist a.jp-playlist-item{order:0;flex:1;min-width:0;display:block;float:none;padding:8px 10px;border-radius:10px;color:var(--tx);text-align:right;font-weight:500;line-height:1.6}
+.ft-page .jp-playlist .jp-artist{display:block;color:var(--mut);font-size:.8rem;font-weight:400}
+.ft-page .jp-playlist a.jp-playlist-item-remove{order:1;flex:none;float:none;display:grid;place-items:center;width:36px;height:36px;margin:0;border-radius:50%;color:var(--mut);font-size:1.3rem}
+.ft-page .jp-playlist ul li:hover{background:var(--bg)}
+.ft-page .jp-playlist ul li.jp-playlist-current{background:color-mix(in srgb,var(--c) 18%,transparent)}
+.ft-page .jp-playlist a.jp-playlist-current{color:var(--c-text);font-weight:700}
+.ft-page .jp-playlist .jp-free-media{display:none}
+/* playlist box: not affected by older dropdown styles, and says when it is empty */
+.ft-page .ft-player{overflow:visible}
+.ft-page #jp_container_N .jp-playlist{position:static;display:block;height:auto;margin:0;overflow:visible}
+.ft-page #jp_container_N .jp-playlist.open ul{display:block!important;visibility:visible!important;opacity:1!important;transform:none!important;height:auto!important;top:auto!important;bottom:100%!important;z-index:70}
+.ft-page #jp_container_N .jp-playlist ul:empty::after{content:"فهرست پخش خالی است";display:block;padding:10px;text-align:center;color:var(--mut)}
+html[lang="en"] .ft-page #jp_container_N .jp-playlist ul:empty::after{content:"The playlist is empty"}
+
+/* search submit: validation, shake, clear button, loading — improved UX */
+.ft-page .ft-search-form{position:relative;flex-wrap:wrap}
+.ft-page .ft-search-clear{flex:none;width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;color:var(--mut)}
+.ft-page .ft-search-clear:hover{background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--tx)}
+.ft-page .ft-search-clear .ic{width:18px;height:18px}
+.ft-page .ft-search-hint{flex:1 0 100%;margin:2px 6px 0;padding:0;font-size:.78rem;color:var(--mut);min-height:1.1em}
+.ft-page .ft-search-form.is-invalid{border-color:#e05252}
+.ft-page .ft-search-form.is-invalid .ft-search-hint{color:#e05252;font-weight:600}
+.ft-page .ft-search-form.is-valid .ft-search-hint{color:var(--c-text)}
+.ft-page .ft-search-btn[disabled]{opacity:.65;pointer-events:none}
+.ft-page .ft-search-btn.is-loading .ic{visibility:hidden}
+.ft-page .ft-search-btn.is-loading{position:relative}
+.ft-page .ft-search-btn.is-loading::after{content:"";position:absolute;inset:9px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:ft-spin .7s linear infinite}
+.ft-page .ft-pjax-bar{position:absolute;bottom:-1px;left:0;height:3px;width:0;background:var(--c);opacity:0;transition:width .25s ease,opacity .2s}
+.ft-page .ft-pjax-bar.is-on{width:70%;opacity:1}
+.ft-page #content:focus{outline:none}
+@keyframes ft-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.ft-page .ft-search-form.shake{animation:ft-shake .3s ease}
+@media (prefers-reduced-motion:reduce){.ft-page .ft-search-form.shake{animation:none}.ft-page .ft-pjax-bar{transition:none}}
