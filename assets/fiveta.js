@@ -1,5 +1,221 @@
-/* FIVETA: one script for the song, singer and category pages.
-   Load after jQuery, jPlayer (+ playlist) and pjax. It replaces demo.js on these pages. */
+/* FIVETA: the only script the song and category pages need.
+   Part 1: language, theme, header, menu, scroll reveal and back-to-top.
+   Part 2: search, lyrics, grid/list and the player.
+   jQuery, jPlayer (+ playlist) and pjax are optional; without them a plain <audio> player is used. */
+
+/* ==================== Part 1: page shell ==================== */
+(function () {
+    'use strict';
+
+    var root = document.documentElement;
+    var STORAGE_KEY = 'language';
+    var DEFAULT_LANG = 'fa';
+
+    root.classList.add('js');
+
+    /* ---------- storage (can throw in private mode) ---------- */
+    function readLang() {
+        var q = /[?&]lang=(fa|en)\b/.exec(location.search);
+        if (q) return q[1];                       // shareable links: page.html?lang=en
+        try { return localStorage.getItem(STORAGE_KEY) || DEFAULT_LANG; } catch (e) { return DEFAULT_LANG; }
+    }
+    /* Keep a ?lang= in the address bar in step with the visitor's choice */
+    function syncLangParam(lang) {
+        if (!/[?&]lang=/.test(location.search) || !window.history.replaceState) return;
+        var url = location.href.replace(/([?&]lang=)(fa|en)\b/, '$1' + lang);
+        history.replaceState(history.state, '', url);
+    }
+    function saveLang(lang) {
+        try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* ignore */ }
+    }
+
+    /* ---------- i18n ----------
+       <el data-en="..." data-fa="...">             -> text/HTML content
+       <el data-en-label="..." data-fa-label="..."> -> aria-label
+       <input data-en-placeholder="..." ...>        -> placeholder          */
+    function setLanguage(lang) {
+        if (lang !== 'fa' && lang !== 'en') lang = DEFAULT_LANG;
+        saveLang(lang);
+        root.setAttribute('lang', lang);
+        root.setAttribute('dir', lang === 'fa' ? 'rtl' : 'ltr');
+
+        document.querySelectorAll('[data-en]').forEach(function (el) {
+            var text = el.getAttribute('data-' + lang);
+            if (text == null) return;
+            if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = text;
+            else if (el.tagName === 'META') el.setAttribute('content', text);
+            else if (el.tagName === 'TITLE') document.title = text;
+            else el.innerHTML = text;
+        });
+        document.querySelectorAll('[data-en-label]').forEach(function (el) {
+            var label = el.getAttribute('data-' + lang + '-label');
+            if (label) el.setAttribute('aria-label', label);
+        });
+        document.querySelectorAll('[data-en-placeholder]').forEach(function (el) {
+            var ph = el.getAttribute('data-' + lang + '-placeholder');
+            if (ph) el.setAttribute('placeholder', ph);
+        });
+        document.querySelectorAll('[data-lang]').forEach(function (btn) {
+            var active = btn.getAttribute('data-lang') === lang;
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            btn.classList.toggle('active', active);
+        });
+        root.classList.remove('i18n-pending');
+        syncLangParam(lang);
+        document.dispatchEvent(new CustomEvent('languagechange', { detail: { lang: lang } }));
+    }
+    window.setLanguage = setLanguage;
+
+    document.querySelectorAll('[data-lang]').forEach(function (btn) {
+        btn.addEventListener('click', function () { setLanguage(btn.getAttribute('data-lang')); });
+    });
+
+    /* ---------- theme: auto (system) / light / dark ----------
+       The inline <head> script already applied a saved choice before first paint;
+       this wires up the toggle and keeps everything in sync.                     */
+    var THEME_KEY = 'theme';
+    var MODES = ['auto', 'light', 'dark'];
+    var THEME_LABELS = {
+        fa: { auto: 'پوسته: خودکار (تنظیمات سیستم)', light: 'پوسته: روشن', dark: 'پوسته: تیره', next: 'تغییر پوسته' },
+        en: { auto: 'Theme: automatic (system)', light: 'Theme: light', dark: 'Theme: dark', next: 'Change theme' }
+    };
+    var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function readTheme() {
+        try { var t = localStorage.getItem(THEME_KEY); return MODES.indexOf(t) > -1 ? t : 'auto'; } catch (e) { return 'auto'; }
+    }
+    function effectiveTheme(mode) {
+        return mode === 'auto' ? (darkQuery.matches ? 'dark' : 'light') : mode;
+    }
+    function currentLang() { return root.getAttribute('lang') === 'en' ? 'en' : 'fa'; }
+
+    function labelThemeToggles(mode) {
+        var labels = THEME_LABELS[currentLang()];
+        document.querySelectorAll('.theme-toggle').forEach(function (btn) {
+            btn.setAttribute('data-mode', mode);
+            btn.setAttribute('aria-label', labels[mode] + ' — ' + labels.next);
+            btn.setAttribute('title', labels[mode]);
+        });
+    }
+
+    function applyTheme(mode, animate) {
+        if (animate) {
+            root.classList.add('theme-transition');
+            setTimeout(function () { root.classList.remove('theme-transition'); }, 350);
+        }
+        if (mode === 'auto') root.removeAttribute('data-theme');
+        else root.setAttribute('data-theme', mode);
+        var color = effectiveTheme(mode) === 'dark' ? '#0b1020' : '#f6f7fb';
+        document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', color); });
+        labelThemeToggles(mode);
+    }
+
+    var toastTimer = null;
+    function toast(message) {
+        var el = document.getElementById('siteToast');
+        if (!el) return;
+        el.textContent = message;
+        el.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('is-visible'); }, 1800);
+    }
+
+    document.querySelectorAll('.theme-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var next = MODES[(MODES.indexOf(readTheme()) + 1) % MODES.length];
+            try {
+                if (next === 'auto') localStorage.removeItem(THEME_KEY);
+                else localStorage.setItem(THEME_KEY, next);
+            } catch (e) { /* ignore */ }
+            applyTheme(next, true);
+            toast(THEME_LABELS[currentLang()][next]);
+        });
+    });
+    // Follow the OS live while in "auto"
+    var onSystemChange = function () { if (readTheme() === 'auto') applyTheme('auto', true); };
+    if (darkQuery.addEventListener) darkQuery.addEventListener('change', onSystemChange);
+    else if (darkQuery.addListener) darkQuery.addListener(onSystemChange);
+    // Re-label when the language changes; sync when another tab changes the theme
+    document.addEventListener('languagechange', function () { labelThemeToggles(readTheme()); });
+    window.addEventListener('storage', function (e) { if (e.key === THEME_KEY) applyTheme(readTheme(), true); });
+
+    setLanguage(readLang());
+    applyTheme(readTheme(), false);
+
+    /* ---------- header: scrolled state ---------- */
+    var header = document.getElementById('siteHeader');
+    if (header) {
+        var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 12); };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+    }
+
+    /* ---------- mobile menu ---------- */
+    var menuBtn = document.getElementById('siteMenuBtn');
+    var nav = document.getElementById('siteNav');
+    var backdrop = document.getElementById('siteNavBackdrop');
+
+    function setMenu(open) {
+        if (!menuBtn || !nav) return;
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        nav.classList.toggle('is-open', open);
+        document.body.classList.toggle('nav-open', open);
+        if (backdrop) {
+            if (open) {
+                backdrop.hidden = false;
+                requestAnimationFrame(function () { backdrop.classList.add('is-visible'); });
+            } else {
+                backdrop.classList.remove('is-visible');
+                setTimeout(function () { if (!nav.classList.contains('is-open')) backdrop.hidden = true; }, 250);
+            }
+        }
+        if (open) {
+            var first = nav.querySelector('a');
+            if (first) first.focus({ preventScroll: true });
+        }
+    }
+    if (menuBtn && nav) {
+        menuBtn.addEventListener('click', function () {
+            setMenu(menuBtn.getAttribute('aria-expanded') !== 'true');
+        });
+        nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+        if (backdrop) backdrop.addEventListener('click', function () { setMenu(false); });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); }
+        });
+        window.matchMedia('(min-width: 961px)').addEventListener('change', function (m) { if (m.matches) setMenu(false); });
+    }
+
+    /* ---------- reveal on scroll ---------- */
+    var reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && reveals.length) {
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        reveals.forEach(function (el) { io.observe(el); });
+    } else {
+        reveals.forEach(function (el) { el.classList.add('is-visible'); });
+    }
+
+    /* ---------- back to top ---------- */
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var toTop = document.getElementById('backToTop');
+    if (toTop) {
+        var onScrollTop = function () { toTop.classList.toggle('is-visible', window.scrollY > 700); };
+        window.addEventListener('scroll', onScrollTop, { passive: true });
+        onScrollTop();
+        toTop.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+            var brand = document.querySelector('.site-header .site-brand');
+            if (brand) brand.focus({ preventScroll: true });
+        });
+    }
+
+})();
+
+/* ==================== Part 2: search, lists and player ==================== */
 (function () {
   'use strict';
   var root = document.documentElement, body = document.body;
@@ -56,7 +272,8 @@
     ev.preventDefault(); /* never a full reload from the button */
     var e = searchEls(), query = (e.input.value || '').trim().replace(/\s+/g, ' ');
     if (Array.from(query).length < MIN_LEN) { setSearchState('invalid'); shakeSearch(); e.input.focus(); return; }
-    var url = '/search/' + encodeURIComponent(query);
+    /* the form's action keeps search working when the site is in a subfolder */
+    var url = form.getAttribute('action').replace(/\/+$/, '') + '/' + encodeURIComponent(query);
     setSearchState('loading');
     var done = function () { setSearchState(''); closeSearchPanel(); };
     var fallback = function () { window.location.href = url; };
@@ -76,32 +293,6 @@
     fallback(); /* PJAX missing/failed: the button still works */
   });
 
-  function applyLang(l) {
-    root.lang = l; root.dir = l === 'en' ? 'ltr' : 'rtl';
-    $$('[data-' + l + ']').forEach(function (el) { if (el.tagName !== 'BUTTON') el.textContent = el.getAttribute('data-' + l); });
-    $$('[data-' + l + '-placeholder]').forEach(function (el) { el.placeholder = el.getAttribute('data-' + l + '-placeholder'); });
-    $$('[data-' + l + '-label]').forEach(function (el) { el.setAttribute('aria-label', el.getAttribute('data-' + l + '-label')); });
-    $$('.lang-toggle button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === l)); });
-    root.classList.remove('i18n-pending');
-  }
-
-  /* Header controls: site.js may already handle these. Act only if it did not. */
-  function fallback(selector, read, act) {
-    document.addEventListener('click', function (e) {
-      var el = e.target.closest(selector); if (!el) return;
-      var before = read(el);
-      setTimeout(function () { if (read(el) === before) act(el); }, 0);
-    }, true);
-  }
-  fallback('.theme-toggle', function () { return root.getAttribute('data-theme'); }, function (b) {
-    var next = { auto: 'light', light: 'dark', dark: 'auto' }[root.getAttribute('data-theme') || 'auto'];
-    if (next === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', next);
-    store('theme', next); b.dataset.mode = next;
-  });
-  var tb = $('.theme-toggle'); if (tb) tb.dataset.mode = root.getAttribute('data-theme') || 'auto';
-  fallback('.lang-toggle button', function () { return root.lang; }, function (b) {
-    if (b.dataset.lang !== root.lang) { store('language', b.dataset.lang); applyLang(b.dataset.lang); }
-  });
   document.addEventListener('click', function (e) {
     var s = e.target.closest('#ft-search-toggle');
     if (s) {
@@ -115,20 +306,6 @@
     if (e.key === 'Escape' && $('#siteHeader') && $('#siteHeader').classList.contains('ft-search-open')) { closeSearch(); $('#ft-search-toggle').focus(); }
   });
   document.addEventListener('click', function (e) { if (!e.target.closest('#siteHeader')) closeSearch(); });
-
-  /* Category drawer: a native modal dialog (focus stays inside, Esc closes) */
-  document.addEventListener('click', function (e) {
-    var drawer = $('#ft-drawer'); if (!drawer) return;
-    var menu = e.target.closest('#ft-menu-btn');
-    if (menu) { closeSearch(); drawer.showModal(); menu.setAttribute('aria-expanded', 'true'); return; }
-    if (drawer.open && (e.target === drawer || e.target.closest('#ft-drawer-close, .ft-drawer a'))) {
-      drawer.close();
-      var btn = $('#ft-menu-btn'); if (btn) btn.setAttribute('aria-expanded', 'false');
-    }
-  });
-  document.addEventListener('close', function (e) {
-    var btn = $('#ft-menu-btn'); if (btn && e.target.id === 'ft-drawer') btn.setAttribute('aria-expanded', 'false');
-  }, true);
 
   /* Singer page: grid/list and filter */
   function setView(v) {
@@ -335,9 +512,20 @@
   var audio = legacy ? null : new Audio();
   var myPlaylist = null, current = null;
 
-  function playing(on) {
+  var isPlaying = false;
+  /* shows which song is playing: card highlight, pause icon, equalizer */
+  function mark() {
     var pageSong = $('.ft-song .play-now');
-    body.classList.toggle('ft-is-playing-song', on && !!pageSong && current === pageSong.dataset.id);
+    body.classList.toggle('ft-playing', isPlaying);
+    body.classList.toggle('ft-is-playing-song', isPlaying && !!pageSong && current === pageSong.dataset.id);
+    $$('.play-now').forEach(function (b) {
+      var mine = b.dataset.id === current;
+      b.classList.toggle('is-playing', mine && isPlaying);
+      var card = b.closest('.ft-item, .ft-sug-item'); if (card) card.classList.toggle('is-current', mine);
+    });
+  }
+  function playing(on) {
+    isPlaying = on; mark();
     if (!audio) return;
     $('.jp-play').style.display = on ? 'none' : 'inline-block';
     $('.jp-pause').style.display = on ? 'inline-block' : 'none';
@@ -349,6 +537,7 @@
     var th = $('#ft-player-thumb'); if (d.photo) th.src = d.photo; th.hidden = !d.photo;
     document.title = 'FiveTa | ' + d.title;
     updateMediaSessionFromDataset(d);
+    mark();
   }
   /* ----- Playlist: previously played songs stay, also after moving to another page ----- */
   var KEY = 'ft-playlist', MAX = 50, list = []; /* list is used only without jPlayer */
@@ -397,6 +586,11 @@
   function load(btn) {
     var d = btn.dataset, i = indexInPlaylist(d.music);
     store('ft-player-closed', '0');
+    /* the button of the current song works as pause / resume */
+    if (i >= 0 && current === d.id && body.classList.contains('ft-player-open')) {
+      if (myPlaylist) { if (isPlaying) $j('#jplayer_N').jPlayer('pause'); else myPlaylist.play(i); return; }
+      if (audio.getAttribute('src')) { if (audio.paused) audio.play(); else audio.pause(); return; }
+    }
     if (i < 0) {
       if (myPlaylist) myPlaylist.add(toItem(d)); else list.push(toItem(d));
       i = songs().length - 1;
@@ -478,34 +672,77 @@
   });
 
   if (audio && $('.jp-seek-bar')) {
+    var shuffle = false, repeat = false;
     var step = function (n) {
+      if (!list.length) return;
       var i = list.findIndex(function (m) { return m.id === current; });
-      if (list.length) playAt((i + n + list.length) % list.length);
+      if (shuffle && list.length > 1) {
+        var r; do { r = Math.floor(Math.random() * list.length); } while (r === i);
+        return playAt(r);
+      }
+      playAt((i + n + list.length) % list.length);
     };
     var fmt = function (s) { s = Math.floor(s || 0); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); };
+    var pair = function (a, b, on) { $(a).style.display = on ? 'none' : 'inline-block'; $(b).style.display = on ? 'inline-block' : 'none'; };
+    var click = function (s, fn) { $(s).addEventListener('click', fn); };
     audio.addEventListener('play', function () { playing(true); });
     audio.addEventListener('pause', function () { playing(false); });
-    audio.addEventListener('ended', function () { step(1); });
+    audio.addEventListener('ended', function () { if (repeat) audio.play(); else step(1); });
     audio.addEventListener('timeupdate', function () {
       $('.jp-play-bar').style.width = (audio.duration ? audio.currentTime / audio.duration * 100 : 0) + '%';
       $('.jp-current-time').textContent = fmt(audio.currentTime); $('.jp-duration').textContent = fmt(audio.duration);
     });
     $('.jp-seek-bar').style.width = '100%';
-    $('.jp-seek-bar').addEventListener('click', function (e) { var r = this.getBoundingClientRect(); if (audio.duration) audio.currentTime = (e.clientX - r.left) / r.width * audio.duration; });
-    $('.jp-play').addEventListener('click', function () { if (audio.getAttribute('src')) audio.play(); else playAt(0); });
-    $('.jp-pause').addEventListener('click', function () { audio.pause(); });
-    $('.jp-previous').addEventListener('click', function () { step(-1); });
-    $('.jp-next').addEventListener('click', function () { step(1); });
-    /* features that need the site player */
-    $$('.jp-shuffle,.jp-repeat,.jp-mute,.jp-volume').forEach(function (el) { el.style.display = 'none'; });
+    click('.jp-seek-bar', function (e) { var r = this.getBoundingClientRect(); if (audio.duration) audio.currentTime = (e.clientX - r.left) / r.width * audio.duration; });
+    click('.jp-play', function () { if (audio.getAttribute('src')) audio.play(); else playAt(0); });
+    click('.jp-pause', function () { audio.pause(); });
+    click('.jp-previous', function () { step(-1); });
+    click('.jp-next', function () { step(1); });
+    click('.jp-shuffle', function () { shuffle = true; pair('.jp-shuffle', '.jp-shuffle-off', true); });
+    click('.jp-shuffle-off', function () { shuffle = false; pair('.jp-shuffle', '.jp-shuffle-off', false); });
+    click('.jp-repeat', function () { repeat = true; pair('.jp-repeat', '.jp-repeat-off', true); });
+    click('.jp-repeat-off', function () { repeat = false; pair('.jp-repeat', '.jp-repeat-off', false); });
+    click('.jp-mute', function () { audio.muted = true; pair('.jp-mute', '.jp-unmute', true); });
+    click('.jp-unmute', function () { audio.muted = false; pair('.jp-mute', '.jp-unmute', false); });
+    var bar = $('.jp-volume-bar-value'); bar.style.width = '100%';
+    click('.jp-volume-bar', function (e) {
+      var r = this.getBoundingClientRect(), v = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      audio.volume = v; bar.style.width = v * 100 + '%';
+    });
+  }
+
+  /* category page: start from the first visible song */
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('#ft-play-first')) return;
+    var first = $$('.ft-item:not([hidden]) .play-now')[0];
+    if (first && !first.classList.contains('is-playing')) first.click();
+  });
+
+  /* keep page content, toast and back-to-top above the player, whatever its height */
+  var player = $('.ft-player');
+  if (player && window.ResizeObserver) {
+    new ResizeObserver(function () { root.style.setProperty('--ft-player-h', player.offsetHeight + 'px'); }).observe(player);
   }
 
   /* ===== Run on load, and again after pjax swaps the page content ===== */
-  function initPage() {
+  /* large screens: move keyboard focus into the side menu when it opens (site.js focuses the top bar) */
+  var menuButton = $('#siteMenuBtn');
+  if (menuButton) menuButton.addEventListener('click', function () {
+    setTimeout(function () {
+      var first = $('.site-nav.is-open .site-nav__extra a');
+      if (first && window.matchMedia('(min-width: 961px)').matches) first.focus({ preventScroll: true });
+    }, 60);
+  });
+
+  function initPage(event) {
     setView(store('ft-view') || 'grid');
-    if (root.lang === 'en') applyLang('en');
+    /* after pjax, translate and reveal the new content (site.js only does this on first load) */
+    if (event) {
+      if (window.setLanguage) window.setLanguage(root.lang);
+      $$('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
+    }
     initLyrics();
-    var tb = $('.theme-toggle'); if (tb) tb.dataset.mode = root.getAttribute('data-theme') || 'auto';
+    mark();
   }
   initPage();
   if ($j) $j(document).on('pjax:end', initPage);
