@@ -244,7 +244,12 @@
         q.setAttribute('role', 'button');
         q.setAttribute('tabindex', '0');
         q.setAttribute('aria-controls', a.id);
-        var sync = function () { q.setAttribute('aria-expanded', item.classList.contains('active') ? 'true' : 'false'); };
+        var sync = function () {
+            var open = item.classList.contains('active');
+            q.setAttribute('aria-expanded', open ? 'true' : 'false');
+            void a.offsetHeight;
+            a.style.setProperty('--faq-answer-height', open ? a.scrollHeight + 'px' : '0px');
+        };
         var toggle = function () { item.classList.toggle('active'); sync(); };
         q.addEventListener('click', toggle);
         q.addEventListener('keydown', function (e) {
@@ -252,6 +257,14 @@
         });
         sync();
     });
+    function resizeOpenFaqs() {
+        document.querySelectorAll('.faq-item.active .faq-answer').forEach(function (answer) {
+            void answer.offsetHeight;
+            answer.style.setProperty('--faq-answer-height', answer.scrollHeight + 'px');
+        });
+    }
+    window.addEventListener('resize', resizeOpenFaqs, { passive: true });
+    document.addEventListener('languagechange', resizeOpenFaqs);
 
     /* ---------- FAQ filter: <input data-faq-search> + <p data-faq-empty> ---------- */
     document.querySelectorAll('[data-faq-search]').forEach(function (input) {

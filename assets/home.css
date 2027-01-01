@@ -21,7 +21,12 @@
     gap: clamp(2.5rem, 6vw, 4rem);
     align-items: center;
 }
-.hero__copy { text-align: center; }
+.hero__copy { text-align: center; animation: hero-enter .7s var(--ease) both; }
+.hero__visual { animation: hero-enter .8s var(--ease) .12s both; }
+@keyframes hero-enter {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
 .hero__title {
     font-size: clamp(2.3rem, 7.2vw, 4.6rem);
     font-weight: 800;
@@ -157,7 +162,7 @@
     transition: transform .25s var(--ease), border-color .2s;
 }
 .float-chip i { color: var(--chip, var(--accent-text)); }
-.float-chip:hover { transform: translateY(-3px); border-color: var(--accent-border); }
+.float-chip:hover, .float-chip:focus-visible { transform: translateY(-3px); border-color: var(--accent-border); }
 @media (min-width: 960px) {
     .soundstage { width: 100%; }
     .float-chips { position: absolute; inset: 0; margin: 0; pointer-events: none; }
@@ -258,6 +263,14 @@
 .mood--traditional  { --mood: #d97706; --shape: 50% 50% 50% 50% / 60% 60% 40% 40%; }
 
 .mood-more { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .75rem 1.25rem; margin-top: 1.75rem; color: var(--text-muted); font-size: .92rem; }
+.mood-grid > li:nth-child(2) .mood { transition-delay: 45ms; }
+.mood-grid > li:nth-child(3) .mood { transition-delay: 90ms; }
+.mood-grid > li:nth-child(4) .mood { transition-delay: 135ms; }
+.mood-grid > li:nth-child(5) .mood { transition-delay: 180ms; }
+.mood-grid > li:nth-child(6) .mood { transition-delay: 225ms; }
+.mood-grid > li:nth-child(7) .mood { transition-delay: 270ms; }
+.mood-grid > li:nth-child(8) .mood { transition-delay: 315ms; }
+.mood-grid > li .mood:hover, .mood-grid > li .mood:focus-visible { transition-delay: 0s; }
 
 /* ---------- Browse: styles vs. charts ---------- */
 .cat-group + .cat-group { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
@@ -570,6 +583,7 @@
 
 /* ---------- Motion preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
+    .hero__copy, .hero__visual { animation: none !important; }
     .soundstage__ring, .soundstage__disc, .spectrum span, .float-chips li, .mood__eq span { animation: none !important; }
     .soundstage__ring { opacity: .35; }
 }

@@ -1,822 +1,986 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <title>فایو تا | موسیقی آنلاین و آهنگ فارسی بر اساس حال‌وهوا – Fiveta Music</title>
-    <meta name="description" content="با فایو تا آهنگ فارسی و موسیقی ایرانی را بر اساس حال‌وهوا، سبک و فهرست‌های برتر کشف کنید: آهنگ شاد، غمگین، سنتی، موسیقی بی کلام و پلی لیست‌های منتخب؛ پخش آنلاین بدون ثبت‌نام.">
-    <meta name="keywords" content="موسیقی آنلاین, پخش آنلاین آهنگ, آهنگ فارسی, موسیقی ایرانی, آهنگ شاد, آهنگ غمگین, موسیقی بی کلام, پلی لیست موسیقی, کشف موسیقی, Persian music, Iranian music, music discovery, music by mood">
-    <meta name="author" content="Fiveta Music">
-    <link rel="canonical" href="https://fiveta.ir/">
-
-    <!-- site:head -->
-    <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
-    <meta name="color-scheme" content="light dark">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Fiveta">
-    <meta name="format-detection" content="telephone=no">
-
-    <!-- Social sharing -->
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Fiveta Music | فایو تا">
-    <meta property="og:title" content="فایو تا | موسیقی آنلاین و آهنگ فارسی بر اساس حال‌وهوا – Fiveta Music">
-    <meta property="og:description" content="با فایو تا آهنگ فارسی و موسیقی ایرانی را بر اساس حال‌وهوا، سبک و فهرست‌های برتر کشف کنید: آهنگ شاد، غمگین، سنتی، موسیقی بی کلام و پلی لیست‌های منتخب؛ پخش آنلاین بدون ثبت‌نام.">
-    <meta property="og:url" content="https://fiveta.ir/">
-    <meta property="og:image" content="https://fiveta.ir/android-chrome-512x512.png">
-    <meta property="og:image:width" content="512">
-    <meta property="og:image:height" content="512">
-    <meta property="og:image:alt" content="Fiveta Music">
-    <meta property="og:locale" content="fa_IR">
-    <meta property="og:locale:alternate" content="en_US">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="فایو تا | موسیقی آنلاین و آهنگ فارسی بر اساس حال‌وهوا – Fiveta Music">
-    <meta name="twitter:description" content="با فایو تا آهنگ فارسی و موسیقی ایرانی را بر اساس حال‌وهوا، سبک و فهرست‌های برتر کشف کنید: آهنگ شاد، غمگین، سنتی، موسیقی بی کلام و پلی لیست‌های منتخب؛ پخش آنلاین بدون ثبت‌نام.">
-    <meta name="twitter:image" content="https://fiveta.ir/android-chrome-512x512.png">
-
-    <!-- Icons & assets -->
-    <link rel="icon" href="favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-    <link rel="manifest" href="site.webmanifest">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap">
-    <!-- icons are decorative: load without blocking first paint -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
-    <link rel="stylesheet" href="assets/site.css">
-    <script>
-        /* apply language (?lang= link or saved choice) + theme before first paint */
-        (function () {
-            var d = document.documentElement, l = 'fa', th = null;
-            var q = /[?&]lang=(fa|en)\b/.exec(location.search);
-            try {
-                l = q ? q[1] : (localStorage.getItem('language') || 'fa');
-                if (q) localStorage.setItem('language', l);
-                th = localStorage.getItem('theme');
-            } catch (e) { if (q) l = q[1]; }
-            d.lang = l;
-            d.dir = l === 'en' ? 'ltr' : 'rtl';
-            if (th === 'light' || th === 'dark') d.setAttribute('data-theme', th);
-            /* markup is Persian: hide briefly until site.js swaps in English (failsafe 1.5s) */
-            if (l === 'en') { d.classList.add('i18n-pending'); setTimeout(function () { d.classList.remove('i18n-pending'); }, 1500); }
-        })();
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "ItemList",
-      "name": "دسته‌های موسیقی فایو تا: سبک‌ها، حال‌وهوا و فهرست‌های برتر",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "آهنگ شاد",
-          "url": "https://fiveta.ir/-1-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B4%D8%A7%D8%AF"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "تک آهنگ",
-          "url": "https://fiveta.ir/-2-%D8%AA%DA%A9%20%D8%A2%D9%87%D9%86%DA%AF"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "آهنگ غمگین",
-          "url": "https://fiveta.ir/-3-%D8%A2%D9%87%D9%86%DA%AF%20%D8%BA%D9%85%DA%AF%DB%8C%D9%86"
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "name": "عمومی",
-          "url": "https://fiveta.ir/-5-%D8%B9%D9%85%D9%88%D9%85%DB%8C"
-        },
-        {
-          "@type": "ListItem",
-          "position": 5,
-          "name": "آهنگ سنتی",
-          "url": "https://fiveta.ir/-6-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B3%D9%86%D8%AA%DB%8C"
-        },
-        {
-          "@type": "ListItem",
-          "position": 6,
-          "name": "تيتراژ",
-          "url": "https://fiveta.ir/-7-%D8%AA%D9%8A%D8%AA%D8%B1%D8%A7%DA%98"
-        },
-        {
-          "@type": "ListItem",
-          "position": 7,
-          "name": "رمیکس",
-          "url": "https://fiveta.ir/-9-%D8%B1%D9%85%DB%8C%DA%A9%D8%B3"
-        },
-        {
-          "@type": "ListItem",
-          "position": 8,
-          "name": "بی کلام",
-          "url": "https://fiveta.ir/-12-%D8%A8%DB%8C%20%DA%A9%D9%84%D8%A7%D9%85"
-        },
-        {
-          "@type": "ListItem",
-          "position": 9,
-          "name": "آهنگ راک",
-          "url": "https://fiveta.ir/-14-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B1%D8%A7%DA%A9"
-        },
-        {
-          "@type": "ListItem",
-          "position": 10,
-          "name": "محبوب ترین آهنگ ها",
-          "url": "https://fiveta.ir/-111-%D9%85%D8%AD%D8%A8%D9%88%D8%A8%20%D8%AA%D8%B1%DB%8C%D9%86%20%D8%A2%D9%87%D9%86%DA%AF%20%D9%87%D8%A7"
-        },
-        {
-          "@type": "ListItem",
-          "position": 11,
-          "name": "آهنگ‌های بیشتر شنیده شده",
-          "url": "https://fiveta.ir/-211-%D8%A2%D9%87%D9%86%DA%AF%E2%80%8C%D9%87%D8%A7%DB%8C%20%D8%A8%DB%8C%D8%B4%D8%AA%D8%B1%20%D8%B4%D9%86%DB%8C%D8%AF%D9%87%20%D8%B4%D8%AF%D9%87"
-        },
-        {
-          "@type": "ListItem",
-          "position": 12,
-          "name": "بهترین آهنگ ها",
-          "url": "https://fiveta.ir/-308-%D8%A8%D9%87%D8%AA%D8%B1%DB%8C%D9%86%20%D8%A2%D9%87%D9%86%DA%AF%20%D9%87%D8%A7"
-        },
-        {
-          "@type": "ListItem",
-          "position": 13,
-          "name": "برترین آهنگ‌های فصل",
-          "url": "https://fiveta.ir/-309-%D8%A8%D8%B1%D8%AA%D8%B1%DB%8C%D9%86%20%D8%A2%D9%87%D9%86%DA%AF%E2%80%8C%D9%87%D8%A7%DB%8C%20%D9%81%D8%B5%D9%84"
-        },
-        {
-          "@type": "ListItem",
-          "position": 14,
-          "name": "برترین آهنگ‌های سال",
-          "url": "https://fiveta.ir/-310-%D8%A8%D8%B1%D8%AA%D8%B1%DB%8C%D9%86%20%D8%A2%D9%87%D9%86%DA%AF%E2%80%8C%D9%87%D8%A7%DB%8C%20%D8%B3%D8%A7%D9%84"
-        }
-      ]
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "inLanguage": "fa",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "فایو تا موزیک چیست؟",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "فایو تا یک پلتفرم آنلاین برای کشف و پخش موسیقی فارسی است. آهنگ‌ها بر اساس سبک، حال‌وهوا و فهرست‌های برتر دسته‌بندی شده‌اند و مستقیماً در مرورگر پخش می‌شوند."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "چطور در فایو تا آهنگ گوش بدهم؟",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "یک دسته را باز کنید و روی هر آهنگ پخش را بزنید. آهنگ در همان مرورگر پخش می‌شود و می‌توانید آهنگ‌ها را به صف اضافه کنید، رد کنید، تصادفی پخش کنید یا تکرار کنید."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "چه سبک‌هایی در دسترس است؟",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "سبک‌ها و حال‌وهوا: شاد، غمگین، سنتی، بی‌کلام، رمیکس، راک، تیتراژ و عمومی. فهرست‌های برتر و مجموعه‌ها: برترین‌های سال و فصل، بهترین آهنگ‌ها، پربازدیدترین‌ها، محبوب‌ترین‌ها و تک‌آهنگ‌ها."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "آیا می‌توانم موسیقی فارسی و خارجی کشف کنم؟",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "تمرکز فایو تا بر موسیقی فارسی است و بیشتر آهنگ‌ها از هنرمندان ایرانی‌اند. برای پیدا کردن یک آهنگ یا خواننده خاص از جستجو استفاده کنید."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "آیا فایو تا ثبت‌نام لازم دارد؟",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "خیر. بدون ساختن حساب کاربری می‌توانید مرور، جستجو و گوش کنید."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "آیا فایو تا کشف موسیقی با هوش مصنوعی دارد؟",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "AI page.\" data-fa=\"هنوز نه؛ برنامه‌ریزی شده است. امروز کشف موسیقی از طریق دسته‌ها، فهرست‌های برتر و جستجو با نام آهنگ یا خواننده انجام می‌شود. برنامه‌ها را در صفحه هوش مصنوعی بخوانید.\">هنوز نه؛ برنامه‌ریزی شده است. امروز کشف موسیقی از طریق دسته‌ها، فهرست‌های برتر و جستجو با نام آهنگ یا خواننده انجام می‌شود. برنامه‌ها را در صفحه هوش مصنوعی بخوانید."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "آیا فایو تا کشف موسیقی بر اساس موقعیت مکانی دارد؟",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "location page.\" data-fa=\"هنوز نه؛ برنامه‌ریزی شده و اختیاری و فقط با اجازه شما خواهد بود. فایو تا امروز موقعیت مکانی شما را جمع‌آوری نمی‌کند. صفحه موقعیت مکانی را ببینید.\">هنوز نه؛ برنامه‌ریزی شده و اختیاری و فقط با اجازه شما خواهد بود. فایو تا امروز موقعیت مکانی شما را جمع‌آوری نمی‌کند. صفحه موقعیت مکانی را ببینید."
-          }
-        }
-      ]
-    }
-    </script>
-    <!-- /site:head -->
-    <link rel="stylesheet" href="assets/home.css">
-
-    <script type="application/ld+json">
+<!DOCTYPE html><html lang="fa" dir="rtl" id="html-root"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="X-UA-Compatible" content="IE=edge"><title>فایو تا موزیک - تجربه نهایی موسیقی آنلاین | Fiveta Music</title><meta name="title" content="فایو تا موزیک - تجربه نهایی موسیقی آنلاین | Fiveta Music"><meta name="description" content="فایو تا موزیک - دسترسی به میلیون‌ها آهنگ، پادکست و رادیو زنده. پخش آنلاین با کیفیت بالا، پلی‌لیست‌های شخصی‌سازی شده و دانلود آفلاین. بهترین پلتفرم پخش موسیقی فارسی و بین‌المللی."><meta name="keywords" content="موزیک آنلاین, پخش موسیقی, فایو تا, آهنگ فارسی, پلی لیست, دانلود آهنگ, پادکست فارسی, رادیو آنلاین, موسیقی بی‌کلام, Fiveta Music, Persian music, online streaming"><meta name="author" content="Fiveta Music"><meta name="robots" content="index, follow"><meta name="language" content="Persian"><meta name="revisit-after" content="7 days"><link rel="canonical" href="https://fiveta.ir/"><meta property="og:type" content="website"><meta property="og:url" content="https://fiveta.ir/"><meta property="og:title" content="فایو تا موزیک - تجربه نهایی موسیقی آنلاین"><meta property="og:description" content="دسترسی به میلیون‌ها آهنگ فارسی و بین‌المللی. پخش آنلاین با کیفیت بالا، پلی‌لیست‌های شخصی‌سازی شده و امکان دانلود آفلاین."><meta property="og:image" content="https://fiveta.ir/assets/images/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="Fiveta Music"><meta property="og:locale" content="fa_IR"><meta property="og:locale:alternate" content="en_US"><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://fiveta.ir/"><meta property="twitter:title" content="فایو تا موزیک - تجربه نهایی موسیقی آنلاین"><meta property="twitter:description" content="دسترسی به میلیون‌ها آهنگ فارسی و بین‌المللی. پخش آنلاین با کیفیت بالا، پلی‌لیست‌های شخصی‌سازی شده و امکان دانلود آفلاین."><meta property="twitter:image" content="https://fiveta.ir/assets/images/twitter-image.jpg"><meta name="theme-color" content="#6366f1"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Fiveta Music"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "Fiveta Music",
       "alternateName": "فایو تا موزیک",
       "url": "https://fiveta.ir/",
-      "inLanguage": ["fa", "en"],
+      "description": "پلتفرم پخش آنلاین موسیقی با دسترسی به میلیون‌ها آهنگ فارسی و بین‌المللی",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://fiveta.ir/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      },
       "publisher": {
         "@type": "Organization",
         "name": "Fiveta Music",
-        "alternateName": "فایو تا",
-        "url": "https://fiveta.ir/",
-        "logo": "https://fiveta.ir/android-chrome-512x512.png",
-        "email": "info@fiveta.ir",
-        "sameAs": [
-          "https://www.instagram.com/fiveta_music",
-          "https://www.aparat.com/FiveTa",
-          "https://www.youtube.com/fivetamusic"
-        ]
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://fiveta.ir/assets/images/logo.png"
+        }
       }
     }
-    </script>
-</head>
-<body>
-    <div class="animated-bg"></div>
+    </script><script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Fiveta Music",
+      "alternateName": "فایو تا",
+      "url": "https://fiveta.ir/",
+      "logo": "https://fiveta.ir/assets/images/logo.png",
+      "description": "سرویس پخش آنلاین موسیقی با بیش از 50 میلیون آهنگ",
+      "sameAs": [
+        "https://www.facebook.com/fivetamusic",
+        "https://www.twitter.com/fivetamusic",
+        "https://www.instagram.com/fivetamusic",
+        "https://www.youtube.com/fivetamusic"
+      ],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "ratingCount": "10000",
+        "bestRating": "5",
+        "worstRating": "1"
+      }
+    }
+    </script><script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "MusicGroup",
+      "name": "Fiveta Music Platform",
+      "genre": ["Pop", "Rock", "Classical", "Persian Traditional", "Electronic", "Jazz"],
+      "description": "پلتفرم جامع پخش موسیقی آنلاین با انواع سبک‌های موسیقی"
+    }
+    </script><style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    <!-- site:header -->
-    <a class="skip-link" href="#main" data-en="Skip to content" data-fa="رفتن به محتوا">رفتن به محتوا</a>
-    <header class="site-header" id="siteHeader">
-        <div class="site-header__inner">
-            <a class="site-brand" href="index.html" aria-label="Fiveta Music">
-                <img src="android-chrome-192x192.png" alt="" width="36" height="36">
-                <span data-en="Fiveta" data-fa="فایو تا">فایو تا</span>
-            </a>
-            <nav class="site-nav" id="siteNav" data-en-label="Main" data-fa-label="منوی اصلی" aria-label="منوی اصلی">
-                <ul>
-                    <li><a href="index.html" data-en="Home" data-fa="خانه">خانه</a></li>
-                    <li><a href="index.html#genres" data-en="Browse" data-fa="سبک‌ها">سبک‌ها</a></li>
-                    <li><a href="features.html" data-en="Features" data-fa="ویژگی‌ها">ویژگی‌ها</a></li>
-                    <li><a href="ai.html" data-en="AI" data-fa="هوش مصنوعی">هوش مصنوعی</a></li>
-                    <li><a href="location.html" data-en="Location" data-fa="موقعیت مکانی">موقعیت مکانی</a></li>
-                    <li><a href="premium.html" data-en="Premium" data-fa="پرمیوم">پرمیوم</a></li>
-                    <li><a href="faq.html" data-en="FAQ" data-fa="سؤالات">سؤالات</a></li>
-                </ul>
-                <div class="site-nav__extra">
-                    <a class="btn btn--primary" href="-1-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B4%D8%A7%D8%AF.html"><i class="fas fa-play" aria-hidden="true"></i><span data-en="Start listening" data-fa="شروع پخش">شروع پخش</span></a>
-                </div>
-            </nav>
-            <div class="site-actions">
-                <div class="lang-toggle" role="group" aria-label="Language / زبان">
-                    <button type="button" data-lang="fa" aria-pressed="true" lang="fa">فا</button>
-                    <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
-                </div>
-                <button type="button" class="icon-button theme-toggle" data-mode="auto" aria-label="پوسته: خودکار (تنظیمات سیستم) — تغییر پوسته" title="پوسته: خودکار (تنظیمات سیستم)">
-                    <i class="fas fa-circle-half-stroke ti-auto" aria-hidden="true"></i>
-                    <i class="fas fa-sun ti-light" aria-hidden="true"></i>
-                    <i class="fas fa-moon ti-dark" aria-hidden="true"></i>
-                </button>
-                <a class="btn btn--primary btn--sm site-cta" href="-1-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B4%D8%A7%D8%AF.html"><i class="fas fa-play" aria-hidden="true"></i><span data-en="Listen now" data-fa="شروع پخش">شروع پخش</span></a>
-                <button type="button" class="site-menu-btn" id="siteMenuBtn" aria-controls="siteNav" aria-expanded="false" data-en-label="Open menu" data-fa-label="باز کردن منو" aria-label="باز کردن منو"><span></span></button>
-            </div>
-        </div>
-    </header>
-    <div class="site-nav-backdrop" id="siteNavBackdrop" hidden></div>
-    <!-- /site:header -->
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #ec4899;
+            --accent-color: #8b5cf6;
+            --dark-bg: #0f172a;
+            --light-bg: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
 
-    <main id="main">
-        <!-- ===== Hero: discover → listen ===== -->
-        <section class="hero" aria-labelledby="hero-title">
-            <div class="container hero__grid">
-                <div class="hero__copy">
-                    <span class="eyebrow"><i class="fas fa-music" aria-hidden="true"></i><span data-en="Persian music · 14 categories" data-fa="موسیقی فارسی · ۱۴ دسته">موسیقی فارسی · ۱۴ دسته</span></span>
-                    <h1 class="hero__title" id="hero-title" data-en="Every moment has <span class='text-gradient'>its own sound</span>" data-fa="هر لحظه، یک <span class='text-gradient'>موسیقی تازه</span> برای کشف کردن">هر لحظه، یک <span class="text-gradient">موسیقی تازه</span> برای کشف کردن</h1>
-                    <p class="hero__lead" data-en="Fiveta makes Persian music easy to discover. Pick a mood, a style or a chart — and start listening right in your browser." data-fa="فایو تا کشف موسیقی فارسی را ساده می‌کند. یک حال‌وهوا، یک سبک یا یک فهرست برتر انتخاب کنید و همان لحظه در مرورگر گوش دهید.">فایو تا کشف موسیقی فارسی را ساده می‌کند. یک حال‌وهوا، یک سبک یا یک فهرست برتر انتخاب کنید و همان لحظه در مرورگر گوش دهید.</p>
-                    <div class="hero__actions">
-                        <a class="btn btn--primary btn--lg" href="-1-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B4%D8%A7%D8%AF.html"><i class="fas fa-play" aria-hidden="true"></i><span data-en="Start listening" data-fa="شروع پخش">شروع پخش</span></a>
-                        <a class="btn btn--ghost btn--lg" href="#moods"><i class="fas fa-compass" aria-hidden="true"></i><span data-en="Explore music" data-fa="کاوش در موسیقی">کاوش در موسیقی</span></a>
-                    </div>
-                    <ul class="hero__proof">
-                        <li><i class="fas fa-circle-check" aria-hidden="true"></i><span data-en="No sign-up needed" data-fa="بدون ثبت‌نام">بدون ثبت‌نام</span></li>
-                        <li><i class="fas fa-circle-check" aria-hidden="true"></i><span data-en="Plays in your browser" data-fa="پخش در مرورگر">پخش در مرورگر</span></li>
-                        <li><i class="fas fa-circle-check" aria-hidden="true"></i><span data-en="Persian &amp; English" data-fa="فارسی و انگلیسی">فارسی و انگلیسی</span></li>
-                    </ul>
-                </div>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
 
-                <div class="hero__visual">
-                <div class="soundstage">
-                    <div class="soundstage__glow" aria-hidden="true"></div>
-                    <div class="soundstage__ring" aria-hidden="true"></div>
-                    <div class="soundstage__ring" aria-hidden="true"></div>
-                    <div class="soundstage__ring" aria-hidden="true"></div>
-                    <div class="soundstage__disc" aria-hidden="true"><img src="android-chrome-192x192.png" alt="" width="192" height="192" fetchpriority="high"></div>
-                    <div class="spectrum" aria-hidden="true">
-                        <span style="--i:0;--h:.45"></span><span style="--i:1;--h:.7"></span><span style="--i:2;--h:.55"></span><span style="--i:3;--h:.9"></span><span style="--i:4;--h:.6"></span><span style="--i:5;--h:.8"></span><span style="--i:6;--h:1"></span><span style="--i:7;--h:.75"></span><span style="--i:8;--h:.5"></span><span style="--i:9;--h:.85"></span><span style="--i:10;--h:.65"></span><span style="--i:11;--h:.95"></span><span style="--i:12;--h:.7"></span><span style="--i:13;--h:.55"></span><span style="--i:14;--h:.9"></span><span style="--i:15;--h:.6"></span><span style="--i:16;--h:.8"></span><span style="--i:17;--h:.45"></span><span style="--i:18;--h:.7"></span><span style="--i:19;--h:.5"></span>
-                    </div>
-                </div>
-                    <ul class="float-chips" data-en-label="Quick picks" data-fa-label="انتخاب سریع" aria-label="انتخاب سریع">
-                        <li><a class="float-chip" style="--chip:#f59e0b" href="-1-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B4%D8%A7%D8%AF.html"><i class="fas fa-face-smile" aria-hidden="true"></i><span data-en="Happy" data-fa="شاد">شاد</span></a></li>
-                        <li><a class="float-chip" style="--chip:#3b82f6" href="-3-%D8%A2%D9%87%D9%86%DA%AF%20%D8%BA%D9%85%DA%AF%DB%8C%D9%86.html"><i class="fas fa-cloud-rain" aria-hidden="true"></i><span data-en="Sad" data-fa="غمگین">غمگین</span></a></li>
-                        <li><a class="float-chip" style="--chip:#d97706" href="-6-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B3%D9%86%D8%AA%DB%8C.html"><i class="fas fa-guitar" aria-hidden="true"></i><span data-en="Traditional" data-fa="سنتی">سنتی</span></a></li>
-                        <li><a class="float-chip" style="--chip:#10b981" href="-12-%D8%A8%DB%8C%20%DA%A9%D9%84%D8%A7%D9%85.html"><i class="fas fa-headphones" aria-hidden="true"></i><span data-en="Instrumental" data-fa="بی‌کلام">بی‌کلام</span></a></li>
-                        <li><a class="float-chip" style="--chip:#f43f5e" href="-9-%D8%B1%D9%85%DB%8C%DA%A9%D8%B3.html"><i class="fas fa-sliders" aria-hidden="true"></i><span data-en="Remix" data-fa="رمیکس">رمیکس</span></a></li>
-                        <li><a class="float-chip" style="--chip:#6366f1" href="-14-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B1%D8%A7%DA%A9.html"><i class="fas fa-bolt" aria-hidden="true"></i><span data-en="Rock" data-fa="راک">راک</span></a></li>
-                    </ul>
-                </div>
-            </div>
-        </section>
+        /* Persian Font */
+        [dir="rtl"] body {
+            font-family: 'Vazirmatn', sans-serif;
+        }
 
-        <!-- ===== Mood picker ===== -->
-        <section class="home-section home-section--tight" id="moods" aria-labelledby="moods-title">
-            <div class="container">
-                <div class="home-head reveal">
-                    <h2 class="section-title" id="moods-title" data-en="What's your mood today?" data-fa="امروز چه حال‌وهوایی داری؟">امروز چه حال‌وهوایی داری؟</h2>
-                    <p class="section-subtitle" data-en="Pick one and we'll take you straight to music that matches it." data-fa="یکی را انتخاب کن تا مستقیم به موسیقی متناسب با آن برسی.">یکی را انتخاب کن تا مستقیم به موسیقی متناسب با آن برسی.</p>
-                </div>
-                <ul class="mood-grid">
-                    <li><a class="mood mood--happy reveal" href="-1-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B4%D8%A7%D8%AF.html">
-                        <span class="mood__eq" aria-hidden="true"><span></span><span></span><span></span></span>
-                        <span class="mood__blob" aria-hidden="true"><i class="fas fa-face-laugh-beam"></i></span>
-                        <span class="mood__name" data-en="Happy" data-fa="شاد">شاد</span>
-                        <span class="mood__to"><i class="fas fa-arrow-left" aria-hidden="true"></i><span data-en="Happy songs" data-fa="آهنگ شاد">آهنگ شاد</span></span>
-                    </a></li>
-                    <li><a class="mood mood--sad reveal" href="-3-%D8%A2%D9%87%D9%86%DA%AF%20%D8%BA%D9%85%DA%AF%DB%8C%D9%86.html">
-                        <span class="mood__eq" aria-hidden="true"><span></span><span></span><span></span></span>
-                        <span class="mood__blob" aria-hidden="true"><i class="fas fa-cloud-rain"></i></span>
-                        <span class="mood__name" data-en="Sad" data-fa="غمگین">غمگین</span>
-                        <span class="mood__to"><i class="fas fa-arrow-left" aria-hidden="true"></i><span data-en="Sad songs" data-fa="آهنگ غمگین">آهنگ غمگین</span></span>
-                    </a></li>
-                    <li><a class="mood mood--relax reveal" href="-12-%D8%A8%DB%8C%20%DA%A9%D9%84%D8%A7%D9%85.html">
-                        <span class="mood__eq" aria-hidden="true"><span></span><span></span><span></span></span>
-                        <span class="mood__blob" aria-hidden="true"><i class="fas fa-spa"></i></span>
-                        <span class="mood__name" data-en="Relaxing" data-fa="آرام">آرام</span>
-                        <span class="mood__to"><i class="fas fa-arrow-left" aria-hidden="true"></i><span data-en="Calm instrumentals" data-fa="بی‌کلام آرام">بی‌کلام آرام</span></span>
-                    </a></li>
-                    <li><a class="mood mood--energetic reveal" href="-9-%D8%B1%D9%85%DB%8C%DA%A9%D8%B3.html">
-                        <span class="mood__eq" aria-hidden="true"><span></span><span></span><span></span></span>
-                        <span class="mood__blob" aria-hidden="true"><i class="fas fa-bolt"></i></span>
-                        <span class="mood__name" data-en="Energetic" data-fa="پرانرژی">پرانرژی</span>
-                        <span class="mood__to"><i class="fas fa-arrow-left" aria-hidden="true"></i><span data-en="Remixes" data-fa="رمیکس">رمیکس</span></span>
-                    </a></li>
-                    <li><a class="mood mood--romantic reveal" href="-111-%D9%85%D8%AD%D8%A8%D9%88%D8%A8%20%D8%AA%D8%B1%DB%8C%D9%86%20%D8%A2%D9%87%D9%86%DA%AF%20%D9%87%D8%A7.html">
-                        <span class="mood__eq" aria-hidden="true"><span></span><span></span><span></span></span>
-                        <span class="mood__blob" aria-hidden="true"><i class="fas fa-heart"></i></span>
-                        <span class="mood__name" data-en="Romantic" data-fa="عاشقانه">عاشقانه</span>
-                        <span class="mood__to"><i class="fas fa-arrow-left" aria-hidden="true"></i><span data-en="Most-loved songs" data-fa="محبوب‌ترین آهنگ‌ها">محبوب‌ترین آهنگ‌ها</span></span>
-                    </a></li>
-                    <li><a class="mood mood--focus reveal" href="-7-%D8%AA%D9%8A%D8%AA%D8%B1%D8%A7%DA%98.html">
-                        <span class="mood__eq" aria-hidden="true"><span></span><span></span><span></span></span>
-                        <span class="mood__blob" aria-hidden="true"><i class="fas fa-bullseye"></i></span>
-                        <span class="mood__name" data-en="Focus" data-fa="تمرکز">تمرکز</span>
-                        <span class="mood__to"><i class="fas fa-arrow-left" aria-hidden="true"></i><span data-en="Soundtracks" data-fa="تیتراژ">تیتراژ</span></span>
-                    </a></li>
-                    <li><a class="mood mood--instrumental reveal" href="-12-%D8%A8%DB%8C%20%DA%A9%D9%84%D8%A7%D9%85.html">
-                        <span class="mood__eq" aria-hidden="true"><span></span><span></span><span></span></span>
-                        <span class="mood__blob" aria-hidden="true"><i class="fas fa-headphones"></i></span>
-                        <span class="mood__name" data-en="Instrumental" data-fa="بی‌کلام">بی‌کلام</span>
-                        <span class="mood__to"><i class="fas fa-arrow-left" aria-hidden="true"></i><span data-en="Instrumental music" data-fa="موسیقی بی‌کلام">موسیقی بی‌کلام</span></span>
-                    </a></li>
-                    <li><a class="mood mood--traditional reveal" href="-6-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B3%D9%86%D8%AA%DB%8C.html">
-                        <span class="mood__eq" aria-hidden="true"><span></span><span></span><span></span></span>
-                        <span class="mood__blob" aria-hidden="true"><i class="fas fa-guitar"></i></span>
-                        <span class="mood__name" data-en="Traditional" data-fa="سنتی">سنتی</span>
-                        <span class="mood__to"><i class="fas fa-arrow-left" aria-hidden="true"></i><span data-en="Persian traditional" data-fa="آهنگ سنتی">آهنگ سنتی</span></span>
-                    </a></li>
-                </ul>
-                <div class="mood-more">
-                    <span data-en="Can't decide?" data-fa="نمی‌توانی انتخاب کنی؟">نمی‌توانی انتخاب کنی؟</span>
-                    <a class="btn btn--ghost btn--sm" id="surpriseMe" href="#genres"><i class="fas fa-shuffle" aria-hidden="true"></i><span data-en="Surprise me" data-fa="یک انتخاب تصادفی">یک انتخاب تصادفی</span></a>
-                </div>
-            </div>
-        </section>
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        }
 
-        <!-- ===== Browse: styles & charts (generated from the category pages) ===== -->
-        <section class="home-section home-section--tight" id="genres" aria-labelledby="genres-title">
-            <div class="container">
-                <div class="home-head reveal">
-                    <h2 class="section-title" id="genres-title" data-en="All the music, neatly organised" data-fa="همه موسیقی‌ها، مرتب و در دسترس">همه موسیقی‌ها، مرتب و در دسترس</h2>
-                    <p class="section-subtitle" data-en="Styles for how you feel, charts for what everyone is playing." data-fa="سبک‌ها برای حال‌وهوای شما، فهرست‌های برتر برای آنچه همه گوش می‌دهند.">سبک‌ها برای حال‌وهوای شما، فهرست‌های برتر برای آنچه همه گوش می‌دهند.</p>
-                </div>
-                <div class="reveal">
-                    <!-- site:genres -->
-            <div class="cat-group">
-                <h3 class="cat-group__title" data-en="Styles &amp; moods" data-fa="سبک‌ها و حال‌وهوا">سبک‌ها و حال‌وهوا</h3>
-                <ul class="style-grid" role="list">
-                    <li>
-                        <a class="style-tile style-tile--5" href="-1-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B4%D8%A7%D8%AF.html">
-                            <i class="fas fa-face-smile style-tile__mark" aria-hidden="true"></i>
-                            <span class="style-tile__icon" aria-hidden="true"><i class="fas fa-face-smile"></i></span>
-                            <span class="style-tile__name" data-en="Happy" data-fa="آهنگ شاد">آهنگ شاد</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="style-tile style-tile--3" href="-3-%D8%A2%D9%87%D9%86%DA%AF%20%D8%BA%D9%85%DA%AF%DB%8C%D9%86.html">
-                            <i class="fas fa-cloud-rain style-tile__mark" aria-hidden="true"></i>
-                            <span class="style-tile__icon" aria-hidden="true"><i class="fas fa-cloud-rain"></i></span>
-                            <span class="style-tile__name" data-en="Sad" data-fa="آهنگ غمگین">آهنگ غمگین</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="style-tile style-tile--2" href="-6-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B3%D9%86%D8%AA%DB%8C.html">
-                            <i class="fas fa-guitar style-tile__mark" aria-hidden="true"></i>
-                            <span class="style-tile__icon" aria-hidden="true"><i class="fas fa-guitar"></i></span>
-                            <span class="style-tile__name" data-en="Traditional" data-fa="آهنگ سنتی">آهنگ سنتی</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="style-tile style-tile--4" href="-12-%D8%A8%DB%8C%20%DA%A9%D9%84%D8%A7%D9%85.html">
-                            <i class="fas fa-headphones style-tile__mark" aria-hidden="true"></i>
-                            <span class="style-tile__icon" aria-hidden="true"><i class="fas fa-headphones"></i></span>
-                            <span class="style-tile__name" data-en="Instrumental" data-fa="بی کلام">بی کلام</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="style-tile style-tile--2" href="-9-%D8%B1%D9%85%DB%8C%DA%A9%D8%B3.html">
-                            <i class="fas fa-sliders style-tile__mark" aria-hidden="true"></i>
-                            <span class="style-tile__icon" aria-hidden="true"><i class="fas fa-sliders"></i></span>
-                            <span class="style-tile__name" data-en="Remix" data-fa="رمیکس">رمیکس</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="style-tile style-tile--3" href="-14-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B1%D8%A7%DA%A9.html">
-                            <i class="fas fa-bolt style-tile__mark" aria-hidden="true"></i>
-                            <span class="style-tile__icon" aria-hidden="true"><i class="fas fa-bolt"></i></span>
-                            <span class="style-tile__name" data-en="Rock" data-fa="آهنگ راک">آهنگ راک</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="style-tile style-tile--1" href="-7-%D8%AA%D9%8A%D8%AA%D8%B1%D8%A7%DA%98.html">
-                            <i class="fas fa-film style-tile__mark" aria-hidden="true"></i>
-                            <span class="style-tile__icon" aria-hidden="true"><i class="fas fa-film"></i></span>
-                            <span class="style-tile__name" data-en="Soundtracks" data-fa="تيتراژ">تيتراژ</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="style-tile style-tile--6" href="-5-%D8%B9%D9%85%D9%88%D9%85%DB%8C.html">
-                            <i class="fas fa-music style-tile__mark" aria-hidden="true"></i>
-                            <span class="style-tile__icon" aria-hidden="true"><i class="fas fa-music"></i></span>
-                            <span class="style-tile__name" data-en="General" data-fa="عمومی">عمومی</span>
-                        </a>
-                    </li>
-                </ul>
-            </div>
-            <div class="cat-group">
-                <h3 class="cat-group__title" data-en="Charts &amp; collections" data-fa="فهرست‌های برتر و مجموعه‌ها">فهرست‌های برتر و مجموعه‌ها</h3>
-                <ol class="chart-list">
-                    <li>
-                        <a class="chart-row" href="-310-%D8%A8%D8%B1%D8%AA%D8%B1%DB%8C%D9%86%20%D8%A2%D9%87%D9%86%DA%AF%E2%80%8C%D9%87%D8%A7%DB%8C%20%D8%B3%D8%A7%D9%84.html">
-                            <span class="chart-row__icon" aria-hidden="true"><i class="fas fa-trophy"></i></span>
-                            <span class="chart-row__name" data-en="Top of the Year" data-fa="برترین آهنگ‌های سال">برترین آهنگ‌های سال</span>
-                            <i class="fas fa-arrow-left chart-row__go" aria-hidden="true"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="chart-row" href="-309-%D8%A8%D8%B1%D8%AA%D8%B1%DB%8C%D9%86%20%D8%A2%D9%87%D9%86%DA%AF%E2%80%8C%D9%87%D8%A7%DB%8C%20%D9%81%D8%B5%D9%84.html">
-                            <span class="chart-row__icon" aria-hidden="true"><i class="fas fa-leaf"></i></span>
-                            <span class="chart-row__name" data-en="Top of the Season" data-fa="برترین آهنگ‌های فصل">برترین آهنگ‌های فصل</span>
-                            <i class="fas fa-arrow-left chart-row__go" aria-hidden="true"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="chart-row" href="-308-%D8%A8%D9%87%D8%AA%D8%B1%DB%8C%D9%86%20%D8%A2%D9%87%D9%86%DA%AF%20%D9%87%D8%A7.html">
-                            <span class="chart-row__icon" aria-hidden="true"><i class="fas fa-star"></i></span>
-                            <span class="chart-row__name" data-en="Best Songs" data-fa="بهترین آهنگ ها">بهترین آهنگ ها</span>
-                            <i class="fas fa-arrow-left chart-row__go" aria-hidden="true"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="chart-row" href="-211-%D8%A2%D9%87%D9%86%DA%AF%E2%80%8C%D9%87%D8%A7%DB%8C%20%D8%A8%DB%8C%D8%B4%D8%AA%D8%B1%20%D8%B4%D9%86%DB%8C%D8%AF%D9%87%20%D8%B4%D8%AF%D9%87.html">
-                            <span class="chart-row__icon" aria-hidden="true"><i class="fas fa-chart-line"></i></span>
-                            <span class="chart-row__name" data-en="Most Played" data-fa="آهنگ‌های بیشتر شنیده شده">آهنگ‌های بیشتر شنیده شده</span>
-                            <i class="fas fa-arrow-left chart-row__go" aria-hidden="true"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="chart-row" href="-111-%D9%85%D8%AD%D8%A8%D9%88%D8%A8%20%D8%AA%D8%B1%DB%8C%D9%86%20%D8%A2%D9%87%D9%86%DA%AF%20%D9%87%D8%A7.html">
-                            <span class="chart-row__icon" aria-hidden="true"><i class="fas fa-heart"></i></span>
-                            <span class="chart-row__name" data-en="Most Loved" data-fa="محبوب ترین آهنگ ها">محبوب ترین آهنگ ها</span>
-                            <i class="fas fa-arrow-left chart-row__go" aria-hidden="true"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="chart-row" href="-2-%D8%AA%DA%A9%20%D8%A2%D9%87%D9%86%DA%AF.html">
-                            <span class="chart-row__icon" aria-hidden="true"><i class="fas fa-compact-disc"></i></span>
-                            <span class="chart-row__name" data-en="New Singles" data-fa="تک آهنگ">تک آهنگ</span>
-                            <i class="fas fa-arrow-left chart-row__go" aria-hidden="true"></i>
-                        </a>
-                    </li>
-                </ol>
-            </div>
-            <!-- /site:genres -->
-                </div>
-            </div>
-        </section>
+        .animated-bg::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -250px;
+            right: -250px;
+            animation: float 20s ease-in-out infinite;
+        }
 
-        <!-- ===== Curated collections ===== -->
-        <section class="home-section home-section--tight" id="playlists" aria-labelledby="playlists-title">
-            <div class="container">
-                <div class="home-head reveal">
-                    <h2 class="section-title" id="playlists-title" data-en="Curated collections" data-fa="مجموعه‌های منتخب">مجموعه‌های منتخب</h2>
-                    <p class="section-subtitle" data-en="Ready-made starting points for different moments of your day." data-fa="نقطه‌های شروع آماده برای لحظه‌های مختلف روز.">نقطه‌های شروع آماده برای لحظه‌های مختلف روز.</p>
-                </div>
-                <ul class="pl-grid">
-                    <li class="reveal"><a class="pl" href="-310-%D8%A8%D8%B1%D8%AA%D8%B1%DB%8C%D9%86%20%D8%A2%D9%87%D9%86%DA%AF%E2%80%8C%D9%87%D8%A7%DB%8C%20%D8%B3%D8%A7%D9%84.html">
-                        <span class="pl__cover cover--year" aria-hidden="true"></span>
-                        <span class="pl__play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="pl__body">
-                            <span class="pl__kicker" data-en="Chart" data-fa="فهرست برتر">فهرست برتر</span>
-                            <span class="pl__title" data-en="Top of the year" data-fa="برترین‌های سال">برترین‌های سال</span>
-                            <span class="pl__sub" data-en="The year's standout songs, in one place." data-fa="برجسته‌ترین آهنگ‌های سال، یک‌جا.">برجسته‌ترین آهنگ‌های سال، یک‌جا.</span>
-                        </span>
-                    </a></li>
-                    <li class="reveal"><a class="pl" href="-12-%D8%A8%DB%8C%20%DA%A9%D9%84%D8%A7%D9%85.html">
-                        <span class="pl__cover cover--calm" aria-hidden="true"></span>
-                        <span class="pl__play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="pl__body">
-                            <span class="pl__kicker" data-en="Instrumental" data-fa="بی‌کلام">بی‌کلام</span>
-                            <span class="pl__title" data-en="Calm &amp; focus" data-fa="آرامش و تمرکز">آرامش و تمرکز</span>
-                            <span class="pl__sub" data-en="For work, study or rest." data-fa="برای کار، مطالعه یا استراحت.">برای کار، مطالعه یا استراحت.</span>
-                        </span>
-                    </a></li>
-                    <li class="reveal"><a class="pl" href="-9-%D8%B1%D9%85%DB%8C%DA%A9%D8%B3.html">
-                        <span class="pl__cover cover--remix" aria-hidden="true"></span>
-                        <span class="pl__play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="pl__body">
-                            <span class="pl__kicker" data-en="Remix" data-fa="رمیکس">رمیکس</span>
-                            <span class="pl__title" data-en="High energy" data-fa="پرانرژی">پرانرژی</span>
-                            <span class="pl__sub" data-en="Fast beats for workouts." data-fa="ریتم تند برای ورزش.">ریتم تند برای ورزش.</span>
-                        </span>
-                    </a></li>
-                    <li class="reveal"><a class="pl" href="-309-%D8%A8%D8%B1%D8%AA%D8%B1%DB%8C%D9%86%20%D8%A2%D9%87%D9%86%DA%AF%E2%80%8C%D9%87%D8%A7%DB%8C%20%D9%81%D8%B5%D9%84.html">
-                        <span class="pl__cover cover--season" aria-hidden="true"></span>
-                        <span class="pl__play" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <span class="pl__body">
-                            <span class="pl__kicker" data-en="Chart" data-fa="فهرست برتر">فهرست برتر</span>
-                            <span class="pl__title" data-en="Best of the season" data-fa="برترین‌های فصل">برترین‌های فصل</span>
-                            <span class="pl__sub" data-en="This season's favourites." data-fa="محبوب‌های این فصل.">محبوب‌های این فصل.</span>
-                        </span>
-                    </a></li>
-                </ul>
-            </div>
-        </section>
+        .animated-bg::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -200px;
+            left: -200px;
+            animation: float 15s ease-in-out infinite reverse;
+        }
 
-        <!-- ===== Journey ===== -->
-        <section class="home-section home-section--tight" aria-labelledby="journey-title">
-            <div class="container">
-                <div class="home-head reveal">
-                    <h2 class="section-title" id="journey-title" data-en="From a mood to a melody" data-fa="از یک حال‌وهوا تا یک ملودی">از یک حال‌وهوا تا یک ملودی</h2>
-                    <p class="section-subtitle" data-en="Three steps, no sign-up." data-fa="سه قدم، بدون ثبت‌نام.">سه قدم، بدون ثبت‌نام.</p>
-                </div>
-                <ol class="flow flow--3 reveal">
-                    <li>
-                        <span class="icon-badge icon-badge--5" aria-hidden="true"><i class="fas fa-face-smile"></i></span>
-                        <h3 data-en="Choose a mood or style" data-fa="یک حال یا سبک انتخاب کنید">یک حال یا سبک انتخاب کنید</h3>
-                        <p data-en="From upbeat and energetic to calm and traditional." data-fa="از شاد و پرانرژی تا آرام و سنتی.">از شاد و پرانرژی تا آرام و سنتی.</p>
-                    </li>
-                    <li>
-                        <span class="icon-badge icon-badge--3" aria-hidden="true"><i class="fas fa-layer-group"></i></span>
-                        <h3 data-en="Explore the collections" data-fa="مجموعه‌ها را مرور کنید">مجموعه‌ها را مرور کنید</h3>
-                        <p data-en="Browse charts and the latest songs in every category." data-fa="فهرست‌های برتر و تازه‌ترین آهنگ‌های هر دسته را ببینید.">فهرست‌های برتر و تازه‌ترین آهنگ‌های هر دسته را ببینید.</p>
-                    </li>
-                    <li>
-                        <span class="icon-badge icon-badge--2" aria-hidden="true"><i class="fas fa-heart"></i></span>
-                        <h3 data-en="Find your next favourite" data-fa="آهنگ محبوب بعدی‌تان را پیدا کنید">آهنگ محبوب بعدی‌تان را پیدا کنید</h3>
-                        <p data-en="Press play, add it to your queue or share the link." data-fa="پخش را بزنید، به صف اضافه کنید یا لینکش را بفرستید.">پخش را بزنید، به صف اضافه کنید یا لینکش را بفرستید.</p>
-                    </li>
-                </ol>
-            </div>
-        </section>
+        @keyframes  float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -50px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
 
-        <!-- ===== Vision: planned capabilities ===== -->
-        <section class="home-section home-section--tight" id="next" aria-labelledby="next-title">
-            <div class="container">
-                <div class="home-head reveal">
-                    <span class="eyebrow"><i class="fas fa-flask" aria-hidden="true"></i><span data-en="Coming next" data-fa="در راه">در راه</span></span>
-                    <h2 class="section-title" id="next-title" data-en="Where Fiveta is heading" data-fa="فایو تا به کجا می‌رود">فایو تا به کجا می‌رود</h2>
-                    <p class="section-subtitle" data-en="Two capabilities in development. Neither is available yet." data-fa="دو قابلیت در حال توسعه. هیچ‌کدام هنوز فعال نیستند.">دو قابلیت در حال توسعه. هیچ‌کدام هنوز فعال نیستند.</p>
-                </div>
-                <div class="vision-grid">
-                    <article class="vision reveal">
-                        <div class="vision__art vision__art--ai">
-                            <span class="status status--planned" data-en="Planned" data-fa="برنامه‌ریزی‌شده">برنامه‌ریزی‌شده</span>
-                            <svg viewBox="0 0 480 240" aria-hidden="true" focusable="false">
-                                <defs><linearGradient id="aiGrad" x1="0" x2="1"><stop offset="0" stop-color="#667eea"/><stop offset="1" stop-color="#f093fb"/></linearGradient></defs>
-                                <path class="ai-wave" d="M24 140 C 48 80, 72 200, 96 140 S 144 80, 168 140 S 216 200, 240 140"/>
-                                <line class="ai-link" x1="240" y1="140" x2="300" y2="96"/><line class="ai-link" x1="240" y1="140" x2="300" y2="186"/>
-                                <line class="ai-link" x1="300" y1="96" x2="370" y2="120"/><line class="ai-link" x1="300" y1="186" x2="370" y2="120"/>
-                                <line class="ai-link" x1="300" y1="96" x2="370" y2="196"/><line class="ai-link" x1="370" y1="120" x2="440" y2="150"/><line class="ai-link" x1="370" y1="196" x2="440" y2="150"/>
-                                <circle class="ai-node" cx="300" cy="96" r="9"/><circle class="ai-node" cx="300" cy="186" r="9"/><circle class="ai-node" cx="370" cy="120" r="9"/><circle class="ai-node" cx="370" cy="196" r="9"/><circle class="ai-node ai-node--hot" cx="440" cy="150" r="11"/>
-                                <g class="ai-pill"><rect x="150" y="28" width="300" height="38" rx="19"/><text x="300" y="52" text-anchor="middle" data-en="“calm music for studying”" data-fa="«موسیقی آرام برای درس خواندن»">«موسیقی آرام برای درس خواندن»</text></g>
-                            </svg>
-                        </div>
-                        <div class="vision__body">
-                            <h3 data-en="AI music discovery" data-fa="کشف هوشمند موسیقی">کشف هوشمند موسیقی</h3>
-                            <ul class="check-list">
-                                <li><i class="fas fa-circle-dot" aria-hidden="true"></i><span data-en="Describe what you want in your own words" data-fa="توصیف آنچه می‌خواهید با زبان خودتان">توصیف آنچه می‌خواهید با زبان خودتان</span></li>
-                                <li><i class="fas fa-circle-dot" aria-hidden="true"></i><span data-en="Recommendations that fit the moment" data-fa="پیشنهادهای متناسب با لحظه">پیشنهادهای متناسب با لحظه</span></li>
-                                <li><i class="fas fa-circle-dot" aria-hidden="true"></i><span data-en="Mood-based exploration and smarter search" data-fa="کاوش بر اساس حال و جستجوی هوشمندتر">کاوش بر اساس حال و جستجوی هوشمندتر</span></li>
-                            </ul>
-                            <a class="btn btn--ghost" href="ai.html"><span data-en="Explore the AI vision" data-fa="درباره کشف هوشمند">درباره کشف هوشمند</span></a>
-                        </div>
-                    </article>
-                    <article class="vision reveal">
-                        <div class="vision__art vision__art--geo">
-                            <span class="status status--planned" data-en="Planned" data-fa="برنامه‌ریزی‌شده">برنامه‌ریزی‌شده</span>
-                            <svg viewBox="-10 0 460 340" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">
-                                <defs><linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#667eea"/><stop offset="1" stop-color="#f5576c"/></linearGradient></defs>
-                                <path class="map-land" d="M20 32 L36 26 L70 42 L100 52 L118 52 L132 72 L150 80 L170 84 L200 83 L218 82 L220 72 L248 60 L286 56 L324 70 L348 88 L364 88 L362 114 L352 148 L358 180 L352 192 L374 192 L376 204 L358 224 L380 248 L396 274 L406 286 L372 316 L332 312 L286 304 L276 280 L260 280 L236 290 L210 284 L180 270 L166 260 L156 242 L142 220 L120 212 L110 221 L100 210 L94 200 L96 184 L88 172 L62 160 L48 142 L56 124 L48 102 L36 76 L24 62 L28 54 Z"/>
-                                <path class="map-route" d="M66 58 Q100 70 168 106 Q250 92 332 94 M168 106 Q180 170 190 228 Q230 255 266 276"/>
-                                <g class="map-pin"><circle class="pulse" cx="66" cy="58" r="10"/><circle class="dot" cx="66" cy="58" r="7"/></g>
-                                <g class="map-pin"><circle class="pulse" cx="332" cy="94" r="10"/><circle class="dot" cx="332" cy="94" r="7"/></g>
-                                <g class="map-pin"><circle class="pulse" cx="266" cy="276" r="10"/><circle class="dot" cx="266" cy="276" r="7"/></g>
-                                <g class="map-pin"><circle class="dot" cx="168" cy="106" r="6"/></g>
-                                <g class="map-pin"><circle class="dot" cx="190" cy="228" r="6"/></g>
-                            </svg>
-                        </div>
-                        <div class="vision__body">
-                            <h3 data-en="Location-based discovery" data-fa="کشف بر اساس مکان">کشف بر اساس مکان</h3>
-                            <ul class="check-list">
-                                <li><i class="fas fa-circle-dot" aria-hidden="true"></i><span data-en="Music from cities and regions" data-fa="موسیقی شهرها و مناطق">موسیقی شهرها و مناطق</span></li>
-                                <li><i class="fas fa-circle-dot" aria-hidden="true"></i><span data-en="Explore regional music cultures" data-fa="کاوش در فرهنگ‌های موسیقایی هر منطقه">کاوش در فرهنگ‌های موسیقایی هر منطقه</span></li>
-                                <li><i class="fas fa-circle-dot" aria-hidden="true"></i><span data-en="Optional and permission-based — never tracked in the background" data-fa="اختیاری و فقط با اجازه شما؛ بدون ردیابی در پس‌زمینه">اختیاری و فقط با اجازه شما؛ بدون ردیابی در پس‌زمینه</span></li>
-                            </ul>
-                            <a class="btn btn--ghost" href="location.html"><span data-en="Explore location discovery" data-fa="درباره کشف مکانی">درباره کشف مکانی</span></a>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
 
-        <!-- ===== About ===== -->
-        <section class="home-section home-section--tight" id="about" aria-labelledby="about-title">
-            <div class="container about-band">
-                <div class="reveal">
-                    <span class="eyebrow"><i class="fas fa-circle-info" aria-hidden="true"></i><span data-en="About Fiveta" data-fa="درباره فایو تا">درباره فایو تا</span></span>
-                    <h2 id="about-title" data-en="Persian first. Built for discovery." data-fa="فارسی‌محور، ساخته‌شده برای کشف">فارسی‌محور، ساخته‌شده برای کشف</h2>
-                    <p data-en="Fiveta organises Persian music by mood, style and curated collections, so finding the right song is simple — today through categories, and next through discovery that also understands your context." data-fa="فایو تا موسیقی فارسی را بر اساس حال‌وهوا، سبک و مجموعه‌های منتخب مرتب می‌کند تا پیدا کردن آهنگ مناسب ساده باشد؛ امروز با دسته‌بندی‌ها، و فردا با کشفی که شرایط شما را هم در نظر بگیرد.">فایو تا موسیقی فارسی را بر اساس حال‌وهوا، سبک و مجموعه‌های منتخب مرتب می‌کند تا پیدا کردن آهنگ مناسب ساده باشد؛ امروز با دسته‌بندی‌ها، و فردا با کشفی که شرایط شما را هم در نظر بگیرد.</p>
-                    <a class="btn btn--ghost" href="about.html"><span data-en="More about Fiveta" data-fa="بیشتر درباره فایو تا">بیشتر درباره فایو تا</span></a>
-                </div>
-                <ul class="facts reveal">
-                    <li class="fact"><i class="fas fa-language" aria-hidden="true"></i><h3 data-en="Persian-first" data-fa="فارسی‌محور">فارسی‌محور</h3><p data-en="Built around Persian music, right-to-left." data-fa="ساخته‌شده برای موسیقی فارسی و راست‌به‌چپ.">ساخته‌شده برای موسیقی فارسی و راست‌به‌چپ.</p></li>
-                    <li class="fact"><i class="fas fa-layer-group" aria-hidden="true"></i><h3 data-en="Moods, styles, charts" data-fa="حال، سبک، فهرست برتر">حال، سبک، فهرست برتر</h3><p data-en="Three simple ways in." data-fa="سه راه ساده برای شروع.">سه راه ساده برای شروع.</p></li>
-                    <li class="fact"><i class="fas fa-repeat" aria-hidden="true"></i><h3 data-en="Bilingual" data-fa="دوزبانه">دوزبانه</h3><p data-en="Persian and English, one tap apart." data-fa="فارسی و انگلیسی، با یک لمس.">فارسی و انگلیسی، با یک لمس.</p></li>
-                    <li class="fact"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><h3><span data-en="Contextual discovery" data-fa="کشف متناسب با شرایط">کشف متناسب با شرایط</span><span class="status status--planned" data-en="Planned" data-fa="در راه">در راه</span></h3><p data-en="Suggestions that understand the moment." data-fa="پیشنهادهایی که لحظه را می‌فهمند.">پیشنهادهایی که لحظه را می‌فهمند.</p></li>
-                </ul>
-            </div>
-        </section>
+        nav.scrolled {
+            padding: 1rem 5%;
+            background: rgba(15, 23, 42, 0.95);
+        }
 
-        <!-- ===== Trust & transparency ===== -->
-        <section class="home-section home-section--tight" aria-labelledby="trust-title">
-            <div class="container">
-                <h2 class="visually-hidden" id="trust-title" data-en="Trust and transparency" data-fa="اعتماد و شفافیت">اعتماد و شفافیت</h2>
-                <ul class="trust reveal">
-                    <li><a href="faq.html#general-faq"><i class="fas fa-user-check" aria-hidden="true"></i><h3 data-en="No sign-up" data-fa="بدون ثبت‌نام">بدون ثبت‌نام</h3><p data-en="You don't need an account to listen." data-fa="برای گوش دادن به حساب کاربری نیاز ندارید.">برای گوش دادن به حساب کاربری نیاز ندارید.</p></a></li>
-                    <li><a href="mobile-app.html"><i class="fas fa-mobile-screen" aria-hidden="true"></i><h3 data-en="Any device" data-fa="هر دستگاهی">هر دستگاهی</h3><p data-en="Runs in the browser and can be installed." data-fa="در مرورگر اجرا می‌شود و قابل نصب است.">در مرورگر اجرا می‌شود و قابل نصب است.</p></a></li>
-                    <li><a href="faq.html#location-faq"><i class="fas fa-user-shield" aria-hidden="true"></i><h3 data-en="Privacy, explained" data-fa="حریم خصوصی، شفاف">حریم خصوصی، شفاف</h3><p data-en="We explain what is recorded and why." data-fa="توضیح می‌دهیم چه چیزی و چرا ثبت می‌شود.">توضیح می‌دهیم چه چیزی و چرا ثبت می‌شود.</p></a></li>
-                    <li><a href="features.html#summary"><i class="fas fa-list-check" aria-hidden="true"></i><h3 data-en="Honest roadmap" data-fa="نقشه راه صادقانه">نقشه راه صادقانه</h3><p data-en="Upcoming features are always labelled “Planned”." data-fa="قابلیت‌های آینده همیشه برچسب «برنامه‌ریزی‌شده» دارند.">قابلیت‌های آینده همیشه برچسب «برنامه‌ریزی‌شده» دارند.</p></a></li>
-                    <li><a href="copyright.html"><i class="fas fa-copyright" aria-hidden="true"></i><h3 data-en="Respect for creators" data-fa="احترام به پدیدآورندگان">احترام به پدیدآورندگان</h3><p data-en="Rights holders can report content to us." data-fa="صاحبان حقوق می‌توانند محتوا را گزارش دهند.">صاحبان حقوق می‌توانند محتوا را گزارش دهند.</p></a></li>
-                </ul>
-            </div>
-        </section>
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
 
-        <!-- ===== FAQ (FAQPage structured data is generated from these items by the build) ===== -->
-        <section class="home-section home-section--tight home-faq" id="home-faq" aria-labelledby="faq-title">
-            <div class="container">
-                <div class="home-head reveal">
-                    <h2 class="section-title" id="faq-title" data-en="Questions, answered" data-fa="پرسش‌های رایج">پرسش‌های رایج</h2>
-                </div>
-                <div class="faq">
-                    <div class="faq-item">
-                        <div class="faq-question"><h3 data-en="What is Fiveta Music?" data-fa="فایو تا موزیک چیست؟">فایو تا موزیک چیست؟</h3><i class="fas fa-chevron-down" aria-hidden="true"></i></div>
-                        <div class="faq-answer"><p data-en="Fiveta is an online platform for discovering and playing Persian music. Songs are organised by style, mood and charts, and play directly in your browser." data-fa="فایو تا یک پلتفرم آنلاین برای کشف و پخش موسیقی فارسی است. آهنگ‌ها بر اساس سبک، حال‌وهوا و فهرست‌های برتر دسته‌بندی شده‌اند و مستقیماً در مرورگر پخش می‌شوند.">فایو تا یک پلتفرم آنلاین برای کشف و پخش موسیقی فارسی است. آهنگ‌ها بر اساس سبک، حال‌وهوا و فهرست‌های برتر دسته‌بندی شده‌اند و مستقیماً در مرورگر پخش می‌شوند.</p></div>
-                    </div>
-                    <div class="faq-item">
-                        <div class="faq-question"><h3 data-en="How can I listen to music on Fiveta?" data-fa="چطور در فایو تا آهنگ گوش بدهم؟">چطور در فایو تا آهنگ گوش بدهم؟</h3><i class="fas fa-chevron-down" aria-hidden="true"></i></div>
-                        <div class="faq-answer"><p data-en="Open a category and press play on any song. It plays in your browser, where you can queue, skip, shuffle and repeat songs." data-fa="یک دسته را باز کنید و روی هر آهنگ پخش را بزنید. آهنگ در همان مرورگر پخش می‌شود و می‌توانید آهنگ‌ها را به صف اضافه کنید، رد کنید، تصادفی پخش کنید یا تکرار کنید.">یک دسته را باز کنید و روی هر آهنگ پخش را بزنید. آهنگ در همان مرورگر پخش می‌شود و می‌توانید آهنگ‌ها را به صف اضافه کنید، رد کنید، تصادفی پخش کنید یا تکرار کنید.</p></div>
-                    </div>
-                    <div class="faq-item">
-                        <div class="faq-question"><h3 data-en="What music genres are available?" data-fa="چه سبک‌هایی در دسترس است؟">چه سبک‌هایی در دسترس است؟</h3><i class="fas fa-chevron-down" aria-hidden="true"></i></div>
-                        <div class="faq-answer"><p data-en="Styles and moods: happy, sad, traditional, instrumental, remix, rock, soundtracks and general. Charts and collections: top of the year, top of the season, best songs, most played, most loved and new singles." data-fa="سبک‌ها و حال‌وهوا: شاد، غمگین، سنتی، بی‌کلام، رمیکس، راک، تیتراژ و عمومی. فهرست‌های برتر و مجموعه‌ها: برترین‌های سال و فصل، بهترین آهنگ‌ها، پربازدیدترین‌ها، محبوب‌ترین‌ها و تک‌آهنگ‌ها.">سبک‌ها و حال‌وهوا: شاد، غمگین، سنتی، بی‌کلام، رمیکس، راک، تیتراژ و عمومی. فهرست‌های برتر و مجموعه‌ها: برترین‌های سال و فصل، بهترین آهنگ‌ها، پربازدیدترین‌ها، محبوب‌ترین‌ها و تک‌آهنگ‌ها.</p></div>
-                    </div>
-                    <div class="faq-item">
-                        <div class="faq-question"><h3 data-en="Can I discover Persian and international music?" data-fa="آیا می‌توانم موسیقی فارسی و خارجی کشف کنم؟">آیا می‌توانم موسیقی فارسی و خارجی کشف کنم؟</h3><i class="fas fa-chevron-down" aria-hidden="true"></i></div>
-                        <div class="faq-answer"><p data-en="Fiveta focuses on Persian music, and most songs are by Iranian artists. To look for a particular song or artist, use search." data-fa="تمرکز فایو تا بر موسیقی فارسی است و بیشتر آهنگ‌ها از هنرمندان ایرانی‌اند. برای پیدا کردن یک آهنگ یا خواننده خاص از جستجو استفاده کنید.">تمرکز فایو تا بر موسیقی فارسی است و بیشتر آهنگ‌ها از هنرمندان ایرانی‌اند. برای پیدا کردن یک آهنگ یا خواننده خاص از جستجو استفاده کنید.</p></div>
-                    </div>
-                    <div class="faq-item">
-                        <div class="faq-question"><h3 data-en="Does Fiveta require registration?" data-fa="آیا فایو تا ثبت‌نام لازم دارد؟">آیا فایو تا ثبت‌نام لازم دارد؟</h3><i class="fas fa-chevron-down" aria-hidden="true"></i></div>
-                        <div class="faq-answer"><p data-en="No. You can browse, search and listen without creating an account." data-fa="خیر. بدون ساختن حساب کاربری می‌توانید مرور، جستجو و گوش کنید.">خیر. بدون ساختن حساب کاربری می‌توانید مرور، جستجو و گوش کنید.</p></div>
-                    </div>
-                    <div class="faq-item">
-                        <div class="faq-question"><h3 data-en="Does Fiveta support AI-powered music discovery?" data-fa="آیا فایو تا کشف موسیقی با هوش مصنوعی دارد؟">آیا فایو تا کشف موسیقی با هوش مصنوعی دارد؟</h3><i class="fas fa-chevron-down" aria-hidden="true"></i></div>
-                        <div class="faq-answer"><p data-en="Not yet — it's planned. Today, discovery works through categories, charts and search by song or artist name. Read about the plans on the <a href='ai.html'>AI page</a>." data-fa="هنوز نه؛ برنامه‌ریزی شده است. امروز کشف موسیقی از طریق دسته‌ها، فهرست‌های برتر و جستجو با نام آهنگ یا خواننده انجام می‌شود. برنامه‌ها را در <a href='ai.html'>صفحه هوش مصنوعی</a> بخوانید.">هنوز نه؛ برنامه‌ریزی شده است. امروز کشف موسیقی از طریق دسته‌ها، فهرست‌های برتر و جستجو با نام آهنگ یا خواننده انجام می‌شود. برنامه‌ها را در <a href="ai.html">صفحه هوش مصنوعی</a> بخوانید.</p></div>
-                    </div>
-                    <div class="faq-item">
-                        <div class="faq-question"><h3 data-en="Does Fiveta offer location-based music discovery?" data-fa="آیا فایو تا کشف موسیقی بر اساس موقعیت مکانی دارد؟">آیا فایو تا کشف موسیقی بر اساس موقعیت مکانی دارد؟</h3><i class="fas fa-chevron-down" aria-hidden="true"></i></div>
-                        <div class="faq-answer"><p data-en="Not yet — it's planned, and it will be optional and permission-based. Fiveta does not collect your location today. See the <a href='location.html'>location page</a>." data-fa="هنوز نه؛ برنامه‌ریزی شده و اختیاری و فقط با اجازه شما خواهد بود. فایو تا امروز موقعیت مکانی شما را جمع‌آوری نمی‌کند. <a href='location.html'>صفحه موقعیت مکانی</a> را ببینید.">هنوز نه؛ برنامه‌ریزی شده و اختیاری و فقط با اجازه شما خواهد بود. فایو تا امروز موقعیت مکانی شما را جمع‌آوری نمی‌کند. <a href="location.html">صفحه موقعیت مکانی</a> را ببینید.</p></div>
-                    </div>
-                </div>
-                <p class="home-faq__more"><a class="btn btn--ghost btn--sm" href="faq.html"><span data-en="All questions" data-fa="همه پرسش‌ها">همه پرسش‌ها</span></a></p>
-            </div>
-        </section>
+        .lang-switcher {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.5rem;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
 
-        <!-- ===== Final CTA ===== -->
-        <section class="home-section home-section--tight">
-            <div class="container">
-                <div class="final-cta reveal">
-                    <h2 class="section-title" data-en="Your next favourite song is one tap away" data-fa="آهنگ محبوب بعدی‌تان یک لمس فاصله دارد">آهنگ محبوب بعدی‌تان یک لمس فاصله دارد</h2>
-                    <p class="section-subtitle" data-en="No sign-up. Pick a mood and press play." data-fa="بدون ثبت‌نام. یک حال‌وهوا انتخاب کنید و پخش را بزنید.">بدون ثبت‌نام. یک حال‌وهوا انتخاب کنید و پخش را بزنید.</p>
-                    <div class="hero__actions">
-                        <a class="btn btn--primary btn--lg" href="-1-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B4%D8%A7%D8%AF.html"><i class="fas fa-play" aria-hidden="true"></i><span data-en="Start listening" data-fa="شروع پخش">شروع پخش</span></a>
-                        <a class="btn btn--ghost btn--lg" href="mobile-app.html"><i class="fas fa-mobile-screen" aria-hidden="true"></i><span data-en="Install on your phone" data-fa="نصب روی گوشی">نصب روی گوشی</span></a>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
+        .lang-btn {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-radius: 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
 
-    <!-- site:footer -->
-    <footer class="site-footer">
-        <div class="container">
-            <div class="site-footer__grid">
-                <div class="site-footer__about">
-                    <a class="site-brand" href="index.html" aria-label="Fiveta Music">
-                        <img src="android-chrome-192x192.png" alt="" width="36" height="36" loading="lazy">
-                        <span data-en="Fiveta Music" data-fa="فایو تا">فایو تا</span>
-                    </a>
-                    <p data-en="Persian music, organised by mood, style and charts. Discover, play and share the songs you love." data-fa="موسیقی فارسی، دسته‌بندی‌شده بر اساس حال‌وهوا، سبک و فهرست‌های برتر. کشف کنید، گوش دهید و به اشتراک بگذارید.">موسیقی فارسی، دسته‌بندی‌شده بر اساس حال‌وهوا، سبک و فهرست‌های برتر. کشف کنید، گوش دهید و به اشتراک بگذارید.</p>
-                    <div class="site-footer__social">
-                        <a href="mailto:info@fiveta.ir" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
-                        <a href="https://www.instagram.com/fiveta_music" target="_blank" rel="noopener me" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
-                        <a href="https://www.aparat.com/FiveTa" target="_blank" rel="noopener me" aria-label="Aparat"><i class="fas fa-circle-play" aria-hidden="true"></i></a>
-                        <a href="https://www.youtube.com/fivetamusic" target="_blank" rel="noopener me" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
-                    </div>
-                </div>
-                <nav data-en-label="Listen" data-fa-label="گوش دهید" aria-label="گوش دهید">
-                    <h2 data-en="Listen" data-fa="گوش دهید">گوش دهید</h2>
-                    <ul>
-                        <li><a href="-1-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B4%D8%A7%D8%AF.html" data-en="Happy" data-fa="آهنگ شاد">آهنگ شاد</a></li>
-                        <li><a href="-3-%D8%A2%D9%87%D9%86%DA%AF%20%D8%BA%D9%85%DA%AF%DB%8C%D9%86.html" data-en="Sad" data-fa="آهنگ غمگین">آهنگ غمگین</a></li>
-                        <li><a href="-6-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B3%D9%86%D8%AA%DB%8C.html" data-en="Traditional" data-fa="آهنگ سنتی">آهنگ سنتی</a></li>
-                        <li><a href="-12-%D8%A8%DB%8C%20%DA%A9%D9%84%D8%A7%D9%85.html" data-en="Instrumental" data-fa="بی کلام">بی کلام</a></li>
-                        <li><a href="-9-%D8%B1%D9%85%DB%8C%DA%A9%D8%B3.html" data-en="Remix" data-fa="رمیکس">رمیکس</a></li>
-                        <li><a href="-310-%D8%A8%D8%B1%D8%AA%D8%B1%DB%8C%D9%86%20%D8%A2%D9%87%D9%86%DA%AF%E2%80%8C%D9%87%D8%A7%DB%8C%20%D8%B3%D8%A7%D9%84.html" data-en="Top of the Year" data-fa="برترین آهنگ‌های سال">برترین آهنگ‌های سال</a></li>
-                        <li><a href="index.html#genres" data-en="All genres →" data-fa="همه سبک‌ها ←">همه سبک‌ها ←</a></li>
-                    </ul>
-                </nav>
-                <nav data-en-label="Product" data-fa-label="محصول" aria-label="محصول">
-                    <h2 data-en="Product" data-fa="محصول">محصول</h2>
-                    <ul>
-                        <li><a href="features.html" data-en="Features" data-fa="ویژگی‌ها">ویژگی‌ها</a></li>
-                        <li><a href="ai.html" data-en="AI discovery" data-fa="کشف هوشمند">کشف هوشمند</a></li>
-                        <li><a href="location.html" data-en="Location discovery" data-fa="کشف مکانی">کشف مکانی</a></li>
-                        <li><a href="premium.html" data-en="Premium" data-fa="پرمیوم">پرمیوم</a></li>
-                        <li><a href="mobile-app.html" data-en="Mobile app" data-fa="اپلیکیشن موبایل">اپلیکیشن موبایل</a></li>
-                        <li><a href="download.html" data-en="Download" data-fa="دانلود">دانلود</a></li>
-                    </ul>
-                </nav>
-                <nav data-en-label="Company" data-fa-label="فایو تا" aria-label="فایو تا">
-                    <h2 data-en="Company" data-fa="فایو تا">فایو تا</h2>
-                    <ul>
-                        <li><a href="about.html" data-en="About us" data-fa="درباره ما">درباره ما</a></li>
-                        <li><a href="press.html" data-en="Press &amp; news" data-fa="اخبار و رسانه">اخبار و رسانه</a></li>
-                        <li><a href="careers.html" data-en="Careers" data-fa="فرصت‌های شغلی">فرصت‌های شغلی</a></li>
-                        <li><a href="mailto:info@fiveta.ir" data-en="Contact" data-fa="تماس با ما">تماس با ما</a></li>
-                    </ul>
-                </nav>
-                <nav data-en-label="Support" data-fa-label="پشتیبانی" aria-label="پشتیبانی">
-                    <h2 data-en="Support" data-fa="پشتیبانی">پشتیبانی</h2>
-                    <ul>
-                        <li><a href="help.html" data-en="Help center" data-fa="مرکز راهنما">مرکز راهنما</a></li>
-                        <li><a href="faq.html" data-en="FAQ" data-fa="سؤالات متداول">سؤالات متداول</a></li>
-                        <li><a href="terms.html" data-en="Terms of service" data-fa="شرایط استفاده">شرایط استفاده</a></li>
-                        <li><a href="privacy.html" data-en="Privacy policy" data-fa="حریم خصوصی">حریم خصوصی</a></li>
-                        <li><a href="cookie-policy.html" data-en="Cookie policy" data-fa="سیاست کوکی">سیاست کوکی</a></li>
-                        <li><a href="copyright.html" data-en="Copyright policy" data-fa="حق نشر">حق نشر</a></li>
-                    </ul>
-                </nav>
-            </div>
-            <p class="site-footer__ip" data-en="Fiveta respects creators and their intellectual property. Music, artwork and trademarks belong to their respective owners. &lt;a href='copyright.html'&gt;Report a copyright concern&lt;/a&gt;." data-fa="فایو تا به پدیدآورندگان و مالکیت معنوی آن‌ها احترام می‌گذارد. موسیقی، آثار هنری و علائم تجاری متعلق به صاحبانشان است. &lt;a href='copyright.html'&gt;گزارش نگرانی درباره حق نشر&lt;/a&gt;.">فایو تا به پدیدآورندگان و مالکیت معنوی آن‌ها احترام می‌گذارد. موسیقی، آثار هنری و علائم تجاری متعلق به صاحبانشان است. <a href="copyright.html">گزارش نگرانی درباره حق نشر</a>.</p>
-            <div class="site-footer__bottom">
-                <p data-en="© 2026 Fiveta Music. All rights reserved." data-fa="© ۲۰۲۶ فایو تا. تمامی حقوق محفوظ است.">© ۲۰۲۶ فایو تا. تمامی حقوق محفوظ است.</p>
-                <p><a href="mailto:info@fiveta.ir" dir="ltr">info@fiveta.ir</a></p>
-            </div>
-        </div>
-    </footer>
-    <button type="button" class="back-to-top" id="backToTop" data-en-label="Back to top" data-fa-label="بازگشت به بالا" aria-label="بازگشت به بالا"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
-    <div class="toast" id="siteToast" role="status" aria-live="polite"></div>
-    <script src="assets/site.js"></script>
-    <!-- /site:footer -->
-    <script src="assets/home.js"></script>
-</body>
-</html>
+        .lang-btn.active {
+            background: var(--gradient-1);
+            color: white;
+        }
+
+        .lang-btn:hover:not(.active) {
+            color: var(--text-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            padding: 0.75rem 2rem;
+            background: var(--gradient-1);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            text-align: center;
+            z-index: 10;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes  fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            font-weight: 400;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 4rem;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 8rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .feature-card {
+            padding: 3rem 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-1);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .feature-card:hover::before {
+            opacity: 0.05;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 20px 50px rgba(99, 102, 241, 0.2);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-1);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-card:nth-child(2) .feature-icon {
+            background: var(--gradient-2);
+        }
+
+        .feature-card:nth-child(3) .feature-icon {
+            background: var(--gradient-3);
+        }
+
+        .feature-card:nth-child(4) .feature-icon {
+            background: var(--gradient-4);
+        }
+
+        .feature-card:nth-child(5) .feature-icon {
+            background: var(--gradient-2);
+        }
+
+        .feature-card:nth-child(6) .feature-icon {
+            background: var(--gradient-3);
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-description {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Playlist Section */
+        .playlists {
+            padding: 8rem 5%;
+            background: linear-gradient(180deg, transparent 0%, rgba(99, 102, 241, 0.05) 100%);
+        }
+
+        .playlist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .playlist-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .playlist-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .playlist-image {
+            width: 100%;
+            height: 250px;
+            background: var(--gradient-1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .playlist-card:nth-child(2) .playlist-image {
+            background: var(--gradient-2);
+        }
+
+        .playlist-card:nth-child(3) .playlist-image {
+            background: var(--gradient-3);
+        }
+
+        .playlist-card:nth-child(4) .playlist-image {
+            background: var(--gradient-4);
+        }
+
+        .playlist-image i.main-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 5rem;
+            opacity: 0.4;
+            color: white;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .playlist-image::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%);
+        }
+
+        .music-notes {
+            position: absolute;
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.2);
+            animation: float-notes 3s ease-in-out infinite;
+        }
+
+        .note-1 { top: 20%; left: 15%; animation-delay: 0s; }
+        .note-2 { top: 60%; right: 20%; animation-delay: 0.5s; }
+        .note-3 { bottom: 25%; left: 25%; animation-delay: 1s; }
+
+        @keyframes  float-notes {
+            0%, 100% { transform: translateY(0px); opacity: 0.2; }
+            50% { transform: translateY(-10px); opacity: 0.4; }
+        }
+
+        .play-button {
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-bg);
+            font-size: 1.2rem;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+
+        .playlist-card:hover .play-button {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .playlist-info {
+            padding: 1.5rem;
+        }
+
+        .playlist-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .playlist-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 8rem 5%;
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 5rem 3rem;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 30px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-content::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes  rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cta-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-text {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 5%;
+            background: rgba(15, 23, 42, 0.5);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-primary);
+            padding-left: 5px;
+        }
+
+        [dir="rtl"] .footer-links a:hover {
+            padding-left: 0;
+            padding-right: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-link:hover {
+            background: var(--gradient-1);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-button {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 80%;
+                height: 100vh;
+                background: rgba(15, 23, 42, 0.98);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                padding: 5rem 2rem;
+                transition: left 0.3s ease;
+                border-right: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            [dir="rtl"] .nav-links {
+                left: auto;
+                right: -100%;
+                border-right: none;
+                border-left: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            [dir="rtl"] .nav-links.active {
+                left: auto;
+                right: 0;
+            }
+
+            .mobile-menu-button {
+                display: block;
+            }
+
+            .hero {
+                padding: 6rem 5% 3rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .features, .playlists, .cta-section {
+                padding: 4rem 5%;
+            }
+
+            .cta-content {
+                padding: 3rem 2rem;
+            }
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Loading Animation */
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes  fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style></head><body><div class="animated-bg"></div><nav id="navbar"><div class="logo"><span>🎵</span><span data-en="Fiveta Music" data-fa="فایو تا">فایو تا</span></div><ul class="nav-links" id="navLinks"><li><a href="#home" data-en="Home" data-fa="خانه">خانه</a></li><li><a href="#features" data-en="Features" data-fa="ویژگی‌ها">ویژگی‌ها</a></li><li><a href="#playlists" data-en="Playlists" data-fa="پلی‌لیست‌ها">پلی‌لیست‌ها</a></li><li><a href="#about" data-en="About" data-fa="درباره ما">درباره ما</a></li></ul><div style="display: flex; gap: 1rem; align-items: center;"><div class="lang-switcher"><button class="lang-btn" data-lang="en">EN</button><button class="lang-btn active" data-lang="fa">فا</button></div><button class="cta-button" onclick="window.location.href='/register'" data-en="Get Started" data-fa="شروع کنید">شروع کنید</button></div><button class="mobile-menu-button" id="mobileMenuBtn"><i class="fas fa-bars"></i></button></nav><section class="hero" id="home"><div class="hero-content"><h1 class="hero-title" data-en="Experience Music Like Never Before" data-fa="موسیقی را متفاوت تجربه کنید">موسیقی را متفاوت تجربه کنید</h1><p class="hero-subtitle" data-en="Discover millions of songs, create playlists, and enjoy high-quality streaming with Fiveta Music. Your ultimate music companion." data-fa="میلیون‌ها آهنگ را کشف کنید، پلی‌لیست بسازید و از پخش با کیفیت بالا لذت ببرید. همراه نهایی موسیقی شما.">میلیون‌ها آهنگ را کشف کنید، پلی‌لیست بسازید و از پخش با کیفیت بالا لذت ببرید. همراه نهایی موسیقی شما.</p><div class="hero-buttons"><button class="btn-primary" onclick="window.location.href='/-1-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B4%D8%A7%D8%AF'"><i class="fas fa-play"></i><span data-en="Start Listening Free" data-fa="شروع گوش دادن رایگان">شروع گوش دادن رایگان</span></button><button class="btn-secondary" onclick="document.querySelector('#features').scrollIntoView({ behavior: 'smooth', block: 'start' })"><i class="fas fa-info-circle"></i><span data-en="Learn More" data-fa="اطلاعات بیشتر">اطلاعات بیشتر</span></button></div><div class="stats"><div class="stat-card fade-in"><div class="stat-number">50M+</div><div class="stat-label" data-en="Songs" data-fa="آهنگ">آهنگ</div></div><div class="stat-card fade-in"><div class="stat-number">10M+</div><div class="stat-label" data-en="Active Users" data-fa="کاربر فعال">کاربر فعال</div></div><div class="stat-card fade-in"><div class="stat-number">100K+</div><div class="stat-label" data-en="Artists" data-fa="هنرمند">هنرمند</div></div><div class="stat-card fade-in"><div class="stat-number">4.9★</div><div class="stat-label" data-en="Rating" data-fa="امتیاز">امتیاز</div></div></div></div></section><section class="features" id="features"><div class="section-header"><h2 class="section-title" data-en="Why Choose Fiveta Music?" data-fa="چرا فایو تا؟">Why Choose Fiveta Music?</h2><p class="section-subtitle" data-en="Powerful features designed to enhance your music listening experience" data-fa="ویژگی‌های قدرتمند طراحی شده برای بهبود تجربه گوش دادن به موسیقی">Powerful features designed to enhance your music listening experience</p></div><div class="features-grid"><div class="feature-card"><div class="feature-icon"><i class="fas fa-music"></i></div><h3 class="feature-title" data-en="Unlimited Streaming" data-fa="پخش نامحدود">Unlimited Streaming</h3><p class="feature-description" data-en="Access millions of songs with high-quality audio streaming. No limits, no interruptions." data-fa="دسترسی به میلیون‌ها آهنگ با پخش صوتی با کیفیت بالا. بدون محدودیت، بدون وقفه.">Access millions of songs with high-quality audio streaming. No limits, no interruptions.</p></div><div class="feature-card"><div class="feature-icon"><i class="fas fa-heart"></i></div><h3 class="feature-title" data-en="Personalized Playlists" data-fa="پلی‌لیست‌های شخصی">Personalized Playlists</h3><p class="feature-description" data-en="AI-powered recommendations based on your listening habits and preferences." data-fa="پیشنهادات هوشمند بر اساس عادات و ترجیحات گوش دادن شما.">AI-powered recommendations based on your listening habits and preferences.</p></div><div class="feature-card"><div class="feature-icon"><i class="fas fa-download"></i></div><h3 class="feature-title" data-en="Offline Mode" data-fa="حالت آفلاین">Offline Mode</h3><p class="feature-description" data-en="Download your favorite tracks and listen anywhere, anytime without internet." data-fa="آهنگ‌های مورد علاقه خود را دانلود کنید و در هر کجا و هر زمان بدون اینترنت گوش دهید.">Download your favorite tracks and listen anywhere, anytime without internet.</p></div><div class="feature-card"><div class="feature-icon"><i class="fas fa-podcast"></i></div><h3 class="feature-title" data-en="Podcasts & Radio" data-fa="پادکست و رادیو">Podcasts & Radio</h3><p class="feature-description" data-en="Explore trending podcasts and live radio stations from around the world." data-fa="کشف پادکست‌های ترند و ایستگاه‌های رادیویی زنده از سراسر جهان.">Explore trending podcasts and live radio stations from around the world.</p></div><div class="feature-card"><div class="feature-icon"><i class="fas fa-users"></i></div><h3 class="feature-title" data-en="Social Features" data-fa="امکانات اجتماعی">Social Features</h3><p class="feature-description" data-en="Share your playlists, follow friends, and discover what others are listening to." data-fa="پلی‌لیست‌های خود را به اشتراک بگذارید، دوستان را دنبال کنید و کشف کنید دیگران به چه چیزی گوش می‌دهند.">Share your playlists, follow friends, and discover what others are listening to.</p></div><div class="feature-card"><div class="feature-icon"><i class="fas fa-mobile-alt"></i></div><h3 class="feature-title" data-en="Cross-Platform" data-fa="چند پلتفرمی">Cross-Platform</h3><p class="feature-description" data-en="Seamless experience across all your devices - mobile, desktop, and web." data-fa="تجربه یکپارچه در تمام دستگاه‌های شما - موبایل، دسکتاپ و وب.">Seamless experience across all your devices - mobile, desktop, and web.</p></div></div></section><section class="playlists" id="playlists"><div class="section-header"><h2 class="section-title" data-en="Trending Playlists" data-fa="پلی‌لیست‌های پرطرفدار">Trending Playlists</h2><p class="section-subtitle" data-en="Curated playlists for every mood and moment" data-fa="پلی‌لیست‌های منتخب برای هر حال و هوا">Curated playlists for every mood and moment</p></div><div class="playlist-grid"><div class="playlist-card"><div class="playlist-image"><i class="fas fa-fire main-icon"></i><i class="fas fa-music music-notes note-1"></i><i class="fas fa-music music-notes note-2"></i><i class="fas fa-music music-notes note-3"></i><div class="play-button"><i class="fas fa-play"></i></div></div><div class="playlist-info"><h3 class="playlist-title" data-en="Today's Top Hits" data-fa="برترین آهنگ‌های امروز">Today's Top Hits</h3><p class="playlist-description" data-en="The hottest tracks right now" data-fa="داغ‌ترین آهنگ‌های این لحظه">The hottest tracks right now</p></div></div><div class="playlist-card"><div class="playlist-image"><i class="fas fa-headphones main-icon"></i><i class="fas fa-heart music-notes note-1"></i><i class="fas fa-compact-disc music-notes note-2"></i><i class="fas fa-music music-notes note-3"></i><div class="play-button"><i class="fas fa-play"></i></div></div><div class="playlist-info"><h3 class="playlist-title" data-en="Chill Vibes" data-fa="حال آرامش">Chill Vibes</h3><p class="playlist-description" data-en="Relax and unwind with these tracks" data-fa="با این آهنگ‌ها آرام بگیرید">Relax and unwind with these tracks</p></div></div><div class="playlist-card"><div class="playlist-image"><i class="fas fa-dumbbell main-icon"></i><i class="fas fa-bolt music-notes note-1"></i><i class="fas fa-running music-notes note-2"></i><i class="fas fa-heartbeat music-notes note-3"></i><div class="play-button"><i class="fas fa-play"></i></div></div><div class="playlist-info"><h3 class="playlist-title" data-en="Workout Mix" data-fa="میکس ورزشی">Workout Mix</h3><p class="playlist-description" data-en="High energy beats for your fitness" data-fa="ریتم‌های پرانرژی برای تمرین شما">High energy beats for your fitness</p></div></div><div class="playlist-card"><div class="playlist-image"><i class="fas fa-moon main-icon"></i><i class="fas fa-star music-notes note-1"></i><i class="fas fa-star music-notes note-2"></i><i class="fas fa-cloud music-notes note-3"></i><div class="play-button"><i class="fas fa-play"></i></div></div><div class="playlist-info"><h3 class="playlist-title" data-en="Night Owl" data-fa="شب‌نشینی">Night Owl</h3><p class="playlist-description" data-en="Perfect for late night listening" data-fa="عالی برای شب‌های دیروقت">Perfect for late night listening</p></div></div></div></section><section class="cta-section"><div class="cta-content"><h2 class="cta-title" data-en="Ready to Start Your Music Journey?" data-fa="آماده شروع سفر موسیقی خود هستید؟">Ready to Start Your Music Journey?</h2><p class="cta-text" data-en="Join millions of music lovers and experience the best streaming platform today." data-fa="به میلیون‌ها علاقه‌مند به موسیقی بپیوندید و بهترین پلتفرم پخش را امروز تجربه کنید.">Join millions of music lovers and experience the best streaming platform today.</p><button class="btn-primary" onclick="window.location.href='/-1-%D8%A2%D9%87%D9%86%DA%AF%20%D8%B4%D8%A7%D8%AF'"><i class="fas fa-rocket"></i><span data-en="Get Started for Free" data-fa="شروع رایگان">Get Started for Free</span></button></div></section><footer id="about"><div class="footer-content"><div class="footer-section"><h3 data-en="Fiveta Music" data-fa="فایو تا">Fiveta Music</h3><p style="color: var(--text-secondary); line-height: 1.8;" data-en="Your ultimate destination for music streaming. Discover, create, and share the music you love." data-fa="مقصد نهایی شما برای پخش موسیقی. کشف کنید، بسازید و موسیقی مورد علاقه خود را به اشتراک بگذارید."> Your ultimate destination for music streaming. Discover, create, and share the music you love. </p><div class="social-links"><a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a><a href="#" class="social-link"><i class="fab fa-twitter"></i></a><a href="#" class="social-link"><i class="fab fa-instagram"></i></a><a href="#" class="social-link"><i class="fab fa-youtube"></i></a></div></div><div class="footer-section"><h3 data-en="Product" data-fa="محصول">Product</h3><ul class="footer-links"><li><a href="#" data-en="Features" data-fa="ویژگی‌ها">Features</a></li><li><a href="#" data-en="Premium" data-fa="پرمیوم">Premium</a></li><li><a href="#" data-en="Download" data-fa="دانلود">Download</a></li><li><a href="#" data-en="Mobile App" data-fa="اپلیکیشن موبایل">Mobile App</a></li></ul></div><div class="footer-section"><h3 data-en="Company" data-fa="شرکت">Company</h3><ul class="footer-links"><li><a href="#" data-en="About Us" data-fa="درباره ما">About Us</a></li><li><a href="#" data-en="Careers" data-fa="فرصت‌های شغلی">Careers</a></li><li><a href="#" data-en="Press" data-fa="مطبوعات">Press</a></li><li><a href="#" data-en="Contact" data-fa="تماس">Contact</a></li></ul></div><div class="footer-section"><h3 data-en="Support" data-fa="پشتیبانی">Support</h3><ul class="footer-links"><li><a href="#" data-en="Help Center" data-fa="مرکز راهنما">Help Center</a></li><li><a href="#" data-en="Terms of Service" data-fa="شرایط خدمات">Terms of Service</a></li><li><a href="#" data-en="Privacy Policy" data-fa="حریم خصوصی">Privacy Policy</a></li><li><a href="#" data-en="Cookie Policy" data-fa="سیاست کوکی">Cookie Policy</a></li></ul></div></div><div class="footer-bottom"><p data-en="© 2025 Fiveta Music. All rights reserved. Made with ❤️ for music lovers." data-fa="© 2025 فایو تا. تمامی حقوق محفوظ است. ساخته شده با ❤️ برای عاشقان موسیقی.">&copy; 2025 Fiveta Music. All rights reserved. Made with ❤️ for music lovers.</p></div></footer><script>
+        // Language Switcher
+        let currentLang = localStorage.getItem('language') || 'fa';
+        
+        function setLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('language', lang);
+            
+            // Update HTML dir and lang attributes
+            const html = document.getElementById('html-root');
+            html.setAttribute('dir', lang === 'fa' ? 'rtl' : 'ltr');
+            html.setAttribute('lang', lang === 'fa' ? 'fa' : 'en');
+            
+            // Update all text elements
+            document.querySelectorAll('[data-en]').forEach(element => {
+                const text = element.getAttribute(`data-${lang}`);
+                if (text) {
+                    // For input elements
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                        element.placeholder = text;
+                    } else {
+                        element.innerHTML = text;
+                    }
+                }
+            });
+            
+            // Update active language button
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-lang') === lang) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+        
+        // Initialize language on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            setLanguage(currentLang);
+            
+            // Add click handlers to language buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const lang = this.getAttribute('data-lang');
+                    setLanguage(lang);
+                });
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenuBtn.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+            const icon = this.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks.classList.remove('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all feature cards
+        document.querySelectorAll('.feature-card, .playlist-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Counter animation for stats
+        function animateCounter(element, target, suffix) {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + suffix;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current) + suffix;
+                }
+            }, 20);
+        }
+
+        // Trigger counter animation when stats are visible
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumber = entry.target.querySelector('.stat-number');
+                    const text = statNumber.textContent;
+                    const number = parseInt(text.match(/\d+/)[0]);
+                    const suffix = text.replace(/\d+/g, ''); // Extract suffix like "M+", "K+", "★"
+                    animateCounter(statNumber, number, suffix);
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stat-card').forEach(card => {
+            statsObserver.observe(card);
+        });
+    </script></body></html>

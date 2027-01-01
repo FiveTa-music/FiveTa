@@ -1116,9 +1116,21 @@ a.card { display: block; text-decoration: none; color: inherit; }
 .faq-question i { color: var(--text-muted); flex-shrink: 0; }
 .faq-answer { padding: 0 1.4rem 1.25rem; color: var(--text-secondary); line-height: 1.9; }
 .faq-answer p + p { margin-top: .6rem; }
-/* answers stay visible without JS; collapse only when the accordion script runs */
-.js .faq-answer { display: none; }
-.js .faq-item.active .faq-answer { display: block; }
+/* answers stay visible without JS; JS-enhanced accordions animate their height */
+.js .faq-answer {
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition: max-height .3s var(--ease), opacity .2s ease, visibility 0s linear .3s;
+}
+.js .faq-item.active .faq-answer {
+    max-height: var(--faq-answer-height, 0px);
+    opacity: 1;
+    visibility: visible;
+    transition: max-height .3s var(--ease), opacity .2s ease;
+}
 .faq-answer a { color: var(--accent-text); }
 .faq-empty { display: none; text-align: center; color: var(--text-muted); padding: 2rem 1rem; }
 .faq-empty.is-visible { display: block; }
